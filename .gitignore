@@ -32,3 +32,6 @@ __pycache__/
 Thumbs.db
 *.log
 !evidence/*.log
+
+.vercel
+.env*
