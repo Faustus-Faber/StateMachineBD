@@ -1,0 +1,148 @@
+{
+  "generatedAt": "2026-12-10T12:08:39.544Z",
+  "status": "VERIFIED_100PCT_PARITY",
+  "provisionsReplayed": 173,
+  "dualTrackReplays": 346,
+  "totalRevisions": 89,
+  "drifting2026": [
+    "Preamble",
+    "6",
+    "7A",
+    "7B",
+    "19",
+    "50",
+    "58A",
+    "58B",
+    "58C",
+    "58D",
+    "58E",
+    "59",
+    "66",
+    "67",
+    "73A",
+    "74",
+    "96",
+    "99",
+    "102",
+    "141A",
+    "142",
+    "153"
+  ],
+  "charterTestCount": 42,
+  "productDFAsVerified": {
+    "totalDFAs": 6,
+    "gazetteActive": 6,
+    "gazetteWitnesses": {
+      "DFA-01": [
+        "proposeAmendPartI",
+        "passTwoThirds142"
+      ],
+      "DFA-02": [
+        "allegeArt7AOffence",
+        "demandSentencePreTrial"
+      ],
+      "DFA-03": [
+        "proclaimEmergInternal",
+        "pmAdviceSuspendWrits141C",
+        "suspendArt32LifeWrit"
+      ],
+      "DFA-04": [
+        "grantOfficialReligiousStatus"
+      ],
+      "DFA-05": [
+        "majorityMPsOpposePM",
+        "voteNoConfidence"
+      ],
+      "DFA-06": [
+        "enactImmunizedLaw47",
+        "fileHCDWrit102"
+      ]
+    },
+    "courtInForceActive": [
+      "DFA-03",
+      "DFA-04",
+      "DFA-05",
+      "DFA-06"
+    ],
+    "courtInForceEmpty": [
+      "DFA-01",
+      "DFA-02"
+    ]
+  },
+  "billsVerified": {
+    "JulyCharter2026": {
+      "title": "July National Charter Comprehensive Constitutional Reform Bill, 2026",
+      "clauses": 7,
+      "lintCodes": [
+        "REFERENDUM_TRIGGER"
+      ],
+      "fellTests": [
+        "president_bound_by_pm_advice",
+        "emergency_lacks_cooldown"
+      ],
+      "openCVEs": 0,
+      "verdict": "HARDENED",
+      "activeDFAs": [
+        "DFA-04",
+        "DFA-06"
+      ],
+      "emptyDFAs": [
+        "DFA-01",
+        "DFA-02",
+        "DFA-03",
+        "DFA-05"
+      ]
+    },
+    "DissentVariant2026": {
+      "title": "Party-Dissent Partial Constitutional Reform Bill, 2026",
+      "clauses": 3,
+      "lintCodes": [
+        "REFERENDUM_TRIGGER"
+      ],
+      "fellTests": [
+        "amendment_referendum_restored"
+      ],
+      "openCVEs": 8,
+      "verdict": "VULNERABLE",
+      "activeDFAs": [
+        "DFA-03",
+        "DFA-04",
+        "DFA-05",
+        "DFA-06"
+      ],
+      "emptyDFAs": [
+        "DFA-01",
+        "DFA-02"
+      ]
+    },
+    "AdversarialCapture": {
+      "title": "Adversarial Silent Capture Stress-Test Bill",
+      "clauses": 3,
+      "lintCodes": [
+        "DANGLING_REF",
+        "REFERENDUM_TRIGGER"
+      ],
+      "fellTests": [
+        "caretaker_govt_revived",
+        "sjc_governs_judicial_removal",
+        "amendment_referendum_restored"
+      ],
+      "openCVEs": 9,
+      "verdict": "VULNERABLE",
+      "activeDFAs": [
+        "DFA-03",
+        "DFA-04",
+        "DFA-05",
+        "DFA-06"
+      ],
+      "emptyDFAs": [
+        "DFA-01",
+        "DFA-02"
+      ]
+    }
+  },
+  "spoiledBillsTested": 181,
+  "spoiledBillsRefused": 181,
+  "spoiledSurvivors": [],
+  "mismatches": 0
+}

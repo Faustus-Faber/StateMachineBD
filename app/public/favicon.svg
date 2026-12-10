@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="StateMachineBD">
+  <rect width="64" height="64" fill="#006A4E"/>
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#F7F4EC" stroke-width="1.5" stroke-opacity="0.35"/>
+  <!-- Formal DFA transition arcs -->
+  <path d="M 19 32 A 13 13 0 0 1 43 24" fill="none" stroke="#F7F4EC" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 45 32 A 13 13 0 0 1 21 40" fill="none" stroke="#F7F4EC" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Start node q0 -->
+  <circle cx="19" cy="32" r="5.5" fill="#F7F4EC"/>
+  <!-- Double-ring sovereign crimson accepting state -->
+  <circle cx="44" cy="32" r="9.5" fill="none" stroke="#F7F4EC" stroke-width="1.8"/>
+  <circle cx="44" cy="32" r="6.5" fill="#C82333"/>
+</svg>

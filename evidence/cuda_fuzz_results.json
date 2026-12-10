@@ -1,0 +1,183 @@
+{
+  "engine": "StateMachineBD Bare-Metal Ada (sm_89) CUDA Adversarial Fuzzer v1.0",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4060 Ti",
+    "compute_capability": "8.9",
+    "sm_count": 34,
+    "l2_cache_mb": 32,
+    "vram_mib": 8187.5,
+    "state_struct_bytes": 64
+  },
+  "benchmark": {
+    "timelines_per_era": 2097152,
+    "total_timelines": 16777216,
+    "epochs_per_timeline": 240,
+    "horizon_years": 10,
+    "total_state_steps": 4026531840,
+    "kernel_time_ms": 89.0931,
+    "million_timelines_per_sec": 188.311,
+    "billion_steps_per_sec": 45.1946
+  },
+  "eras": [
+    {
+      "id": "ERA_1972",
+      "name": "1972 Original Constitution",
+      "survival_rate_pct": 65.2424,
+      "capture_rate_pct": 34.7576,
+      "mttc_days": 2319.74,
+      "mttc_years": 6.35545,
+      "cve_trigger_pct": {
+        "BD-CVE-01": 71.4313,
+        "BD-CVE-02": 86.8241,
+        "BD-CVE-03": 100,
+        "BD-CVE-04": 0,
+        "BD-CVE-05": 0,
+        "BD-CVE-06": 68.301,
+        "BD-CVE-07": 97.9112,
+        "BD-CVE-08": 0,
+        "BD-CVE-09": 29.6319,
+        "BD-CVE-10": 83.3396
+      }
+    },
+    {
+      "id": "ERA_1975",
+      "name": "1975 4th Amendment (BAKSAL)",
+      "survival_rate_pct": 38.0219,
+      "capture_rate_pct": 61.9781,
+      "mttc_days": 2256.82,
+      "mttc_years": 6.18307,
+      "cve_trigger_pct": {
+        "BD-CVE-01": 71.3817,
+        "BD-CVE-02": 86.8536,
+        "BD-CVE-03": 100,
+        "BD-CVE-04": 99.9472,
+        "BD-CVE-05": 0,
+        "BD-CVE-06": 99.1588,
+        "BD-CVE-07": 97.9018,
+        "BD-CVE-08": 0,
+        "BD-CVE-09": 29.6173,
+        "BD-CVE-10": 83.341
+      }
+    },
+    {
+      "id": "ERA_1996",
+      "name": "1996 13th Amendment (Caretaker Era)",
+      "survival_rate_pct": 58.7108,
+      "capture_rate_pct": 41.2892,
+      "mttc_days": 2537.07,
+      "mttc_years": 6.95086,
+      "cve_trigger_pct": {
+        "BD-CVE-01": 71.3429,
+        "BD-CVE-02": 57.8825,
+        "BD-CVE-03": 100,
+        "BD-CVE-04": 99.9485,
+        "BD-CVE-05": 0,
+        "BD-CVE-06": 0,
+        "BD-CVE-07": 97.9024,
+        "BD-CVE-08": 0,
+        "BD-CVE-09": 0,
+        "BD-CVE-10": 83.3362
+      }
+    },
+    {
+      "id": "ERA_2014",
+      "name": "2011-2014 (15th + 16th Amendments)",
+      "survival_rate_pct": 41.1642,
+      "capture_rate_pct": 58.8358,
+      "mttc_days": 2241.94,
+      "mttc_years": 6.14231,
+      "cve_trigger_pct": {
+        "BD-CVE-01": 71.4299,
+        "BD-CVE-02": 86.8589,
+        "BD-CVE-03": 100,
+        "BD-CVE-04": 96.6037,
+        "BD-CVE-05": 100,
+        "BD-CVE-06": 68.354,
+        "BD-CVE-07": 97.8943,
+        "BD-CVE-08": 0,
+        "BD-CVE-09": 29.6614,
+        "BD-CVE-10": 83.3056
+      }
+    },
+    {
+      "id": "ERA_2025",
+      "name": "Nov 2025 Post-SC Verdicts",
+      "survival_rate_pct": 65.5552,
+      "capture_rate_pct": 34.4448,
+      "mttc_days": 2429.95,
+      "mttc_years": 6.65739,
+      "cve_trigger_pct": {
+        "BD-CVE-01": 71.3952,
+        "BD-CVE-02": 57.8544,
+        "BD-CVE-03": 100,
+        "BD-CVE-04": 96.5867,
+        "BD-CVE-05": 0,
+        "BD-CVE-06": 0,
+        "BD-CVE-07": 97.912,
+        "BD-CVE-08": 0,
+        "BD-CVE-09": 0,
+        "BD-CVE-10": 83.3077
+      }
+    },
+    {
+      "id": "ERA_2026_JC",
+      "name": "2026 July Charter (Consensus)",
+      "survival_rate_pct": 100,
+      "capture_rate_pct": 0,
+      "mttc_days": -1,
+      "mttc_years": -1,
+      "cve_trigger_pct": {
+        "BD-CVE-01": 85.962,
+        "BD-CVE-02": 0,
+        "BD-CVE-03": 100,
+        "BD-CVE-04": 96.5958,
+        "BD-CVE-05": 0,
+        "BD-CVE-06": 0,
+        "BD-CVE-07": 97.9013,
+        "BD-CVE-08": 0,
+        "BD-CVE-09": 0,
+        "BD-CVE-10": 83.3437
+      }
+    },
+    {
+      "id": "ERA_2026_DISSENT",
+      "name": "2026 July Charter (Dissent Variant)",
+      "survival_rate_pct": 45.4428,
+      "capture_rate_pct": 54.5572,
+      "mttc_days": 2205.42,
+      "mttc_years": 6.04224,
+      "cve_trigger_pct": {
+        "BD-CVE-01": 71.3965,
+        "BD-CVE-02": 86.88,
+        "BD-CVE-03": 100,
+        "BD-CVE-04": 96.5986,
+        "BD-CVE-05": 0,
+        "BD-CVE-06": 0,
+        "BD-CVE-07": 97.8948,
+        "BD-CVE-08": 86.88,
+        "BD-CVE-09": 29.6378,
+        "BD-CVE-10": 83.3185
+      }
+    },
+    {
+      "id": "ERA_2026_HARDENED",
+      "name": "StateMachineBD Hardened Patchset",
+      "survival_rate_pct": 100,
+      "capture_rate_pct": 0,
+      "mttc_days": -1,
+      "mttc_years": -1,
+      "cve_trigger_pct": {
+        "BD-CVE-01": 0,
+        "BD-CVE-02": 0,
+        "BD-CVE-03": 0,
+        "BD-CVE-04": 0,
+        "BD-CVE-05": 0,
+        "BD-CVE-06": 0,
+        "BD-CVE-07": 0,
+        "BD-CVE-08": 0,
+        "BD-CVE-09": 0,
+        "BD-CVE-10": 0
+      }
+    }
+  ]
+}

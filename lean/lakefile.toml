@@ -1,0 +1,6 @@
+name = "StateMachineBD"
+version = "1.0.0"
+defaultTargets = ["StateMachineBD"]
+
+[[lean_lib]]
+name = "StateMachineBD"

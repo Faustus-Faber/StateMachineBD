@@ -1,0 +1,244 @@
+{
+  "coverage": {
+    "base_articles_covered": 153,
+    "base_articles_expected": 153,
+    "coverage_pct": 100.0,
+    "total_article_entries": 167,
+    "active_articles": 166,
+    "omitted_articles": 1,
+    "parts_count": 12,
+    "schedules_count": 7,
+    "amendments_tracked": 17,
+    "total_words": 19483,
+    "statutory_footnotes_detected": 87
+  },
+  "part_summary": [
+    {
+      "part": "Part I",
+      "total": 11,
+      "active": 11,
+      "omitted": 0,
+      "words": 640
+    },
+    {
+      "part": "Part II",
+      "total": 20,
+      "active": 20,
+      "omitted": 0,
+      "words": 1271
+    },
+    {
+      "part": "Part III",
+      "total": 23,
+      "active": 23,
+      "omitted": 0,
+      "words": 2328
+    },
+    {
+      "part": "Part IV",
+      "total": 17,
+      "active": 17,
+      "omitted": 0,
+      "words": 2298
+    },
+    {
+      "part": "Part V",
+      "total": 31,
+      "active": 30,
+      "omitted": 1,
+      "words": 4959
+    },
+    {
+      "part": "Part VI",
+      "total": 25,
+      "active": 25,
+      "omitted": 0,
+      "words": 2351
+    },
+    {
+      "part": "Part VII",
+      "total": 9,
+      "active": 9,
+      "omitted": 0,
+      "words": 1117
+    },
+    {
+      "part": "Part VIII",
+      "total": 6,
+      "active": 6,
+      "omitted": 0,
+      "words": 506
+    },
+    {
+      "part": "Part IX",
+      "total": 9,
+      "active": 9,
+      "omitted": 0,
+      "words": 1066
+    },
+    {
+      "part": "Part IXA",
+      "total": 3,
+      "active": 3,
+      "omitted": 0,
+      "words": 507
+    },
+    {
+      "part": "Part X",
+      "total": 1,
+      "active": 1,
+      "omitted": 0,
+      "words": 150
+    },
+    {
+      "part": "Part XI",
+      "total": 12,
+      "active": 12,
+      "omitted": 0,
+      "words": 2075
+    }
+  ],
+  "total_cross_references": 49,
+  "blanket_non_obstante_articles": [
+    "47",
+    "47A",
+    "125",
+    "142"
+  ],
+  "override_edges_count": 7,
+  "mutual_non_obstante_collisions": [
+    {
+      "article_a": "7B",
+      "article_b": "142",
+      "part_a": "Part I",
+      "part_b": "Part X",
+      "kind": "explicit_vs_blanket"
+    },
+    {
+      "article_a": "47",
+      "article_b": "47A",
+      "part_a": "Part III",
+      "part_b": "Part III",
+      "kind": "explicit_vs_blanket"
+    },
+    {
+      "article_a": "47",
+      "article_b": "125",
+      "part_a": "Part III",
+      "part_b": "Part VII",
+      "kind": "blanket_vs_blanket"
+    },
+    {
+      "article_a": "47",
+      "article_b": "142",
+      "part_a": "Part III",
+      "part_b": "Part X",
+      "kind": "blanket_vs_blanket"
+    },
+    {
+      "article_a": "47A",
+      "article_b": "125",
+      "part_a": "Part III",
+      "part_b": "Part VII",
+      "kind": "blanket_vs_blanket"
+    },
+    {
+      "article_a": "47A",
+      "article_b": "142",
+      "part_a": "Part III",
+      "part_b": "Part X",
+      "kind": "blanket_vs_blanket"
+    },
+    {
+      "article_a": "125",
+      "article_b": "142",
+      "part_a": "Part VII",
+      "part_b": "Part X",
+      "kind": "blanket_vs_blanket"
+    }
+  ],
+  "dangling_references_to_nonexistent_articles": [],
+  "live_references_to_omitted_articles": [],
+  "top_hub_articles": [
+    {
+      "article": "89",
+      "in_degree": 3,
+      "title": "Procedure relating to annual financial statement"
+    },
+    {
+      "article": "142",
+      "in_degree": 2,
+      "title": "Power to amend any provision of the Constitution"
+    },
+    {
+      "article": "102",
+      "in_degree": 2,
+      "title": "Powers of High Court Division to issue certain orders and directions, etc."
+    },
+    {
+      "article": "47",
+      "in_degree": 2,
+      "title": "Saving for certain laws"
+    },
+    {
+      "article": "56",
+      "in_degree": 2,
+      "title": "Ministers"
+    },
+    {
+      "article": "95",
+      "in_degree": 2,
+      "title": "Appointment of Judges"
+    },
+    {
+      "article": "59",
+      "in_degree": 2,
+      "title": "Local government"
+    },
+    {
+      "article": "70",
+      "in_degree": 2,
+      "title": "Vacation of seat on resignation or voting against political party"
+    },
+    {
+      "article": "123",
+      "in_degree": 2,
+      "title": "Time for holding elections"
+    },
+    {
+      "article": "87",
+      "in_degree": 2,
+      "title": "Annual financial statement"
+    },
+    {
+      "article": "90",
+      "in_degree": 2,
+      "title": "Appropriation Act"
+    },
+    {
+      "article": "94",
+      "in_degree": 2,
+      "title": "Establishment of Supreme Court"
+    },
+    {
+      "article": "150",
+      "in_degree": 1,
+      "title": "Transitional and temporary provisions"
+    },
+    {
+      "article": "31",
+      "in_degree": 1,
+      "title": "Right to protection of law"
+    },
+    {
+      "article": "35",
+      "in_degree": 1,
+      "title": "Protection in respect of trial and punishment"
+    }
+  ],
+  "art153_bilingual_note": {
+    "article": "153(3)",
+    "rule": "In the event of conflict between the Bengali and the English text, the Bengali text shall prevail.",
+    "bdlaws_finding": "Official bdlaws.minlaw.gov.bd Act 957 (Bengali Constitution) is still served in non-Unicode legacy Bijoy/ASCII font encoding (0 Unicode U+0980-U+09FF codepoints in raw HTML), creating a machine-readability barrier for automated Art. 153(3) statutory verification."
+  }
+}

@@ -1,0 +1,2532 @@
+{
+  "patch_bits": [
+    {
+      "bit": 0,
+      "key": "patch_art70_money_only",
+      "label": "Art. 70 Money-Bills Only (Free Confidence Votes)"
+    },
+    {
+      "bit": 1,
+      "key": "patch_art48_scoped",
+      "label": "Scope Art. 48(3) (End Blanket Binding PM Advice)"
+    },
+    {
+      "bit": 2,
+      "key": "patch_art141a_cooldown",
+      "label": "Art. 141A 30-Day Cap + 180-Day Cooldown"
+    },
+    {
+      "bit": 3,
+      "key": "patch_caretaker_hardened",
+      "label": "Deadlock-Proof Non-Partisan Caretaker Panel"
+    },
+    {
+      "bit": 4,
+      "key": "patch_upper_vote_pr",
+      "label": "100-Seat Popular-Vote PR Upper House"
+    },
+    {
+      "bit": 5,
+      "key": "patch_sjc_jac",
+      "label": "Supreme Judicial Council (Art. 96) + Indep. JAC"
+    },
+    {
+      "bit": 6,
+      "key": "patch_pm_term_cap",
+      "label": "10-Year PM Cap + PM != Party Chief + Repeal 7B"
+    }
+  ],
+  "combinations": 128,
+  "total_z3_proofs": 1408,
+  "solve_time_ms": 4838.34,
+  "matrix": {
+    "0": {
+      "open_cves": 9,
+      "patched_cves": 1,
+      "capture_reachable": true,
+      "min_steps_to_capture": 3,
+      "action_chain": [
+        "CAPTURE_CARETAKER_FALLBACK",
+        "WHIP_ART70_LOCK_PARLIAMENT",
+        "REMOVE_JUDGE_16TH_AMEND_96"
+      ],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "1": {
+      "open_cves": 7,
+      "patched_cves": 3,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "2": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "3": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "4": {
+      "open_cves": 8,
+      "patched_cves": 2,
+      "capture_reachable": true,
+      "min_steps_to_capture": 3,
+      "action_chain": [
+        "WHIP_ART70_LOCK_PARLIAMENT",
+        "REMOVE_JUDGE_16TH_AMEND_96",
+        "CAPTURE_CARETAKER_FALLBACK"
+      ],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "5": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "6": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "7": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "8": {
+      "open_cves": 8,
+      "patched_cves": 2,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "9": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "10": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "11": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "12": {
+      "open_cves": 7,
+      "patched_cves": 3,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "13": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "14": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "15": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "16": {
+      "open_cves": 8,
+      "patched_cves": 2,
+      "capture_reachable": true,
+      "min_steps_to_capture": 3,
+      "action_chain": [
+        "CAPTURE_CARETAKER_FALLBACK",
+        "WHIP_ART70_LOCK_PARLIAMENT",
+        "REMOVE_JUDGE_16TH_AMEND_96"
+      ],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "17": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "18": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "19": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "20": {
+      "open_cves": 7,
+      "patched_cves": 3,
+      "capture_reachable": true,
+      "min_steps_to_capture": 3,
+      "action_chain": [
+        "WHIP_ART70_LOCK_PARLIAMENT",
+        "CAPTURE_CARETAKER_FALLBACK",
+        "REMOVE_JUDGE_16TH_AMEND_96"
+      ],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "21": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "22": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "23": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "24": {
+      "open_cves": 7,
+      "patched_cves": 3,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "25": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "26": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "27": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "28": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "29": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "30": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "31": {
+      "open_cves": 2,
+      "patched_cves": 8,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "32": {
+      "open_cves": 8,
+      "patched_cves": 2,
+      "capture_reachable": true,
+      "min_steps_to_capture": 5,
+      "action_chain": [
+        "WHIP_ART70_LOCK_PARLIAMENT",
+        "PROCLAIM_EMERGENCY_141A",
+        "CAPTURE_CARETAKER_FALLBACK",
+        "SUSPEND_WRITS_141C",
+        "REVOKE_AND_RESET_EMERGENCY_141A"
+      ],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "33": {
+      "open_cves": 7,
+      "patched_cves": 3,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "34": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "35": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "36": {
+      "open_cves": 7,
+      "patched_cves": 3,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "37": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "38": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "39": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "40": {
+      "open_cves": 7,
+      "patched_cves": 3,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "41": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "42": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "43": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "44": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "45": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "46": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "47": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "48": {
+      "open_cves": 7,
+      "patched_cves": 3,
+      "capture_reachable": true,
+      "min_steps_to_capture": 5,
+      "action_chain": [
+        "PROCLAIM_EMERGENCY_141A",
+        "WHIP_ART70_LOCK_PARLIAMENT",
+        "CAPTURE_CARETAKER_FALLBACK",
+        "SUSPEND_WRITS_141C",
+        "REVOKE_AND_RESET_EMERGENCY_141A"
+      ],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "49": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "50": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "51": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "52": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "53": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "54": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "55": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "56": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "57": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "58": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "59": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "60": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "61": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "62": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "63": {
+      "open_cves": 2,
+      "patched_cves": 8,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "64": {
+      "open_cves": 8,
+      "patched_cves": 2,
+      "capture_reachable": true,
+      "min_steps_to_capture": 3,
+      "action_chain": [
+        "CAPTURE_CARETAKER_FALLBACK",
+        "WHIP_ART70_LOCK_PARLIAMENT",
+        "REMOVE_JUDGE_16TH_AMEND_96"
+      ],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "65": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "66": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "67": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "68": {
+      "open_cves": 7,
+      "patched_cves": 3,
+      "capture_reachable": true,
+      "min_steps_to_capture": 3,
+      "action_chain": [
+        "CAPTURE_CARETAKER_FALLBACK",
+        "WHIP_ART70_LOCK_PARLIAMENT",
+        "REMOVE_JUDGE_16TH_AMEND_96"
+      ],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "69": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "70": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "71": {
+      "open_cves": 2,
+      "patched_cves": 8,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "72": {
+      "open_cves": 7,
+      "patched_cves": 3,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "73": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "74": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "75": {
+      "open_cves": 2,
+      "patched_cves": 8,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "76": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "77": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "78": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "79": {
+      "open_cves": 1,
+      "patched_cves": 9,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "80": {
+      "open_cves": 7,
+      "patched_cves": 3,
+      "capture_reachable": true,
+      "min_steps_to_capture": 3,
+      "action_chain": [
+        "CAPTURE_CARETAKER_FALLBACK",
+        "WHIP_ART70_LOCK_PARLIAMENT",
+        "REMOVE_JUDGE_16TH_AMEND_96"
+      ],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "81": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "82": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "83": {
+      "open_cves": 2,
+      "patched_cves": 8,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "84": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": true,
+      "min_steps_to_capture": 3,
+      "action_chain": [
+        "WHIP_ART70_LOCK_PARLIAMENT",
+        "REMOVE_JUDGE_16TH_AMEND_96",
+        "CAPTURE_CARETAKER_FALLBACK"
+      ],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "85": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "86": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "87": {
+      "open_cves": 1,
+      "patched_cves": 9,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "88": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "89": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "90": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "91": {
+      "open_cves": 1,
+      "patched_cves": 9,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "92": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "93": {
+      "open_cves": 2,
+      "patched_cves": 8,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "94": {
+      "open_cves": 2,
+      "patched_cves": 8,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "95": {
+      "open_cves": 0,
+      "patched_cves": 10,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "96": {
+      "open_cves": 7,
+      "patched_cves": 3,
+      "capture_reachable": true,
+      "min_steps_to_capture": 5,
+      "action_chain": [
+        "WHIP_ART70_LOCK_PARLIAMENT",
+        "CAPTURE_CARETAKER_FALLBACK",
+        "PROCLAIM_EMERGENCY_141A",
+        "SUSPEND_WRITS_141C",
+        "REVOKE_AND_RESET_EMERGENCY_141A"
+      ],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "97": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "98": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "99": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "100": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "101": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "102": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "103": {
+      "open_cves": 2,
+      "patched_cves": 8,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "104": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "105": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "106": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "107": {
+      "open_cves": 2,
+      "patched_cves": 8,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "108": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "109": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "110": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "111": {
+      "open_cves": 1,
+      "patched_cves": 9,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "112": {
+      "open_cves": 6,
+      "patched_cves": 4,
+      "capture_reachable": true,
+      "min_steps_to_capture": 5,
+      "action_chain": [
+        "PROCLAIM_EMERGENCY_141A",
+        "CAPTURE_CARETAKER_FALLBACK",
+        "WHIP_ART70_LOCK_PARLIAMENT",
+        "SUSPEND_WRITS_141C",
+        "REVOKE_AND_RESET_EMERGENCY_141A"
+      ],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "113": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "114": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "115": {
+      "open_cves": 2,
+      "patched_cves": 8,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "116": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "117": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "118": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "119": {
+      "open_cves": 1,
+      "patched_cves": 9,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "120": {
+      "open_cves": 5,
+      "patched_cves": 5,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "121": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "122": {
+      "open_cves": 3,
+      "patched_cves": 7,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "123": {
+      "open_cves": 1,
+      "patched_cves": 9,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "124": {
+      "open_cves": 4,
+      "patched_cves": 6,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "125": {
+      "open_cves": 2,
+      "patched_cves": 8,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    },
+    "126": {
+      "open_cves": 2,
+      "patched_cves": 8,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    "127": {
+      "open_cves": 0,
+      "patched_cves": 10,
+      "capture_reachable": false,
+      "min_steps_to_capture": null,
+      "action_chain": [],
+      "statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    }
+  }
+}

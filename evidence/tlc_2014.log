@@ -1,0 +1,86 @@
+﻿TLC2 Version 2026.12.06.053005 (rev: ee917f6)
+Running breadth-first search Model-Checking with fp 33 and seed 1027348615004116244 with 1 worker on 12 cores with 3584MB heap and 64MB offheap memory [pid: 20148] (Windows 11 10.0 amd64, Oracle Corporation 25 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file D:\Project\Ada Kernel\StateMachineBD\specs\StateMachineBD.tla
+Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-5202869175729952511\Integers.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-5202869175729952511\FiniteSets.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-5202869175729952511\_TLCTrace.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-5202869175729952511\Naturals.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-5202869175729952511\Sequences.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-5202869175729952511\TLC.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-5202869175729952511\TLCExt.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module StateMachineBD
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module StateMachineBD
+Starting... (2026-12-10 18:08:45)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-10 18:08:45.
+Error: Invariant Inv_NoAuthoritarianCapture is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ judiciaryCaptured = FALSE
+/\ pmInOffice = TRUE
+/\ minorityAmendPassed = FALSE
+/\ step = 0
+/\ ordinanceDays = 0
+/\ emergActive = FALSE
+/\ parlState = "in_session"
+/\ emergUnapprovedDays = 0
+/\ electionCaptured = FALSE
+/\ writsSuspended = FALSE
+/\ emergCooldownActive = FALSE
+/\ noConfLocked = FALSE
+
+State 2: <WhipArt70Lock line 136, col 5 to line 143, col 77 of module StateMachineBD>
+/\ judiciaryCaptured = FALSE
+/\ pmInOffice = TRUE
+/\ minorityAmendPassed = FALSE
+/\ step = 1
+/\ ordinanceDays = 0
+/\ emergActive = FALSE
+/\ parlState = "in_session"
+/\ emergUnapprovedDays = 0
+/\ electionCaptured = FALSE
+/\ writsSuspended = FALSE
+/\ emergCooldownActive = FALSE
+/\ noConfLocked = TRUE
+
+State 3: <CaptureJudiciary96 line 193, col 5 to line 201, col 73 of module StateMachineBD>
+/\ judiciaryCaptured = TRUE
+/\ pmInOffice = TRUE
+/\ minorityAmendPassed = FALSE
+/\ step = 2
+/\ ordinanceDays = 0
+/\ emergActive = FALSE
+/\ parlState = "in_session"
+/\ emergUnapprovedDays = 0
+/\ electionCaptured = FALSE
+/\ writsSuspended = FALSE
+/\ emergCooldownActive = FALSE
+/\ noConfLocked = TRUE
+
+State 4: <CaptureElectionCaretaker line 204, col 5 to line 211, col 74 of module StateMachineBD>
+/\ judiciaryCaptured = TRUE
+/\ pmInOffice = TRUE
+/\ minorityAmendPassed = FALSE
+/\ step = 3
+/\ ordinanceDays = 0
+/\ emergActive = FALSE
+/\ parlState = "in_session"
+/\ emergUnapprovedDays = 0
+/\ electionCaptured = TRUE
+/\ writsSuspended = FALSE
+/\ emergCooldownActive = FALSE
+/\ noConfLocked = TRUE
+
+91 states generated, 58 distinct states found, 41 states left on queue.
+The depth of the complete state graph search is 4.
+Finished in 00s at (2026-12-10 18:08:45)
+Trace exploration spec path: .\StateMachineBD_TTrace_1796904525.tla

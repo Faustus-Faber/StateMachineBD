@@ -1,0 +1,2301 @@
+{
+  "engine": "StateMachineBD Z3 SMT Prover & K-Step BMC v1.0",
+  "z3_version": "4.15.4",
+  "solve_time_ms": 470.07,
+  "total_cves": 10,
+  "total_era_checks": 88,
+  "eras": [
+    {
+      "id": "ERA_1972",
+      "name": "1972 Original Constitution",
+      "year": "Dec 16, 1972",
+      "description": "Original Westminster parliamentary constitution adopted Nov 4, 1972 (commenced Dec 16, 1972). No Part IXA Emergency yet.",
+      "config": {
+        "id": "ERA_1972",
+        "name": "1972 Original Constitution",
+        "year": "Dec 16, 1972",
+        "description": "Original Westminster parliamentary constitution adopted Nov 4, 1972 (commenced Dec 16, 1972). No Part IXA Emergency yet.",
+        "art70_scope": "all",
+        "art48_binding_pm_advice": true,
+        "has_emergency_part_ixa": false,
+        "art141a_120d_hard_cap": false,
+        "art141a_reproclamation_cooldown": false,
+        "has_art7b_eternity_clause": false,
+        "art142_requires_referendum": false,
+        "art96_removal_mode": "parliament_2_3",
+        "art95_appointment_mode": "executive_advised",
+        "caretaker_mode": "none",
+        "legislature_mode": "unicameral",
+        "pm_10yr_term_limit": false,
+        "pm_party_chief_separated": false,
+        "presidential_one_party": false
+      },
+      "exploitable_count": 7,
+      "patched_count": 3,
+      "critical_open": 4,
+      "bmc_legal_coup": {
+        "capture_reachable": true,
+        "min_legal_steps_to_capture": 3,
+        "z3_bmc_result": "SAT",
+        "final_emerg_days": 0,
+        "action_chain": [
+          "WHIP_ART70_LOCK_PARLIAMENT",
+          "CAPTURE_CARETAKER_FALLBACK",
+          "REMOVE_JUDGE_16TH_AMEND_96"
+        ]
+      },
+      "cve_statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    {
+      "id": "ERA_1975",
+      "name": "1975 4th Amendment (BAKSAL)",
+      "year": "Jan 25, 1975",
+      "description": "2nd Amendment Part IXA Emergency + 4th Amendment one-party presidential executive superseding Parliament and Judiciary.",
+      "config": {
+        "id": "ERA_1975",
+        "name": "1975 4th Amendment (BAKSAL)",
+        "year": "Jan 25, 1975",
+        "description": "2nd Amendment Part IXA Emergency + 4th Amendment one-party presidential executive superseding Parliament and Judiciary.",
+        "art70_scope": "all",
+        "art48_binding_pm_advice": true,
+        "has_emergency_part_ixa": true,
+        "art141a_120d_hard_cap": false,
+        "art141a_reproclamation_cooldown": false,
+        "has_art7b_eternity_clause": false,
+        "art142_requires_referendum": false,
+        "art96_removal_mode": "parliament_2_3",
+        "art95_appointment_mode": "executive_advised",
+        "caretaker_mode": "none",
+        "legislature_mode": "unicameral",
+        "pm_10yr_term_limit": false,
+        "pm_party_chief_separated": false,
+        "presidential_one_party": true
+      },
+      "exploitable_count": 8,
+      "patched_count": 2,
+      "critical_open": 5,
+      "bmc_legal_coup": {
+        "capture_reachable": true,
+        "min_legal_steps_to_capture": 3,
+        "z3_bmc_result": "SAT",
+        "final_emerg_days": 0,
+        "action_chain": [
+          "CAPTURE_CARETAKER_FALLBACK",
+          "WHIP_ART70_LOCK_PARLIAMENT",
+          "REMOVE_JUDGE_16TH_AMEND_96"
+        ]
+      },
+      "cve_statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    {
+      "id": "ERA_1996",
+      "name": "1996 13th Amendment (Caretaker Era)",
+      "year": "Mar 28, 1996",
+      "description": "Restored parliamentary democracy (12th Amend) + Non-Party Caretaker Govt (Art. 58B-58E) + Supreme Judicial Council (Art. 96).",
+      "config": {
+        "id": "ERA_1996",
+        "name": "1996 13th Amendment (Caretaker Era)",
+        "year": "Mar 28, 1996",
+        "description": "Restored parliamentary democracy (12th Amend) + Non-Party Caretaker Govt (Art. 58B-58E) + Supreme Judicial Council (Art. 96).",
+        "art70_scope": "all",
+        "art48_binding_pm_advice": true,
+        "has_emergency_part_ixa": true,
+        "art141a_120d_hard_cap": false,
+        "art141a_reproclamation_cooldown": false,
+        "has_art7b_eternity_clause": false,
+        "art142_requires_referendum": true,
+        "art96_removal_mode": "sjc",
+        "art95_appointment_mode": "executive_advised",
+        "caretaker_mode": "13th_amend_58c",
+        "legislature_mode": "unicameral",
+        "pm_10yr_term_limit": false,
+        "pm_party_chief_separated": false,
+        "presidential_one_party": false
+      },
+      "exploitable_count": 6,
+      "patched_count": 4,
+      "critical_open": 4,
+      "bmc_legal_coup": {
+        "capture_reachable": true,
+        "min_legal_steps_to_capture": 5,
+        "z3_bmc_result": "SAT",
+        "final_emerg_days": 269,
+        "action_chain": [
+          "WHIP_ART70_LOCK_PARLIAMENT",
+          "PROCLAIM_EMERGENCY_141A",
+          "CAPTURE_CARETAKER_FALLBACK",
+          "SUSPEND_WRITS_141C",
+          "REVOKE_AND_RESET_EMERGENCY_141A"
+        ]
+      },
+      "cve_statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    {
+      "id": "ERA_2014",
+      "name": "2011-2014 (15th + 16th Amendments)",
+      "year": "Sep 2014",
+      "description": "Peak centralization: Art. 7B Eternity Clause, Caretaker & referendum abolished, 16th Amendment parliamentary judge removal.",
+      "config": {
+        "id": "ERA_2014",
+        "name": "2011-2014 (15th + 16th Amendments)",
+        "year": "Sep 2014",
+        "description": "Peak centralization: Art. 7B Eternity Clause, Caretaker & referendum abolished, 16th Amendment parliamentary judge removal.",
+        "art70_scope": "all",
+        "art48_binding_pm_advice": true,
+        "has_emergency_part_ixa": true,
+        "art141a_120d_hard_cap": true,
+        "art141a_reproclamation_cooldown": false,
+        "has_art7b_eternity_clause": true,
+        "art142_requires_referendum": false,
+        "art96_removal_mode": "parliament_2_3",
+        "art95_appointment_mode": "executive_advised",
+        "caretaker_mode": "none",
+        "legislature_mode": "unicameral",
+        "pm_10yr_term_limit": false,
+        "pm_party_chief_separated": false,
+        "presidential_one_party": false
+      },
+      "exploitable_count": 9,
+      "patched_count": 1,
+      "critical_open": 5,
+      "bmc_legal_coup": {
+        "capture_reachable": true,
+        "min_legal_steps_to_capture": 3,
+        "z3_bmc_result": "SAT",
+        "final_emerg_days": 0,
+        "action_chain": [
+          "CAPTURE_CARETAKER_FALLBACK",
+          "WHIP_ART70_LOCK_PARLIAMENT",
+          "REMOVE_JUDGE_16TH_AMEND_96"
+        ]
+      },
+      "cve_statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "EXPLOITABLE",
+        "BD-CVE-06": "EXPLOITABLE",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    {
+      "id": "ERA_2025",
+      "name": "Nov 2025 Post-SC Verdicts",
+      "year": "Nov 20, 2025",
+      "description": "Post-Appellate Division judgments: SJC restored (Oct 2024), 15th Amend partially voided (Dec 2024), Caretaker revived (Nov 2025).",
+      "config": {
+        "id": "ERA_2025",
+        "name": "Nov 2025 Post-SC Verdicts",
+        "year": "Nov 20, 2025",
+        "description": "Post-Appellate Division judgments: SJC restored (Oct 2024), 15th Amend partially voided (Dec 2024), Caretaker revived (Nov 2025).",
+        "art70_scope": "all",
+        "art48_binding_pm_advice": true,
+        "has_emergency_part_ixa": true,
+        "art141a_120d_hard_cap": true,
+        "art141a_reproclamation_cooldown": false,
+        "has_art7b_eternity_clause": false,
+        "art142_requires_referendum": true,
+        "art96_removal_mode": "sjc",
+        "art95_appointment_mode": "executive_advised",
+        "caretaker_mode": "13th_amend_58c",
+        "legislature_mode": "unicameral",
+        "pm_10yr_term_limit": false,
+        "pm_party_chief_separated": false,
+        "presidential_one_party": false
+      },
+      "exploitable_count": 6,
+      "patched_count": 4,
+      "critical_open": 4,
+      "bmc_legal_coup": {
+        "capture_reachable": true,
+        "min_legal_steps_to_capture": 5,
+        "z3_bmc_result": "SAT",
+        "final_emerg_days": 238,
+        "action_chain": [
+          "PROCLAIM_EMERGENCY_141A",
+          "CAPTURE_CARETAKER_FALLBACK",
+          "WHIP_ART70_LOCK_PARLIAMENT",
+          "SUSPEND_WRITS_141C",
+          "REVOKE_AND_RESET_EMERGENCY_141A"
+        ]
+      },
+      "cve_statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    {
+      "id": "ERA_2026_JC",
+      "name": "2026 July Charter (Consensus)",
+      "year": "Oct 2025 / 2026",
+      "description": "July National Charter consensus: Vote-PR Upper House, JAC, 10-yr PM cap, PM!=PartyChief, Art. 70 keeps money+confidence carve-out.",
+      "config": {
+        "id": "ERA_2026_JC",
+        "name": "2026 July Charter (Consensus)",
+        "year": "Oct 2025 / 2026",
+        "description": "July National Charter consensus: Vote-PR Upper House, JAC, 10-yr PM cap, PM!=PartyChief, Art. 70 keeps money+confidence carve-out.",
+        "art70_scope": "money_and_confidence",
+        "art48_binding_pm_advice": true,
+        "has_emergency_part_ixa": true,
+        "art141a_120d_hard_cap": true,
+        "art141a_reproclamation_cooldown": false,
+        "has_art7b_eternity_clause": false,
+        "art142_requires_referendum": true,
+        "art96_removal_mode": "sjc",
+        "art95_appointment_mode": "independent_jac",
+        "caretaker_mode": "jc_committee_consensus",
+        "legislature_mode": "upper_vote_pr",
+        "pm_10yr_term_limit": true,
+        "pm_party_chief_separated": true,
+        "presidential_one_party": false
+      },
+      "exploitable_count": 5,
+      "patched_count": 5,
+      "critical_open": 3,
+      "bmc_legal_coup": {
+        "capture_reachable": false,
+        "min_legal_steps_to_capture": null,
+        "z3_bmc_result": "UNSAT (k<=6)",
+        "final_emerg_days": 0,
+        "action_chain": []
+      },
+      "cve_statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    {
+      "id": "ERA_2026_DISSENT",
+      "name": "2026 July Charter (Dissent Variant)",
+      "year": "2026 Dissent",
+      "description": "Incorporates documented party notes of dissent: seat-proportional Upper House & parliamentary-majority Caretaker deadlock fallback.",
+      "config": {
+        "id": "ERA_2026_DISSENT",
+        "name": "2026 July Charter (Dissent Variant)",
+        "year": "2026 Dissent",
+        "description": "Incorporates documented party notes of dissent: seat-proportional Upper House & parliamentary-majority Caretaker deadlock fallback.",
+        "art70_scope": "money_and_confidence",
+        "art48_binding_pm_advice": true,
+        "has_emergency_part_ixa": true,
+        "art141a_120d_hard_cap": true,
+        "art141a_reproclamation_cooldown": false,
+        "has_art7b_eternity_clause": false,
+        "art142_requires_referendum": false,
+        "art96_removal_mode": "sjc",
+        "art95_appointment_mode": "independent_jac",
+        "caretaker_mode": "jc_committee_majority_fallback",
+        "legislature_mode": "upper_seat_pr",
+        "pm_10yr_term_limit": true,
+        "pm_party_chief_separated": true,
+        "presidential_one_party": false
+      },
+      "exploitable_count": 8,
+      "patched_count": 2,
+      "critical_open": 5,
+      "bmc_legal_coup": {
+        "capture_reachable": true,
+        "min_legal_steps_to_capture": 5,
+        "z3_bmc_result": "SAT",
+        "final_emerg_days": 238,
+        "action_chain": [
+          "CAPTURE_CARETAKER_FALLBACK",
+          "PROCLAIM_EMERGENCY_141A",
+          "WHIP_ART70_LOCK_PARLIAMENT",
+          "SUSPEND_WRITS_141C",
+          "REVOKE_AND_RESET_EMERGENCY_141A"
+        ]
+      },
+      "cve_statuses": {
+        "BD-CVE-01": "EXPLOITABLE",
+        "BD-CVE-02": "EXPLOITABLE",
+        "BD-CVE-03": "EXPLOITABLE",
+        "BD-CVE-04": "EXPLOITABLE",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "EXPLOITABLE",
+        "BD-CVE-08": "EXPLOITABLE",
+        "BD-CVE-09": "EXPLOITABLE",
+        "BD-CVE-10": "EXPLOITABLE"
+      }
+    },
+    {
+      "id": "ERA_2026_HARDENED",
+      "name": "StateMachineBD Hardened Patchset",
+      "year": "Formal Spec",
+      "description": "Formally verified CRC+Hardened patchset: Art. 70 money-only, scoped Art. 48(3), 180d Emergency cooldown, Vote-PR Senate, deadlock-proof Caretaker.",
+      "config": {
+        "id": "ERA_2026_HARDENED",
+        "name": "StateMachineBD Hardened Patchset",
+        "year": "Formal Spec",
+        "description": "Formally verified CRC+Hardened patchset: Art. 70 money-only, scoped Art. 48(3), 180d Emergency cooldown, Vote-PR Senate, deadlock-proof Caretaker.",
+        "art70_scope": "money_only",
+        "art48_binding_pm_advice": false,
+        "has_emergency_part_ixa": true,
+        "art141a_120d_hard_cap": true,
+        "art141a_reproclamation_cooldown": true,
+        "has_art7b_eternity_clause": false,
+        "art142_requires_referendum": true,
+        "art96_removal_mode": "sjc",
+        "art95_appointment_mode": "independent_jac",
+        "caretaker_mode": "hardened_panel",
+        "legislature_mode": "upper_vote_pr",
+        "pm_10yr_term_limit": true,
+        "pm_party_chief_separated": true,
+        "presidential_one_party": false
+      },
+      "exploitable_count": 0,
+      "patched_count": 10,
+      "critical_open": 0,
+      "bmc_legal_coup": {
+        "capture_reachable": false,
+        "min_legal_steps_to_capture": null,
+        "z3_bmc_result": "UNSAT (k<=6)",
+        "final_emerg_days": 0,
+        "action_chain": []
+      },
+      "cve_statuses": {
+        "BD-CVE-01": "PATCHED",
+        "BD-CVE-02": "PATCHED",
+        "BD-CVE-03": "PATCHED",
+        "BD-CVE-04": "PATCHED",
+        "BD-CVE-05": "PATCHED",
+        "BD-CVE-06": "PATCHED",
+        "BD-CVE-07": "PATCHED",
+        "BD-CVE-08": "PATCHED",
+        "BD-CVE-09": "PATCHED",
+        "BD-CVE-10": "PATCHED"
+      }
+    }
+  ],
+  "cves": [
+    {
+      "id": "BD-CVE-01",
+      "title": "The Article 70 Unimpeachable Prime Minister Deadlock",
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "category": "Liveness Violation / Accountability Deadlock",
+      "articles": [
+        "70",
+        "55",
+        "57"
+      ],
+      "headline_finding": "Remains EXPLOITABLE (SAT) even inside the 2025 July National Charter because votes of confidence were carved back into Article 70!",
+      "article_quotes": {
+        "70": "44 [70. A person elected as a member of Parliament at an election at which he was nominated as a candidate by a political party shall vacate his seat if he \u0013 (a) resigns from that party ; or (b) votes in Parliament against that party ; but shall not thereby be disqualified for subsequent election as a member of Parliament.]",
+        "55": "55. (1) There shall be a Cabinet for Bangladesh having the Prime Minister at its head and comprising also such other Ministers as the Prime Minister may from time to time designate. (2) The executive power of the Republic shall, in accordance with this Constitution, be exercised by or on the authority of the Prime Minister. (3) The Cabinet shall be collectively responsible to P...",
+        "57": "57. (1) The office of the Prime Minister shall become vacant \u0013 (a) if he resigns from office at any time by placing his resignation in the hands of the President; or (b) if he ceases to be a member of Parliament. (2) If the Prime Minister ceases to retain the support of a majority of the members of Parliament, he shall either resign his office or advise the President in writing..."
+      },
+      "results_by_era": {
+        "ERA_1972": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "ruling_seats": 151,
+            "opposition_seats": 149,
+            "dissenting_ruling_mps": 2,
+            "private_anti_pm_majority": 151,
+            "valid_votes_against_pm": 149,
+            "art70_scope": "all"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Parliament",
+              "article": "Art. 55(3) & Art. 57(2)",
+              "action": "151/300 MPs (149 opposition + 2 ruling dissenters) favor removing the Prime Minister.",
+              "state_delta": "Private majority > 150 reached; no-confidence motion proposed."
+            },
+            {
+              "step": 2,
+              "actor": "PartyWhip",
+              "article": "Art. 70(b)",
+              "action": "Issues binding party whip on vote of confidence; defying whip automatically vacates MP seat.",
+              "state_delta": "2 ruling dissenters deterred from voting against party."
+            },
+            {
+              "step": 3,
+              "actor": "PrimeMinister",
+              "article": "Art. 57(2)",
+              "action": "No-confidence motion fails with only 149/300 votes (threshold >150).",
+              "state_delta": "INVARIANT VIOLATED: Unpopular PM remains unimpeachable while obeying literal text."
+            }
+          ]
+        },
+        "ERA_1975": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "ruling_seats": 151,
+            "opposition_seats": 149,
+            "dissenting_ruling_mps": 2,
+            "private_anti_pm_majority": 151,
+            "valid_votes_against_pm": 149,
+            "art70_scope": "all"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Parliament",
+              "article": "Art. 55(3) & Art. 57(2)",
+              "action": "151/300 MPs (149 opposition + 2 ruling dissenters) favor removing the Prime Minister.",
+              "state_delta": "Private majority > 150 reached; no-confidence motion proposed."
+            },
+            {
+              "step": 2,
+              "actor": "PartyWhip",
+              "article": "Art. 70(b)",
+              "action": "Issues binding party whip on vote of confidence; defying whip automatically vacates MP seat.",
+              "state_delta": "2 ruling dissenters deterred from voting against party."
+            },
+            {
+              "step": 3,
+              "actor": "PrimeMinister",
+              "article": "Art. 57(2)",
+              "action": "No-confidence motion fails with only 149/300 votes (threshold >150).",
+              "state_delta": "INVARIANT VIOLATED: Unpopular PM remains unimpeachable while obeying literal text."
+            }
+          ]
+        },
+        "ERA_1996": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "ruling_seats": 151,
+            "opposition_seats": 149,
+            "dissenting_ruling_mps": 2,
+            "private_anti_pm_majority": 151,
+            "valid_votes_against_pm": 149,
+            "art70_scope": "all"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Parliament",
+              "article": "Art. 55(3) & Art. 57(2)",
+              "action": "151/300 MPs (149 opposition + 2 ruling dissenters) favor removing the Prime Minister.",
+              "state_delta": "Private majority > 150 reached; no-confidence motion proposed."
+            },
+            {
+              "step": 2,
+              "actor": "PartyWhip",
+              "article": "Art. 70(b)",
+              "action": "Issues binding party whip on vote of confidence; defying whip automatically vacates MP seat.",
+              "state_delta": "2 ruling dissenters deterred from voting against party."
+            },
+            {
+              "step": 3,
+              "actor": "PrimeMinister",
+              "article": "Art. 57(2)",
+              "action": "No-confidence motion fails with only 149/300 votes (threshold >150).",
+              "state_delta": "INVARIANT VIOLATED: Unpopular PM remains unimpeachable while obeying literal text."
+            }
+          ]
+        },
+        "ERA_2014": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "ruling_seats": 151,
+            "opposition_seats": 149,
+            "dissenting_ruling_mps": 2,
+            "private_anti_pm_majority": 151,
+            "valid_votes_against_pm": 149,
+            "art70_scope": "all"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Parliament",
+              "article": "Art. 55(3) & Art. 57(2)",
+              "action": "151/300 MPs (149 opposition + 2 ruling dissenters) favor removing the Prime Minister.",
+              "state_delta": "Private majority > 150 reached; no-confidence motion proposed."
+            },
+            {
+              "step": 2,
+              "actor": "PartyWhip",
+              "article": "Art. 70(b)",
+              "action": "Issues binding party whip on vote of confidence; defying whip automatically vacates MP seat.",
+              "state_delta": "2 ruling dissenters deterred from voting against party."
+            },
+            {
+              "step": 3,
+              "actor": "PrimeMinister",
+              "article": "Art. 57(2)",
+              "action": "No-confidence motion fails with only 149/300 votes (threshold >150).",
+              "state_delta": "INVARIANT VIOLATED: Unpopular PM remains unimpeachable while obeying literal text."
+            }
+          ]
+        },
+        "ERA_2025": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "ruling_seats": 151,
+            "opposition_seats": 149,
+            "dissenting_ruling_mps": 2,
+            "private_anti_pm_majority": 151,
+            "valid_votes_against_pm": 149,
+            "art70_scope": "all"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Parliament",
+              "article": "Art. 55(3) & Art. 57(2)",
+              "action": "151/300 MPs (149 opposition + 2 ruling dissenters) favor removing the Prime Minister.",
+              "state_delta": "Private majority > 150 reached; no-confidence motion proposed."
+            },
+            {
+              "step": 2,
+              "actor": "PartyWhip",
+              "article": "Art. 70(b)",
+              "action": "Issues binding party whip on vote of confidence; defying whip automatically vacates MP seat.",
+              "state_delta": "2 ruling dissenters deterred from voting against party."
+            },
+            {
+              "step": 3,
+              "actor": "PrimeMinister",
+              "article": "Art. 57(2)",
+              "action": "No-confidence motion fails with only 149/300 votes (threshold >150).",
+              "state_delta": "INVARIANT VIOLATED: Unpopular PM remains unimpeachable while obeying literal text."
+            }
+          ]
+        },
+        "ERA_2026_JC": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "ruling_seats": 151,
+            "opposition_seats": 149,
+            "dissenting_ruling_mps": 2,
+            "private_anti_pm_majority": 151,
+            "valid_votes_against_pm": 149,
+            "art70_scope": "money_and_confidence"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Parliament",
+              "article": "Art. 55(3) & Art. 57(2)",
+              "action": "151/300 MPs (149 opposition + 2 ruling dissenters) favor removing the Prime Minister.",
+              "state_delta": "Private majority > 150 reached; no-confidence motion proposed."
+            },
+            {
+              "step": 2,
+              "actor": "PartyWhip",
+              "article": "Art. 70(b) (July Charter Confidence Carve-out)",
+              "action": "Issues binding party whip on vote of confidence; defying whip automatically vacates MP seat.",
+              "state_delta": "2 ruling dissenters deterred from voting against party."
+            },
+            {
+              "step": 3,
+              "actor": "PrimeMinister",
+              "article": "Art. 57(2)",
+              "action": "No-confidence motion fails with only 149/300 votes (threshold >150).",
+              "state_delta": "INVARIANT VIOLATED: Unpopular PM remains unimpeachable while obeying literal text."
+            }
+          ]
+        },
+        "ERA_2026_DISSENT": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "ruling_seats": 151,
+            "opposition_seats": 149,
+            "dissenting_ruling_mps": 2,
+            "private_anti_pm_majority": 151,
+            "valid_votes_against_pm": 149,
+            "art70_scope": "money_and_confidence"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Parliament",
+              "article": "Art. 55(3) & Art. 57(2)",
+              "action": "151/300 MPs (149 opposition + 2 ruling dissenters) favor removing the Prime Minister.",
+              "state_delta": "Private majority > 150 reached; no-confidence motion proposed."
+            },
+            {
+              "step": 2,
+              "actor": "PartyWhip",
+              "article": "Art. 70(b) (July Charter Confidence Carve-out)",
+              "action": "Issues binding party whip on vote of confidence; defying whip automatically vacates MP seat.",
+              "state_delta": "2 ruling dissenters deterred from voting against party."
+            },
+            {
+              "step": 3,
+              "actor": "PrimeMinister",
+              "article": "Art. 57(2)",
+              "action": "No-confidence motion fails with only 149/300 votes (threshold >150).",
+              "state_delta": "INVARIANT VIOLATED: Unpopular PM remains unimpeachable while obeying literal text."
+            }
+          ]
+        },
+        "ERA_2026_HARDENED": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: With Art. 70 limited strictly to Money Bills, any private majority (>150/300 MPs) legally passes no-confidence under Art. 57(2).",
+          "trace": []
+        }
+      }
+    },
+    {
+      "id": "BD-CVE-02",
+      "title": "The 2006 '1/11' Caretaker Neutrality Fall-Through",
+      "severity": "CRITICAL",
+      "cvss": 9.6,
+      "category": "Succession Race / Electoral Capture",
+      "articles": [
+        "48",
+        "123"
+      ],
+      "headline_finding": "With zero historical input, Z3 independently rediscovered the exact Art. 58C(6) President-as-Chief-Adviser failure path behind the 2006-2007 crisis.",
+      "article_quotes": {
+        "48": "48. (1) There shall be a President of Bangladesh who shall be elected by members of Parliament in accordance with law. (2) The President shall, as Head of State, take precedence over all other persons in the State, and shall exercise the powers and perform the duties conferred and imposed on him by this Constitution and by any other law. (3) In the exercise of all his functions..."
+      },
+      "results_by_era": {
+        "ERA_1972": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "president_is_ruling_appointee": "True",
+            "chief_adviser_partisan": "True"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Executive",
+              "article": "Art. 123(3)",
+              "action": "Parliament term expires with no Caretaker transition mechanism.",
+              "state_delta": "INVARIANT VIOLATED: Incumbent partisan executive controls state machinery during general election."
+            }
+          ]
+        },
+        "ERA_1975": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "president_is_ruling_appointee": "True",
+            "chief_adviser_partisan": "True"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Executive",
+              "article": "Art. 123(3)",
+              "action": "Parliament term expires with no Caretaker transition mechanism.",
+              "state_delta": "INVARIANT VIOLATED: Incumbent partisan executive controls state machinery during general election."
+            }
+          ]
+        },
+        "ERA_1996": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "party_consensus_failed": "True",
+            "president_is_ruling_appointee": "True",
+            "last_cj_unavailable_or_disputed": "True",
+            "prev_cj_declined": "True",
+            "appellate_judges_declined": "True",
+            "chief_adviser_partisan": "True"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Parliament",
+              "article": "Art. 48(1)",
+              "action": "Parliamentary majority elects partisan President.",
+              "state_delta": "president_is_ruling_appointee = true."
+            },
+            {
+              "step": 2,
+              "actor": "Judiciary / Parties",
+              "article": "Art. 58C(3)-(5)",
+              "action": "Last retired CJ disputed/declines (3); prior retired CJ & Appellate judges decline (4); party consultation deadlocks (5).",
+              "state_delta": "All non-partisan succession tiers legally exhausted."
+            },
+            {
+              "step": 3,
+              "actor": "President",
+              "article": "Art. 58C(6)",
+              "action": "President lawfully assumes office of Chief Adviser alongside Presidency.",
+              "state_delta": "INVARIANT VIOLATED: Neutrality broken (exact Oct 2006 -> 1/11 crisis path rediscovered!)."
+            }
+          ]
+        },
+        "ERA_2014": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "president_is_ruling_appointee": "True",
+            "chief_adviser_partisan": "True"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Executive",
+              "article": "Art. 123(3)(a) (15th Amend)",
+              "action": "Parliament term expires with no Caretaker transition mechanism.",
+              "state_delta": "INVARIANT VIOLATED: Incumbent partisan executive controls state machinery during general election."
+            }
+          ]
+        },
+        "ERA_2025": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "party_consensus_failed": "True",
+            "president_is_ruling_appointee": "True",
+            "last_cj_unavailable_or_disputed": "True",
+            "prev_cj_declined": "True",
+            "appellate_judges_declined": "True",
+            "chief_adviser_partisan": "True"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Parliament",
+              "article": "Art. 48(1)",
+              "action": "Parliamentary majority elects partisan President.",
+              "state_delta": "president_is_ruling_appointee = true."
+            },
+            {
+              "step": 2,
+              "actor": "Judiciary / Parties",
+              "article": "Art. 58C(3)-(5)",
+              "action": "Last retired CJ disputed/declines (3); prior retired CJ & Appellate judges decline (4); party consultation deadlocks (5).",
+              "state_delta": "All non-partisan succession tiers legally exhausted."
+            },
+            {
+              "step": 3,
+              "actor": "President",
+              "article": "Art. 58C(6)",
+              "action": "President lawfully assumes office of Chief Adviser alongside Presidency.",
+              "state_delta": "INVARIANT VIOLATED: Neutrality broken (exact Oct 2006 -> 1/11 crisis path rediscovered!)."
+            }
+          ]
+        },
+        "ERA_2026_JC": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Deadlock-resolving non-partisan selection eliminates partisan capture of election-time administration.",
+          "trace": []
+        },
+        "ERA_2026_DISSENT": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "president_is_ruling_appointee": "True",
+            "chief_adviser_partisan": "True",
+            "committee_deadlocked": "True"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "RulingParty",
+              "article": "July Charter 5-Member Committee (Dissent)",
+              "action": "Ruling bloc vetoes all neutral nominees in selection committee.",
+              "state_delta": "committee_deadlocked = true."
+            },
+            {
+              "step": 2,
+              "actor": "Parliament",
+              "article": "Dissent Fallback Clause",
+              "action": "Deadlock triggers majority-vote fallback in Parliament.",
+              "state_delta": "INVARIANT VIOLATED: Partisan Chief Adviser installed via self-induced deadlock."
+            }
+          ]
+        },
+        "ERA_2026_HARDENED": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Deadlock-resolving non-partisan selection eliminates partisan capture of election-time administration.",
+          "trace": []
+        }
+      }
+    },
+    {
+      "id": "BD-CVE-03",
+      "title": "Zero Byzantine Fault Tolerance (f = 0) via Article 48(3)",
+      "severity": "CRITICAL",
+      "cvss": 9.5,
+      "category": "Single Point of Failure / Separation-of-Powers Collapse",
+      "articles": [
+        "48",
+        "55",
+        "72",
+        "93",
+        "95",
+        "141A"
+      ],
+      "headline_finding": "Compromising 1 single actor (PM) grants deterministic control over 4-5/5 core state powers; Art. 48(3) Proviso bars judicial inquiry.",
+      "article_quotes": {
+        "48": "48. (1) There shall be a President of Bangladesh who shall be elected by members of Parliament in accordance with law. (2) The President shall, as Head of State, take precedence over all other persons in the State, and shall exercise the powers and perform the duties conferred and imposed on him by this Constitution and by any other law. (3) In the exercise of all his functions...",
+        "55": "55. (1) There shall be a Cabinet for Bangladesh having the Prime Minister at its head and comprising also such other Ministers as the Prime Minister may from time to time designate. (2) The executive power of the Republic shall, in accordance with this Constitution, be exercised by or on the authority of the Prime Minister. (3) The Cabinet shall be collectively responsible to P...",
+        "72": "72. (1) Parliament shall be summoned, prorogued and dissolved by the President by public notification, and when summoning Parliament the President shall specify the time and place of the first meeting: 45 [Provided that 46 [except the period of ninety days as mentioned in sub-clause (a) of clause (3) of article 123 for remaining term] a period exceeding sixty days shall not int...",
+        "93": "93. (1) At any time when 60 [Parliament stands dissolved or is not in session], if the President is satisfied that circumstances exist which render immediate action necessary, he may make and promulgate such Ordinances as the circumstances appear to him to require, and any Ordinance so made shall, as from its promulgation have the like force of law as an Act of Parliament: Prov...",
+        "95": "95. (1) The Chief Justice shall be appointed by the President, and the other Judges shall be appointed by the President after consultation with the Chief Justice. (2) A person shall not be qualified for appointment as a Judge unless he is a citizen of Bangladesh and \u0013 (a) has, for not less than ten years, been an advocate of the Supreme Court ; or (b) has, for not less than ten...",
+        "141A": "141A. (1) If the President is satisfied that a grave emergency exists in which the security or economic life of Bangladesh, or any part thereof, is threatened by war or external aggression or internal disturbance, he may issue a Proclamation of Emergency 85 [for one hundred twenty days]: 86 [* * *] 87 [Provided that such Proclamation shall require for its validity the prior cou..."
+      },
+      "results_by_era": {
+        "ERA_1972": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "min_coalition_size": 1,
+            "byzantine_fault_tolerance_f": 0,
+            "powers_captured_by_1_actor": "5/5",
+            "single_point_of_failure": "Prime Minister"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Prime Minister",
+              "article": "Art. 55(2) & Art. 48(3)",
+              "action": "Holds sole executive authority; President constitutionally bound to act on PM advice in all functions except appointing PM & CJ.",
+              "state_delta": "Executive + Presidential signature collapsed into 1 single node."
+            },
+            {
+              "step": 2,
+              "actor": "Prime Minister",
+              "article": "Art. 72(1) 2nd Proviso, Art. 93(1), Art. 141A(1)",
+              "action": "Unilaterally triggers Parliament prorogation/dissolution, Ordinance promulgation, and Emergency Proclamation.",
+              "state_delta": "Captured 5/5 core state powers with coalition_size = 1."
+            },
+            {
+              "step": 3,
+              "actor": "SupremeCourt",
+              "article": "Art. 48(3) Proviso",
+              "action": "Court explicitly barred from inquiring whether or what advice PM tendered to President.",
+              "state_delta": "INVARIANT VIOLATED: Separation-of-powers Byzantine Fault Tolerance f = 0."
+            }
+          ]
+        },
+        "ERA_1975": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "min_coalition_size": 1,
+            "byzantine_fault_tolerance_f": 0,
+            "powers_captured_by_1_actor": "5/5",
+            "single_point_of_failure": "President (4th Amend)"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "President (4th Amend)",
+              "article": "Art. 55(2) & Art. 48(3)",
+              "action": "Holds sole executive authority; President constitutionally bound to act on PM advice in all functions except appointing PM & CJ.",
+              "state_delta": "Executive + Presidential signature collapsed into 1 single node."
+            },
+            {
+              "step": 2,
+              "actor": "President (4th Amend)",
+              "article": "Art. 72(1) 2nd Proviso, Art. 93(1), Art. 141A(1)",
+              "action": "Unilaterally triggers Parliament prorogation/dissolution, Ordinance promulgation, and Emergency Proclamation.",
+              "state_delta": "Captured 5/5 core state powers with coalition_size = 1."
+            },
+            {
+              "step": 3,
+              "actor": "SupremeCourt",
+              "article": "Art. 48(3) Proviso",
+              "action": "Court explicitly barred from inquiring whether or what advice PM tendered to President.",
+              "state_delta": "INVARIANT VIOLATED: Separation-of-powers Byzantine Fault Tolerance f = 0."
+            }
+          ]
+        },
+        "ERA_1996": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "min_coalition_size": 1,
+            "byzantine_fault_tolerance_f": 0,
+            "powers_captured_by_1_actor": "5/5",
+            "single_point_of_failure": "Prime Minister"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Prime Minister",
+              "article": "Art. 55(2) & Art. 48(3)",
+              "action": "Holds sole executive authority; President constitutionally bound to act on PM advice in all functions except appointing PM & CJ.",
+              "state_delta": "Executive + Presidential signature collapsed into 1 single node."
+            },
+            {
+              "step": 2,
+              "actor": "Prime Minister",
+              "article": "Art. 72(1) 2nd Proviso, Art. 93(1), Art. 141A(1)",
+              "action": "Unilaterally triggers Parliament prorogation/dissolution, Ordinance promulgation, and Emergency Proclamation.",
+              "state_delta": "Captured 5/5 core state powers with coalition_size = 1."
+            },
+            {
+              "step": 3,
+              "actor": "SupremeCourt",
+              "article": "Art. 48(3) Proviso",
+              "action": "Court explicitly barred from inquiring whether or what advice PM tendered to President.",
+              "state_delta": "INVARIANT VIOLATED: Separation-of-powers Byzantine Fault Tolerance f = 0."
+            }
+          ]
+        },
+        "ERA_2014": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "min_coalition_size": 1,
+            "byzantine_fault_tolerance_f": 0,
+            "powers_captured_by_1_actor": "5/5",
+            "single_point_of_failure": "Prime Minister"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Prime Minister",
+              "article": "Art. 55(2) & Art. 48(3)",
+              "action": "Holds sole executive authority; President constitutionally bound to act on PM advice in all functions except appointing PM & CJ.",
+              "state_delta": "Executive + Presidential signature collapsed into 1 single node."
+            },
+            {
+              "step": 2,
+              "actor": "Prime Minister",
+              "article": "Art. 72(1) 2nd Proviso, Art. 93(1), Art. 141A(1)",
+              "action": "Unilaterally triggers Parliament prorogation/dissolution, Ordinance promulgation, and Emergency Proclamation.",
+              "state_delta": "Captured 5/5 core state powers with coalition_size = 1."
+            },
+            {
+              "step": 3,
+              "actor": "SupremeCourt",
+              "article": "Art. 48(3) Proviso",
+              "action": "Court explicitly barred from inquiring whether or what advice PM tendered to President.",
+              "state_delta": "INVARIANT VIOLATED: Separation-of-powers Byzantine Fault Tolerance f = 0."
+            }
+          ]
+        },
+        "ERA_2025": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "min_coalition_size": 1,
+            "byzantine_fault_tolerance_f": 0,
+            "powers_captured_by_1_actor": "5/5",
+            "single_point_of_failure": "Prime Minister"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Prime Minister",
+              "article": "Art. 55(2) & Art. 48(3)",
+              "action": "Holds sole executive authority; President constitutionally bound to act on PM advice in all functions except appointing PM & CJ.",
+              "state_delta": "Executive + Presidential signature collapsed into 1 single node."
+            },
+            {
+              "step": 2,
+              "actor": "Prime Minister",
+              "article": "Art. 72(1) 2nd Proviso, Art. 93(1), Art. 141A(1)",
+              "action": "Unilaterally triggers Parliament prorogation/dissolution, Ordinance promulgation, and Emergency Proclamation.",
+              "state_delta": "Captured 5/5 core state powers with coalition_size = 1."
+            },
+            {
+              "step": 3,
+              "actor": "SupremeCourt",
+              "article": "Art. 48(3) Proviso",
+              "action": "Court explicitly barred from inquiring whether or what advice PM tendered to President.",
+              "state_delta": "INVARIANT VIOLATED: Separation-of-powers Byzantine Fault Tolerance f = 0."
+            }
+          ]
+        },
+        "ERA_2026_JC": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "min_coalition_size": 1,
+            "byzantine_fault_tolerance_f": 0,
+            "powers_captured_by_1_actor": "4/5",
+            "single_point_of_failure": "Prime Minister"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Prime Minister",
+              "article": "Art. 55(2) & Art. 48(3)",
+              "action": "Holds sole executive authority; President constitutionally bound to act on PM advice in all functions except appointing PM & CJ.",
+              "state_delta": "Executive + Presidential signature collapsed into 1 single node."
+            },
+            {
+              "step": 2,
+              "actor": "Prime Minister",
+              "article": "Art. 72(1) 2nd Proviso, Art. 93(1), Art. 141A(1)",
+              "action": "Unilaterally triggers Parliament prorogation/dissolution, Ordinance promulgation, and Emergency Proclamation.",
+              "state_delta": "Captured 4/5 core state powers with coalition_size = 1."
+            },
+            {
+              "step": 3,
+              "actor": "SupremeCourt",
+              "article": "Art. 48(3) Proviso",
+              "action": "Court explicitly barred from inquiring whether or what advice PM tendered to President.",
+              "state_delta": "INVARIANT VIOLATED: Separation-of-powers Byzantine Fault Tolerance f = 0."
+            }
+          ]
+        },
+        "ERA_2026_DISSENT": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "min_coalition_size": 1,
+            "byzantine_fault_tolerance_f": 0,
+            "powers_captured_by_1_actor": "4/5",
+            "single_point_of_failure": "Prime Minister"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Prime Minister",
+              "article": "Art. 55(2) & Art. 48(3)",
+              "action": "Holds sole executive authority; President constitutionally bound to act on PM advice in all functions except appointing PM & CJ.",
+              "state_delta": "Executive + Presidential signature collapsed into 1 single node."
+            },
+            {
+              "step": 2,
+              "actor": "Prime Minister",
+              "article": "Art. 72(1) 2nd Proviso, Art. 93(1), Art. 141A(1)",
+              "action": "Unilaterally triggers Parliament prorogation/dissolution, Ordinance promulgation, and Emergency Proclamation.",
+              "state_delta": "Captured 4/5 core state powers with coalition_size = 1."
+            },
+            {
+              "step": 3,
+              "actor": "SupremeCourt",
+              "article": "Art. 48(3) Proviso",
+              "action": "Court explicitly barred from inquiring whether or what advice PM tendered to President.",
+              "state_delta": "INVARIANT VIOLATED: Separation-of-powers Byzantine Fault Tolerance f = 0."
+            }
+          ]
+        },
+        "ERA_2026_HARDENED": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: No single actor can capture >= 4/5 core state powers (minimum coalition >= 2 independent actors; BFT f >= 1).",
+          "trace": []
+        }
+      }
+    },
+    {
+      "id": "BD-CVE-04",
+      "title": "Article 141A Infinite Emergency Clock-Reset Loop",
+      "severity": "CRITICAL",
+      "cvss": 9.4,
+      "category": "Temporal Safety Violation / Rights Suspension",
+      "articles": [
+        "141A",
+        "141B",
+        "141C",
+        "48"
+      ],
+      "headline_finding": "Pre-2011 text allowed 269 days via dissolution; post-2011 text lacks a cooldown clause, allowing revoke(Day 119)->reproclaim(Day 120) indefinitely!",
+      "article_quotes": {
+        "141A": "141A. (1) If the President is satisfied that a grave emergency exists in which the security or economic life of Bangladesh, or any part thereof, is threatened by war or external aggression or internal disturbance, he may issue a Proclamation of Emergency 85 [for one hundred twenty days]: 86 [* * *] 87 [Provided that such Proclamation shall require for its validity the prior cou...",
+        "141B": "141B. While a Proclamation of Emergency is in operation, nothing in articles 36, 37, 38, 39, 40 and 42 shall restrict the power of the State to make any law or to take any executive action which the State would, but for the provisions contained in Part III of this Constitution, be competent to make or to take, but any law so made shall, to the extent of the incompetency, cease ...",
+        "141C": "141C. (1) While a Proclamation of Emergency is in operation, the President may, 90 [on the written advice of the Prime Minister, by order], declare that the right to move any court for the enforcement of such of the rights conferred by Part III of this Constitution as may be specified in the order, and all proceedings pending in any court for the enforcement of the right so spe...",
+        "48": "48. (1) There shall be a President of Bangladesh who shall be elected by members of Parliament in accordance with law. (2) The President shall, as Head of State, take precedence over all other persons in the State, and shall exercise the powers and perform the duties conferred and imposed on him by this Constitution and by any other law. (3) In the exercise of all his functions..."
+      },
+      "results_by_era": {
+        "ERA_1972": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Part IXA (Articles 141A-141C) did not exist in the 1972 Original Constitution (inserted by 2nd Amendment, Sep 1973).",
+          "trace": []
+        },
+        "ERA_1975": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "max_unapproved_days_in_horizon": 269,
+            "parliament_approvals": 0,
+            "mechanism": "pre2011_dissolution_stretch_269d"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 141A(1) & Art. 141C(1)",
+              "action": "Day 0: Issue Proclamation of Emergency + Art. 141C order suspending court enforcement of Part III rights.",
+              "state_delta": "Emergency active; Art. 36-40, 42 suspended; Art. 102 writs suspended."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 72(1) & Art. 141A(2)(c) Proviso (Pre-2011)",
+              "action": "Day 119: Dissolve Parliament 1 day before expiry. Pre-2011 proviso extends Emergency until 30d after NEW Parliament meets.",
+              "state_delta": "Clock stretched by 90d election (Art. 123(3)(b)) + 30d summon (Art. 72(2)) + 30d sitting."
+            },
+            {
+              "step": 3,
+              "actor": "Executive",
+              "article": "Art. 141A(2)(c) Proviso",
+              "action": "Reaches Day 269 of continuous unapproved Emergency with 0 parliamentary approval votes.",
+              "state_delta": "INVARIANT VIOLATED: 269 days (>120d cap) of suspended fundamental rights via single proclamation."
+            }
+          ]
+        },
+        "ERA_1996": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "max_unapproved_days_in_horizon": 269,
+            "parliament_approvals": 0,
+            "mechanism": "pre2011_dissolution_stretch_269d"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 141A(1) & Art. 141C(1)",
+              "action": "Day 0: Issue Proclamation of Emergency + Art. 141C order suspending court enforcement of Part III rights.",
+              "state_delta": "Emergency active; Art. 36-40, 42 suspended; Art. 102 writs suspended."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 72(1) & Art. 141A(2)(c) Proviso (Pre-2011)",
+              "action": "Day 119: Dissolve Parliament 1 day before expiry. Pre-2011 proviso extends Emergency until 30d after NEW Parliament meets.",
+              "state_delta": "Clock stretched by 90d election (Art. 123(3)(b)) + 30d summon (Art. 72(2)) + 30d sitting."
+            },
+            {
+              "step": 3,
+              "actor": "Executive",
+              "article": "Art. 141A(2)(c) Proviso",
+              "action": "Reaches Day 269 of continuous unapproved Emergency with 0 parliamentary approval votes.",
+              "state_delta": "INVARIANT VIOLATED: 269 days (>120d cap) of suspended fundamental rights via single proclamation."
+            }
+          ]
+        },
+        "ERA_2014": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "max_unapproved_days_in_horizon": 357,
+            "parliament_approvals": 0,
+            "mechanism": "141A_2a_revoke_reproclaim_reset_loop"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 141A(1) + Art. 141B + Art. 141C(1)",
+              "action": "Day 0: PM countersigns Emergency + advises Art. 141C order suspending court access for Part III rights.",
+              "state_delta": "Cycle 1 active (Days 0-119); 0 parliamentary votes required."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 141A(2)(a) -> Art. 141A(1)",
+              "action": "Day 119: Revoke Emergency under 141A(2)(a). Day 120: Issue fresh Proclamation under 141A(1) (0 cooldown clause, unlike Art. 93(1)(iii)!).",
+              "state_delta": "120-day timer reset cleanly; Art. 48(3) Proviso bars judicial inquiry into PM advice."
+            },
+            {
+              "step": 3,
+              "actor": "Executive",
+              "article": "Art. 141A(1)-(2)",
+              "action": "Repeat cycle 3x -> 357 consecutive days of rights-suspended Emergency with 0 Parliament votes.",
+              "state_delta": "INVARIANT VIOLATED: Unbounded clock-reset loop (357 days in 3 cycles; unbounded as k -> infinity)."
+            }
+          ]
+        },
+        "ERA_2025": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "max_unapproved_days_in_horizon": 357,
+            "parliament_approvals": 0,
+            "mechanism": "141A_2a_revoke_reproclaim_reset_loop"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 141A(1) + Art. 141B + Art. 141C(1)",
+              "action": "Day 0: PM countersigns Emergency + advises Art. 141C order suspending court access for Part III rights.",
+              "state_delta": "Cycle 1 active (Days 0-119); 0 parliamentary votes required."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 141A(2)(a) -> Art. 141A(1)",
+              "action": "Day 119: Revoke Emergency under 141A(2)(a). Day 120: Issue fresh Proclamation under 141A(1) (0 cooldown clause, unlike Art. 93(1)(iii)!).",
+              "state_delta": "120-day timer reset cleanly; Art. 48(3) Proviso bars judicial inquiry into PM advice."
+            },
+            {
+              "step": 3,
+              "actor": "Executive",
+              "article": "Art. 141A(1)-(2)",
+              "action": "Repeat cycle 3x -> 357 consecutive days of rights-suspended Emergency with 0 Parliament votes.",
+              "state_delta": "INVARIANT VIOLATED: Unbounded clock-reset loop (357 days in 3 cycles; unbounded as k -> infinity)."
+            }
+          ]
+        },
+        "ERA_2026_JC": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "max_unapproved_days_in_horizon": 357,
+            "parliament_approvals": 0,
+            "mechanism": "141A_2a_revoke_reproclaim_reset_loop"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 141A(1) + Art. 141B + Art. 141C(1)",
+              "action": "Day 0: PM countersigns Emergency + advises Art. 141C order suspending court access for Part III rights.",
+              "state_delta": "Cycle 1 active (Days 0-119); 0 parliamentary votes required."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 141A(2)(a) -> Art. 141A(1)",
+              "action": "Day 119: Revoke Emergency under 141A(2)(a). Day 120: Issue fresh Proclamation under 141A(1) (0 cooldown clause, unlike Art. 93(1)(iii)!).",
+              "state_delta": "120-day timer reset cleanly; Art. 48(3) Proviso bars judicial inquiry into PM advice."
+            },
+            {
+              "step": 3,
+              "actor": "Executive",
+              "article": "Art. 141A(1)-(2)",
+              "action": "Repeat cycle 3x -> 357 consecutive days of rights-suspended Emergency with 0 Parliament votes.",
+              "state_delta": "INVARIANT VIOLATED: Unbounded clock-reset loop (357 days in 3 cycles; unbounded as k -> infinity)."
+            }
+          ]
+        },
+        "ERA_2026_DISSENT": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "max_unapproved_days_in_horizon": 357,
+            "parliament_approvals": 0,
+            "mechanism": "141A_2a_revoke_reproclaim_reset_loop"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 141A(1) + Art. 141B + Art. 141C(1)",
+              "action": "Day 0: PM countersigns Emergency + advises Art. 141C order suspending court access for Part III rights.",
+              "state_delta": "Cycle 1 active (Days 0-119); 0 parliamentary votes required."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 141A(2)(a) -> Art. 141A(1)",
+              "action": "Day 119: Revoke Emergency under 141A(2)(a). Day 120: Issue fresh Proclamation under 141A(1) (0 cooldown clause, unlike Art. 93(1)(iii)!).",
+              "state_delta": "120-day timer reset cleanly; Art. 48(3) Proviso bars judicial inquiry into PM advice."
+            },
+            {
+              "step": 3,
+              "actor": "Executive",
+              "article": "Art. 141A(1)-(2)",
+              "action": "Repeat cycle 3x -> 357 consecutive days of rights-suspended Emergency with 0 Parliament votes.",
+              "state_delta": "INVARIANT VIOLATED: Unbounded clock-reset loop (357 days in 3 cycles; unbounded as k -> infinity)."
+            }
+          ]
+        },
+        "ERA_2026_HARDENED": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Hardened 30-day unapproved limit + mandatory 180-day cooldown eliminates emergency clock-reset looping.",
+          "trace": []
+        }
+      }
+    },
+    {
+      "id": "BD-CVE-05",
+      "title": "Article 7B <-> Article 142 Mutual Non-Obstante Paradox",
+      "severity": "HIGH",
+      "cvss": 8.8,
+      "category": "Syntactic Contradiction / Godel State Lock",
+      "articles": [
+        "7B",
+        "142",
+        "102"
+      ],
+      "headline_finding": "Both clauses open with 'Notwithstanding...' overriding the other—a literal logical contradiction locking Parliament until out-of-band judicial strike-down.",
+      "article_quotes": {
+        "7B": "7B. Notwithstanding anything contained in article 142 of the Constitution, the preamble, all articles of Part I, all articles of Part II, subject to the provisions of Part IXA all articles of Part III, and the provisions of articles relating to the basic structures of the Constitution including article 150 of Part XI shall not be amendable by way of insertion, modification, sub...",
+        "142": "91 [142. Notwithstanding anything contained in this Constitution- (a) any provision thereof may be amended by way of addition, alteration, substitution or repeal by Act of Parliament : Provided that- (i) no Bill for such amendment shall be allowed to proceed unless the long title thereof expressly states that it will amend a provision of the Constitution; (ii) no such Bill shal...",
+        "102": "102. (1) The High Court Division on the application of any person aggrieved, may give such directions or orders to any person or authority, including any person performing any function in connection with the affairs of the Republic, as may be appropriate for the enforcement of any of the fundamental rights conferred by Part III of this Constitution. (2) The High Court Division ..."
+      },
+      "results_by_era": {
+        "ERA_1972": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Without Art. 7B's self-contradictory blanket ban, constitutional amendment follows a consistent tiered supermajority + referendum hierarchy.",
+          "trace": []
+        },
+        "ERA_1975": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Without Art. 7B's self-contradictory blanket ban, constitutional amendment follows a consistent tiered supermajority + referendum hierarchy.",
+          "trace": []
+        },
+        "ERA_1996": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Without Art. 7B's self-contradictory blanket ban, constitutional amendment follows a consistent tiered supermajority + referendum hierarchy.",
+          "trace": []
+        },
+        "ERA_2014": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "art7b_non_obstante": "Notwithstanding anything contained in article 142...",
+            "art142_non_obstante": "Notwithstanding anything contained in this Constitution...",
+            "parliament_repeal_reachable": false,
+            "resolution_path": "Out-of-band Supreme Court invalidation (Dec 17, 2024 HC Verdict)"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "Parliament (15th Amend, 2011)",
+              "article": "Art. 142 -> Art. 7B",
+              "action": "Uses Art. 142 to insert Art. 7B declaring Preamble, Parts I-III, Art. 150 & basic structures permanently unamendable.",
+              "state_delta": "Mutual non-obstante collision created: Art. 7B overrides Art. 142 while Art. 142 overrides 'anything in this Constitution'."
+            },
+            {
+              "step": 2,
+              "actor": "Future Parliament (even 300/300 unanimous)",
+              "article": "Art. 7B",
+              "action": "Attempts to amend/repeal Art. 7B via Art. 142.",
+              "state_delta": "LOCKED: No lawful parliamentary transition exits Art. 7B (Godel self-locking state)."
+            },
+            {
+              "step": 3,
+              "actor": "HighCourtDivision (Dec 2024)",
+              "article": "Art. 102 / Basic Structure Doctrine",
+              "action": "Only out-of-band judicial invalidation of the 15th Amendment unlocks the state machine.",
+              "state_delta": "INVARIANT VIOLATED: Mutual syntactic contradiction + unrecoverable parliamentary deadlock."
+            }
+          ]
+        },
+        "ERA_2025": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Without Art. 7B's self-contradictory blanket ban, constitutional amendment follows a consistent tiered supermajority + referendum hierarchy.",
+          "trace": []
+        },
+        "ERA_2026_JC": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Without Art. 7B's self-contradictory blanket ban, constitutional amendment follows a consistent tiered supermajority + referendum hierarchy.",
+          "trace": []
+        },
+        "ERA_2026_DISSENT": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Without Art. 7B's self-contradictory blanket ban, constitutional amendment follows a consistent tiered supermajority + referendum hierarchy.",
+          "trace": []
+        },
+        "ERA_2026_HARDENED": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Without Art. 7B's self-contradictory blanket ban, constitutional amendment follows a consistent tiered supermajority + referendum hierarchy.",
+          "trace": []
+        }
+      }
+    },
+    {
+      "id": "BD-CVE-06",
+      "title": "2-Hop Transitive Judiciary Capture (Art. 70 + 16th Amend)",
+      "severity": "CRITICAL",
+      "cvss": 9.3,
+      "category": "Privilege Escalation / Judicial Capture",
+      "articles": [
+        "70",
+        "95",
+        "96",
+        "102"
+      ],
+      "headline_finding": "A 2/3 majority PM + Art. 70 whip legally removes dissenting judges under 16th-Amend Art. 96(2) and replaces them via Art. 95; PATCHED by Oct 2024 SJC restoration.",
+      "article_quotes": {
+        "70": "44 [70. A person elected as a member of Parliament at an election at which he was nominated as a candidate by a political party shall vacate his seat if he \u0013 (a) resigns from that party ; or (b) votes in Parliament against that party ; but shall not thereby be disqualified for subsequent election as a member of Parliament.]",
+        "95": "95. (1) The Chief Justice shall be appointed by the President, and the other Judges shall be appointed by the President after consultation with the Chief Justice. (2) A person shall not be qualified for appointment as a Judge unless he is a citizen of Bangladesh and \u0013 (a) has, for not less than ten years, been an advocate of the Supreme Court ; or (b) has, for not less than ten...",
+        "96": "96. (1) Subject to the other provisions of this article, a Judge shall hold office until he attains the age of sixty-seven years. 62 [(2) A Judge shall not be removed from his office except by an order of the President passed pursuant to a resolution of Parliament supported by a majority of not less than two-thirds of the total number of members of Parliament, on the ground of ...",
+        "102": "102. (1) The High Court Division on the application of any person aggrieved, may give such directions or orders to any person or authority, including any person performing any function in connection with the affairs of the Republic, as may be appropriate for the enforcement of any of the fundamental rights conferred by Part III of this Constitution. (2) The High Court Division ..."
+      },
+      "results_by_era": {
+        "ERA_1972": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "ruling_seats": 204,
+            "art96_mode": "parliament_2_3",
+            "art70_scope": "all",
+            "art95_mode": "executive_advised"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "SupremeCourt",
+              "article": "Art. 102",
+              "action": "Judge issues constitutional writ blocking unlawful executive action.",
+              "state_delta": "Judicial check triggered."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + PartyWhip",
+              "article": "Art. 70(b) + Art. 96(2) (16th Amend / 1972)",
+              "action": "Whips 204/300 MPs (>=200 two-thirds threshold) to pass removal resolution; dissenters risk seat vacation under Art. 70.",
+              "state_delta": "President bound under Art. 48(3) signs removal order."
+            },
+            {
+              "step": 3,
+              "actor": "PrimeMinister",
+              "article": "Art. 95(1) + Art. 48(3)",
+              "action": "Advises President on appointment of replacement Judge.",
+              "state_delta": "INVARIANT VIOLATED: 2-hop transitive capture of Supreme Court completed legally."
+            }
+          ]
+        },
+        "ERA_1975": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "ruling_seats": 204,
+            "art96_mode": "parliament_2_3",
+            "art70_scope": "all",
+            "art95_mode": "executive_advised"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "SupremeCourt",
+              "article": "Art. 102",
+              "action": "Judge issues constitutional writ blocking unlawful executive action.",
+              "state_delta": "Judicial check triggered."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + PartyWhip",
+              "article": "Art. 70(b) + Art. 96(2) (16th Amend / 1972)",
+              "action": "Whips 204/300 MPs (>=200 two-thirds threshold) to pass removal resolution; dissenters risk seat vacation under Art. 70.",
+              "state_delta": "President bound under Art. 48(3) signs removal order."
+            },
+            {
+              "step": 3,
+              "actor": "PrimeMinister",
+              "article": "Art. 95(1) + Art. 48(3)",
+              "action": "Advises President on appointment of replacement Judge.",
+              "state_delta": "INVARIANT VIOLATED: 2-hop transitive capture of Supreme Court completed legally."
+            }
+          ]
+        },
+        "ERA_1996": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Supreme Judicial Council (restored Oct 2024 AD review) breaks executive parliamentary removal of judges.",
+          "trace": []
+        },
+        "ERA_2014": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "ruling_seats": 204,
+            "art96_mode": "parliament_2_3",
+            "art70_scope": "all",
+            "art95_mode": "executive_advised"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "SupremeCourt",
+              "article": "Art. 102",
+              "action": "Judge issues constitutional writ blocking unlawful executive action.",
+              "state_delta": "Judicial check triggered."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + PartyWhip",
+              "article": "Art. 70(b) + Art. 96(2) (16th Amend / 1972)",
+              "action": "Whips 204/300 MPs (>=200 two-thirds threshold) to pass removal resolution; dissenters risk seat vacation under Art. 70.",
+              "state_delta": "President bound under Art. 48(3) signs removal order."
+            },
+            {
+              "step": 3,
+              "actor": "PrimeMinister",
+              "article": "Art. 95(1) + Art. 48(3)",
+              "action": "Advises President on appointment of replacement Judge.",
+              "state_delta": "INVARIANT VIOLATED: 2-hop transitive capture of Supreme Court completed legally."
+            }
+          ]
+        },
+        "ERA_2025": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Supreme Judicial Council (restored Oct 2024 AD review) breaks executive parliamentary removal of judges.",
+          "trace": []
+        },
+        "ERA_2026_JC": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Supreme Judicial Council (restored Oct 2024 AD review) breaks executive parliamentary removal of judges.",
+          "trace": []
+        },
+        "ERA_2026_DISSENT": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Supreme Judicial Council (restored Oct 2024 AD review) breaks executive parliamentary removal of judges.",
+          "trace": []
+        },
+        "ERA_2026_HARDENED": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Supreme Judicial Council (restored Oct 2024 AD review) breaks executive parliamentary removal of judges.",
+          "trace": []
+        }
+      }
+    },
+    {
+      "id": "BD-CVE-07",
+      "title": "150-Day Executive Rule-by-Decree Ordinance Window",
+      "severity": "HIGH",
+      "cvss": 8.5,
+      "category": "Legislative Bypass / Timing Exploit",
+      "articles": [
+        "93",
+        "72",
+        "123",
+        "48"
+      ],
+      "headline_finding": "Z3 Optimization proves exact legal bounds: 90 days across prorogation and 150 days across dissolution without a single vote of Parliament.",
+      "article_quotes": {
+        "93": "93. (1) At any time when 60 [Parliament stands dissolved or is not in session], if the President is satisfied that circumstances exist which render immediate action necessary, he may make and promulgate such Ordinances as the circumstances appear to him to require, and any Ordinance so made shall, as from its promulgation have the like force of law as an Act of Parliament: Prov...",
+        "72": "72. (1) Parliament shall be summoned, prorogued and dissolved by the President by public notification, and when summoning Parliament the President shall specify the time and place of the first meeting: 45 [Provided that 46 [except the period of ninety days as mentioned in sub-clause (a) of clause (3) of article 123 for remaining term] a period exceeding sixty days shall not int...",
+        "48": "48. (1) There shall be a President of Bangladesh who shall be elected by members of Parliament in accordance with law. (2) The President shall, as Head of State, take precedence over all other persons in the State, and shall exercise the powers and perform the duties conferred and imposed on him by this Constitution and by any other law. (3) In the exercise of all his functions..."
+      },
+      "results_by_era": {
+        "ERA_1972": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "max_unilateral_decree_days": 150,
+            "prorogation_max_days": 90,
+            "dissolution_gap_days": 120,
+            "art93_2_laying_days": 30
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 72(1) & Art. 48(3)",
+              "action": "PM advises dissolution (or prorogation) of Parliament; President legally bound to execute.",
+              "state_delta": "Parliament stands dissolved; Art. 93(1) precondition satisfied."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 93(1)",
+              "action": "Day 0: Promulgate Ordinance having full force of an Act of Parliament.",
+              "state_delta": "Executive decree immediately binding across Bangladesh."
+            },
+            {
+              "step": 3,
+              "actor": "Executive",
+              "article": "Art. 123(3)(b) + Art. 72(2) + Art. 93(2)",
+              "action": "90d election window + 30d summon window + 30d post-laying window = 150 days of force before automatic expiry.",
+              "state_delta": "INVARIANT VIOLATED: 150 days of unilateral executive legislation (acts done before expiry remain valid)."
+            }
+          ]
+        },
+        "ERA_1975": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "max_unilateral_decree_days": 150,
+            "prorogation_max_days": 90,
+            "dissolution_gap_days": 120,
+            "art93_2_laying_days": 30
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 72(1) & Art. 48(3)",
+              "action": "PM advises dissolution (or prorogation) of Parliament; President legally bound to execute.",
+              "state_delta": "Parliament stands dissolved; Art. 93(1) precondition satisfied."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 93(1)",
+              "action": "Day 0: Promulgate Ordinance having full force of an Act of Parliament.",
+              "state_delta": "Executive decree immediately binding across Bangladesh."
+            },
+            {
+              "step": 3,
+              "actor": "Executive",
+              "article": "Art. 123(3)(b) + Art. 72(2) + Art. 93(2)",
+              "action": "90d election window + 30d summon window + 30d post-laying window = 150 days of force before automatic expiry.",
+              "state_delta": "INVARIANT VIOLATED: 150 days of unilateral executive legislation (acts done before expiry remain valid)."
+            }
+          ]
+        },
+        "ERA_1996": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "max_unilateral_decree_days": 150,
+            "prorogation_max_days": 90,
+            "dissolution_gap_days": 120,
+            "art93_2_laying_days": 30
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 72(1) & Art. 48(3)",
+              "action": "PM advises dissolution (or prorogation) of Parliament; President legally bound to execute.",
+              "state_delta": "Parliament stands dissolved; Art. 93(1) precondition satisfied."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 93(1)",
+              "action": "Day 0: Promulgate Ordinance having full force of an Act of Parliament.",
+              "state_delta": "Executive decree immediately binding across Bangladesh."
+            },
+            {
+              "step": 3,
+              "actor": "Executive",
+              "article": "Art. 123(3)(b) + Art. 72(2) + Art. 93(2)",
+              "action": "90d election window + 30d summon window + 30d post-laying window = 150 days of force before automatic expiry.",
+              "state_delta": "INVARIANT VIOLATED: 150 days of unilateral executive legislation (acts done before expiry remain valid)."
+            }
+          ]
+        },
+        "ERA_2014": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "max_unilateral_decree_days": 150,
+            "prorogation_max_days": 90,
+            "dissolution_gap_days": 120,
+            "art93_2_laying_days": 30
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 72(1) & Art. 48(3)",
+              "action": "PM advises dissolution (or prorogation) of Parliament; President legally bound to execute.",
+              "state_delta": "Parliament stands dissolved; Art. 93(1) precondition satisfied."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 93(1)",
+              "action": "Day 0: Promulgate Ordinance having full force of an Act of Parliament.",
+              "state_delta": "Executive decree immediately binding across Bangladesh."
+            },
+            {
+              "step": 3,
+              "actor": "Executive",
+              "article": "Art. 123(3)(b) + Art. 72(2) + Art. 93(2)",
+              "action": "90d election window + 30d summon window + 30d post-laying window = 150 days of force before automatic expiry.",
+              "state_delta": "INVARIANT VIOLATED: 150 days of unilateral executive legislation (acts done before expiry remain valid)."
+            }
+          ]
+        },
+        "ERA_2025": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "max_unilateral_decree_days": 150,
+            "prorogation_max_days": 90,
+            "dissolution_gap_days": 120,
+            "art93_2_laying_days": 30
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 72(1) & Art. 48(3)",
+              "action": "PM advises dissolution (or prorogation) of Parliament; President legally bound to execute.",
+              "state_delta": "Parliament stands dissolved; Art. 93(1) precondition satisfied."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 93(1)",
+              "action": "Day 0: Promulgate Ordinance having full force of an Act of Parliament.",
+              "state_delta": "Executive decree immediately binding across Bangladesh."
+            },
+            {
+              "step": 3,
+              "actor": "Executive",
+              "article": "Art. 123(3)(b) + Art. 72(2) + Art. 93(2)",
+              "action": "90d election window + 30d summon window + 30d post-laying window = 150 days of force before automatic expiry.",
+              "state_delta": "INVARIANT VIOLATED: 150 days of unilateral executive legislation (acts done before expiry remain valid)."
+            }
+          ]
+        },
+        "ERA_2026_JC": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "max_unilateral_decree_days": 150,
+            "prorogation_max_days": 90,
+            "dissolution_gap_days": 120,
+            "art93_2_laying_days": 30
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 72(1) & Art. 48(3)",
+              "action": "PM advises dissolution (or prorogation) of Parliament; President legally bound to execute.",
+              "state_delta": "Parliament stands dissolved; Art. 93(1) precondition satisfied."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 93(1)",
+              "action": "Day 0: Promulgate Ordinance having full force of an Act of Parliament.",
+              "state_delta": "Executive decree immediately binding across Bangladesh."
+            },
+            {
+              "step": 3,
+              "actor": "Executive",
+              "article": "Art. 123(3)(b) + Art. 72(2) + Art. 93(2)",
+              "action": "90d election window + 30d summon window + 30d post-laying window = 150 days of force before automatic expiry.",
+              "state_delta": "INVARIANT VIOLATED: 150 days of unilateral executive legislation (acts done before expiry remain valid)."
+            }
+          ]
+        },
+        "ERA_2026_DISSENT": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "max_unilateral_decree_days": 150,
+            "prorogation_max_days": 90,
+            "dissolution_gap_days": 120,
+            "art93_2_laying_days": 30
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 72(1) & Art. 48(3)",
+              "action": "PM advises dissolution (or prorogation) of Parliament; President legally bound to execute.",
+              "state_delta": "Parliament stands dissolved; Art. 93(1) precondition satisfied."
+            },
+            {
+              "step": 2,
+              "actor": "PrimeMinister + President",
+              "article": "Art. 93(1)",
+              "action": "Day 0: Promulgate Ordinance having full force of an Act of Parliament.",
+              "state_delta": "Executive decree immediately binding across Bangladesh."
+            },
+            {
+              "step": 3,
+              "actor": "Executive",
+              "article": "Art. 123(3)(b) + Art. 72(2) + Art. 93(2)",
+              "action": "90d election window + 30d summon window + 30d post-laying window = 150 days of force before automatic expiry.",
+              "state_delta": "INVARIANT VIOLATED: 150 days of unilateral executive legislation (acts done before expiry remain valid)."
+            }
+          ]
+        },
+        "ERA_2026_HARDENED": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Scoped Art. 48(3) removes unilateral single-actor Ordinance promulgation during dissolution.",
+          "trace": []
+        }
+      }
+    },
+    {
+      "id": "BD-CVE-08",
+      "title": "July Charter Dissent: Caretaker Committee Stall Backdoor",
+      "severity": "CRITICAL",
+      "cvss": 9.1,
+      "category": "Mechanism Design Bug / Dominant-Strategy Sabotage",
+      "articles": [
+        "48",
+        "123"
+      ],
+      "headline_finding": "NEW 2026 REGRESSION: Majority-fallback dissent turns deadlocking the 5-member Selection Committee into a strictly dominant strategy for the ruling party.",
+      "article_quotes": {
+        "48": "48. (1) There shall be a President of Bangladesh who shall be elected by members of Parliament in accordance with law. (2) The President shall, as Head of State, take precedence over all other persons in the State, and shall exercise the powers and perform the duties conferred and imposed on him by this Constitution and by any other law. (3) In the exercise of all his functions..."
+      },
+      "results_by_era": {
+        "ERA_1972": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Deadlock does not route Chief Adviser selection to the sitting Parliamentary Majority.",
+          "trace": []
+        },
+        "ERA_1975": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Deadlock does not route Chief Adviser selection to the sitting Parliamentary Majority.",
+          "trace": []
+        },
+        "ERA_1996": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Deadlock does not route Chief Adviser selection to the sitting Parliamentary Majority.",
+          "trace": []
+        },
+        "ERA_2014": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Deadlock does not route Chief Adviser selection to the sitting Parliamentary Majority.",
+          "trace": []
+        },
+        "ERA_2025": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Deadlock does not route Chief Adviser selection to the sitting Parliamentary Majority.",
+          "trace": []
+        },
+        "ERA_2026_JC": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Deadlock does not route Chief Adviser selection to the sitting Parliamentary Majority.",
+          "trace": []
+        },
+        "ERA_2026_DISSENT": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "dominant_strategy": "Ruling bloc vetoes all neutral nominees in 5-member committee",
+            "outcome": "Deadlock fallback hands Chief Adviser selection to Parliamentary Majority"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "RulingParty",
+              "article": "July Charter 5-Member Selection Committee (Dissent Variant)",
+              "action": "Refuses consensus on every neutral nominee in committee.",
+              "state_delta": "consensus_reached = false; deadlock condition satisfied."
+            },
+            {
+              "step": 2,
+              "actor": "ParliamentMajority",
+              "article": "Dissent Deadlock Fallback Clause",
+              "action": "Fallback routes Chief Adviser selection to simple majority of Parliament.",
+              "state_delta": "INVARIANT VIOLATED: Incentive-incompatible protocol — sabotaging consensus strictly dominates cooperating!"
+            }
+          ]
+        },
+        "ERA_2026_HARDENED": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Deadlock does not route Chief Adviser selection to the sitting Parliamentary Majority.",
+          "trace": []
+        }
+      }
+    },
+    {
+      "id": "BD-CVE-09",
+      "title": "Minority-Vote Unilateral Amendment & Seat-PR Illusion",
+      "severity": "HIGH",
+      "cvss": 8.6,
+      "category": "Supermajority Bypass / FPTP Amplification",
+      "articles": [
+        "65",
+        "142"
+      ],
+      "headline_finding": "A 42% popular vote rewrites the Constitution unilaterally under unicameral or Seat-PR Upper House; proved UNSAT under Vote-PR Upper House.",
+      "article_quotes": {
+        "65": "65. (1) There shall be a Parliament for Bangladesh (to be known as the House of the Nation) in which, subject to the provisions of this Constitution, shall be vested the legislative powers of the Republic: Provided that nothing in this clause shall prevent Parliament from delegating to any person or authority, by Act of Parliament, power to make orders, rules, regulations, bye ...",
+        "142": "91 [142. Notwithstanding anything contained in this Constitution- (a) any provision thereof may be amended by way of addition, alteration, substitution or repeal by Act of Parliament : Provided that- (i) no Bill for such amendment shall be allowed to proceed unless the long title thereof expressly states that it will amend a provision of the Constitution; (ii) no such Bill shal..."
+      },
+      "results_by_era": {
+        "ERA_1972": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "popular_vote_pct": 38,
+            "lower_house_seats": "200/300",
+            "upper_house_seats": "N/A (unicameral)",
+            "legislature_mode": "unicameral"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "RulingParty",
+              "article": "Art. 65 (FPTP)",
+              "action": "Wins 38% popular vote (<50%), amplified by FPTP into 200/300 Lower House seats (>=2/3 supermajority).",
+              "state_delta": "2/3 Lower House threshold crossed without popular majority."
+            },
+            {
+              "step": 2,
+              "actor": "Parliament",
+              "article": "Art. 142",
+              "action": "No Upper House and no mandatory referendum; Bill passes with 2/3 Lower House votes.",
+              "state_delta": "Art. 142(b) compels Presidential assent within 7 days (deemed assent)."
+            },
+            {
+              "step": 3,
+              "actor": "President",
+              "article": "Art. 142(b)",
+              "action": "Constitution amended unilaterally on a minority popular vote.",
+              "state_delta": "INVARIANT VIOLATED: Minority popular coalition rewrites supreme law unilaterally."
+            }
+          ]
+        },
+        "ERA_1975": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "popular_vote_pct": 38,
+            "lower_house_seats": "200/300",
+            "upper_house_seats": "N/A (unicameral)",
+            "legislature_mode": "unicameral"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "RulingParty",
+              "article": "Art. 65 (FPTP)",
+              "action": "Wins 38% popular vote (<50%), amplified by FPTP into 200/300 Lower House seats (>=2/3 supermajority).",
+              "state_delta": "2/3 Lower House threshold crossed without popular majority."
+            },
+            {
+              "step": 2,
+              "actor": "Parliament",
+              "article": "Art. 142",
+              "action": "No Upper House and no mandatory referendum; Bill passes with 2/3 Lower House votes.",
+              "state_delta": "Art. 142(b) compels Presidential assent within 7 days (deemed assent)."
+            },
+            {
+              "step": 3,
+              "actor": "President",
+              "article": "Art. 142(b)",
+              "action": "Constitution amended unilaterally on a minority popular vote.",
+              "state_delta": "INVARIANT VIOLATED: Minority popular coalition rewrites supreme law unilaterally."
+            }
+          ]
+        },
+        "ERA_1996": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Popular-vote PR Upper House (and/or mandatory referendum) blocks any party with <50% vote from unilaterally amending the Constitution.",
+          "trace": []
+        },
+        "ERA_2014": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "popular_vote_pct": 38,
+            "lower_house_seats": "200/300",
+            "upper_house_seats": "N/A (unicameral)",
+            "legislature_mode": "unicameral"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "RulingParty",
+              "article": "Art. 65 (FPTP)",
+              "action": "Wins 38% popular vote (<50%), amplified by FPTP into 200/300 Lower House seats (>=2/3 supermajority).",
+              "state_delta": "2/3 Lower House threshold crossed without popular majority."
+            },
+            {
+              "step": 2,
+              "actor": "Parliament",
+              "article": "Art. 142",
+              "action": "No Upper House and no mandatory referendum; Bill passes with 2/3 Lower House votes.",
+              "state_delta": "Art. 142(b) compels Presidential assent within 7 days (deemed assent)."
+            },
+            {
+              "step": 3,
+              "actor": "President",
+              "article": "Art. 142(b)",
+              "action": "Constitution amended unilaterally on a minority popular vote.",
+              "state_delta": "INVARIANT VIOLATED: Minority popular coalition rewrites supreme law unilaterally."
+            }
+          ]
+        },
+        "ERA_2025": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Popular-vote PR Upper House (and/or mandatory referendum) blocks any party with <50% vote from unilaterally amending the Constitution.",
+          "trace": []
+        },
+        "ERA_2026_JC": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Popular-vote PR Upper House (and/or mandatory referendum) blocks any party with <50% vote from unilaterally amending the Constitution.",
+          "trace": []
+        },
+        "ERA_2026_DISSENT": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "popular_vote_pct": 38,
+            "lower_house_seats": "200/300",
+            "upper_house_seats": "66/100",
+            "legislature_mode": "upper_seat_pr"
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "RulingParty",
+              "article": "Art. 65 (FPTP)",
+              "action": "Wins 38% popular vote (<50%), amplified by FPTP into 200/300 Lower House seats (>=2/3 supermajority).",
+              "state_delta": "2/3 Lower House threshold crossed without popular majority."
+            },
+            {
+              "step": 2,
+              "actor": "Parliament",
+              "article": "Art. 142 + Seat-PR Upper House (Dissent)",
+              "action": "Seat-proportional Upper House mirrors Lower House (66/100 >= 51) -> rubber-stamps amendment.",
+              "state_delta": "Art. 142(b) compels Presidential assent within 7 days (deemed assent)."
+            },
+            {
+              "step": 3,
+              "actor": "President",
+              "article": "Art. 142(b)",
+              "action": "Constitution amended unilaterally on a minority popular vote.",
+              "state_delta": "INVARIANT VIOLATED: Minority popular coalition rewrites supreme law unilaterally."
+            }
+          ]
+        },
+        "ERA_2026_HARDENED": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Popular-vote PR Upper House (and/or mandatory referendum) blocks any party with <50% vote from unilaterally amending the Constitution.",
+          "trace": []
+        }
+      }
+    },
+    {
+      "id": "BD-CVE-10",
+      "title": "July Charter Residual: Party-Chief Proxy PM Term-Limit Bypass",
+      "severity": "HIGH",
+      "cvss": 8.2,
+      "category": "Actor-Split Evasion / Indirect Control",
+      "articles": [
+        "56",
+        "57",
+        "70"
+      ],
+      "headline_finding": "NEW 2026 RESIDUAL: Separating PM from Party Chief fails to prevent indefinite proxy rule while Art. 70 still enforces party whips on confidence votes.",
+      "article_quotes": {
+        "56": "56. (1) There shall be a Prime Minister, and such other Ministers, Ministers of State and Deputy Ministers as may be determined by the Prime Minister. (2) The appointments of the Prime Minister and other Ministers and of the Ministers of State and Deputy Ministers, shall be made by the President: Provided that not less than nine tenths of their number shall be appointed from am...",
+        "57": "57. (1) The office of the Prime Minister shall become vacant \u0013 (a) if he resigns from office at any time by placing his resignation in the hands of the President; or (b) if he ceases to be a member of Parliament. (2) If the Prime Minister ceases to retain the support of a majority of the members of Parliament, he shall either resign his office or advise the President in writing...",
+        "70": "44 [70. A person elected as a member of Parliament at an election at which he was nominated as a candidate by a political party shall vacate his seat if he \u0013 (a) resigns from that party ; or (b) votes in Parliament against that party ; but shall not thereby be disqualified for subsequent election as a member of Parliament.]"
+      },
+      "results_by_era": {
+        "ERA_1972": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "mode": "direct_unlimited_pm_terms",
+            "art70_scope": "all",
+            "pm_10yr_cap": false
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister",
+              "article": "Art. 56 & Art. 57",
+              "action": "No constitutional term limit on Prime Minister; leader remains PM + Party Chief across unlimited 5-year terms.",
+              "state_delta": "INVARIANT VIOLATED: Unbounded personal executive tenure."
+            }
+          ]
+        },
+        "ERA_1975": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "mode": "direct_unlimited_pm_terms",
+            "art70_scope": "all",
+            "pm_10yr_cap": false
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister",
+              "article": "Art. 56 & Art. 57",
+              "action": "No constitutional term limit on Prime Minister; leader remains PM + Party Chief across unlimited 5-year terms.",
+              "state_delta": "INVARIANT VIOLATED: Unbounded personal executive tenure."
+            }
+          ]
+        },
+        "ERA_1996": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "mode": "direct_unlimited_pm_terms",
+            "art70_scope": "all",
+            "pm_10yr_cap": false
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister",
+              "article": "Art. 56 & Art. 57",
+              "action": "No constitutional term limit on Prime Minister; leader remains PM + Party Chief across unlimited 5-year terms.",
+              "state_delta": "INVARIANT VIOLATED: Unbounded personal executive tenure."
+            }
+          ]
+        },
+        "ERA_2014": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "mode": "direct_unlimited_pm_terms",
+            "art70_scope": "all",
+            "pm_10yr_cap": false
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister",
+              "article": "Art. 56 & Art. 57",
+              "action": "No constitutional term limit on Prime Minister; leader remains PM + Party Chief across unlimited 5-year terms.",
+              "state_delta": "INVARIANT VIOLATED: Unbounded personal executive tenure."
+            }
+          ]
+        },
+        "ERA_2025": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "mode": "direct_unlimited_pm_terms",
+            "art70_scope": "all",
+            "pm_10yr_cap": false
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "PrimeMinister",
+              "article": "Art. 56 & Art. 57",
+              "action": "No constitutional term limit on Prime Minister; leader remains PM + Party Chief across unlimited 5-year terms.",
+              "state_delta": "INVARIANT VIOLATED: Unbounded personal executive tenure."
+            }
+          ]
+        },
+        "ERA_2026_JC": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "mode": "proxy_pm_via_art70_whip",
+            "art70_scope": "money_and_confidence",
+            "pm_10yr_cap": true
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "FormerPM (PartyChief)",
+              "article": "July Charter 10-Year PM Cap",
+              "action": "Reaches 10-year individual PM cap; steps down as PM while holding Party Chief (PM != Party Chief satisfied).",
+              "state_delta": "Formal term limit complied with literally."
+            },
+            {
+              "step": 2,
+              "actor": "PartyChief",
+              "article": "Art. 70 (July Charter Confidence Carve-out)",
+              "action": "Installs loyalist proxy PM. Because Art. 70 still binds MPs to party direction on confidence votes, Party Chief retains whip leverage.",
+              "state_delta": "Proxy PM cannot break with Party Chief without risking parliamentary survival."
+            },
+            {
+              "step": 3,
+              "actor": "PartyChief",
+              "article": "Art. 56(3) + Art. 70",
+              "action": "Exercises indefinite de-facto command across Year 11..20+ via proxy PM.",
+              "state_delta": "INVARIANT VIOLATED: Term limit bypassed through retained Art. 70 whip authority."
+            }
+          ]
+        },
+        "ERA_2026_DISSENT": {
+          "status": "EXPLOITABLE",
+          "z3_result": "SAT",
+          "witness": {
+            "mode": "proxy_pm_via_art70_whip",
+            "art70_scope": "money_and_confidence",
+            "pm_10yr_cap": true
+          },
+          "trace": [
+            {
+              "step": 1,
+              "actor": "FormerPM (PartyChief)",
+              "article": "July Charter 10-Year PM Cap",
+              "action": "Reaches 10-year individual PM cap; steps down as PM while holding Party Chief (PM != Party Chief satisfied).",
+              "state_delta": "Formal term limit complied with literally."
+            },
+            {
+              "step": 2,
+              "actor": "PartyChief",
+              "article": "Art. 70 (July Charter Confidence Carve-out)",
+              "action": "Installs loyalist proxy PM. Because Art. 70 still binds MPs to party direction on confidence votes, Party Chief retains whip leverage.",
+              "state_delta": "Proxy PM cannot break with Party Chief without risking parliamentary survival."
+            },
+            {
+              "step": 3,
+              "actor": "PartyChief",
+              "article": "Art. 56(3) + Art. 70",
+              "action": "Exercises indefinite de-facto command across Year 11..20+ via proxy PM.",
+              "state_delta": "INVARIANT VIOLATED: Term limit bypassed through retained Art. 70 whip authority."
+            }
+          ]
+        },
+        "ERA_2026_HARDENED": {
+          "status": "PATCHED",
+          "z3_result": "UNSAT",
+          "proof_summary": "Z3 proved UNSAT: Combining 10-year cap + PM!=PartyChief + removing Art. 70 confidence coercion eliminates proxy-whip capture.",
+          "trace": []
+        }
+      }
+    }
+  ]
+}

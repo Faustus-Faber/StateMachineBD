@@ -1,0 +1,615 @@
+{
+  "statute_count": 9,
+  "ghost_count": 14,
+  "cascade_sample_count": 33,
+  "statutes": [
+    {
+      "id": "penal_code_1860",
+      "title": "The Penal Code, 1860 (Act XLV of 1860)",
+      "year": 1860,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-11.html",
+      "raw_sha256": "c863519d6af20e0c94268e31b0b52ec1e484f829f0e562936ec44cdd3dbfb342",
+      "enacted_chars": 388179,
+      "dependencies": {
+        "Code of Criminal Procedure": 1
+      }
+    },
+    {
+      "id": "evidence_act_1872",
+      "title": "The Evidence Act, 1872 (Act I of 1872)",
+      "year": 1872,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-24.html",
+      "raw_sha256": "490e92fdb8c6445391712c8623f5bf9b8a83a74b2ea86f7e76c768bcb6552b98",
+      "enacted_chars": 147298,
+      "dependencies": {
+        "Penal Code": 4,
+        "Code of Criminal Procedure": 1
+      }
+    },
+    {
+      "id": "general_clauses_1897",
+      "title": "The General Clauses Act, 1897 (Act X of 1897)",
+      "year": 1897,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-73.html",
+      "raw_sha256": "b27d0a29fe704fdd20127798f9e8555bca799d5ca2fa6af2f72d374a29847cc4",
+      "enacted_chars": 30717,
+      "dependencies": {
+        "Penal Code": 4,
+        "Code of Criminal Procedure": 2,
+        "Constitution": 1
+      }
+    },
+    {
+      "id": "crpc_1898",
+      "title": "The Code of Criminal Procedure, 1898 (Act V of 1898)",
+      "year": 1898,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-75.html",
+      "raw_sha256": "7f329481d4be7a51d6f52c5fa9a67f1acbbee19434aae84a6b687066a4bdb2bc",
+      "enacted_chars": 482920,
+      "dependencies": {
+        "Penal Code": 81,
+        "Evidence Act": 9,
+        "General Clauses Act": 1,
+        "Constitution": 1
+      }
+    },
+    {
+      "id": "cpc_1908",
+      "title": "The Code of Civil Procedure, 1908 (Act V of 1908)",
+      "year": 1908,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-86.html",
+      "raw_sha256": "958504442981e0dc540d257d8a94322806a314faecc5a4b6d3414b959ad1695f",
+      "enacted_chars": 126373,
+      "dependencies": {
+        "Constitution": 1
+      }
+    },
+    {
+      "id": "essential_commodities_1956",
+      "title": "The Control of Essential Commodities Act, 1956 (East Pakistan Act I of 1956)",
+      "year": 1956,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-262.html",
+      "raw_sha256": "b2a3f7897e4a0dc0738dbc45efd5fd42584c4b29420dadbcb71354fcd2024535",
+      "enacted_chars": 12492,
+      "dependencies": {
+        "Penal Code": 1,
+        "Code of Criminal Procedure": 2,
+        "Evidence Act": 1
+      }
+    },
+    {
+      "id": "state_acquisition_bonds_1957",
+      "title": "The State Acquisition (Bonds) Act, 1957 (East Pakistan Act XXXVIII of 1957)",
+      "year": 1957,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-276.html",
+      "raw_sha256": "0861cea744ccb5e59ffe26b81a12e3463a8d1699d876652cd9553b866191194a",
+      "enacted_chars": 18787,
+      "dependencies": {}
+    },
+    {
+      "id": "essential_services_1958",
+      "title": "The Essential Services (Second) Ordinance, 1958 (East Pakistan Ord. XLI of 1958)",
+      "year": 1958,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-279.html",
+      "raw_sha256": "4956474b1154a486d1f066a5dbfa8a505c88791500edad62ea4ac4adc2eeb28b",
+      "enacted_chars": 4980,
+      "dependencies": {
+        "Code of Criminal Procedure": 3
+      }
+    },
+    {
+      "id": "special_powers_1974",
+      "title": "The Special Powers Act, 1974 (Act XIV of 1974)",
+      "year": 1974,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-462.html",
+      "raw_sha256": "aee0bdf64c5a55d7826ff559f44f61878aa2bd00c0cb05bfcf4733b2900c2334",
+      "enacted_chars": 38863,
+      "dependencies": {
+        "Penal Code": 1,
+        "Code of Criminal Procedure": 1
+      }
+    }
+  ],
+  "colonial_ghosts": [
+    {
+      "statute_id": "penal_code_1860",
+      "statute_title": "The Penal Code, 1860 (Act XLV of 1860)",
+      "year": 1860,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-11.html",
+      "raw_sha256": "c863519d6af20e0c",
+      "section": "s. 230 Illustration (d)",
+      "kind": "colonial_monarchy",
+      "needle": "Company's taka is the Queen's coin",
+      "byte_pos": 70,
+      "snippet": "are not intended to be used as money. (d) The coin denominated as the Company's taka is the Queen's coin. (e) The \"Farukhabad\" taka, which was formerly used as money under the authority of the G"
+    },
+    {
+      "statute_id": "penal_code_1860",
+      "statute_title": "The Penal Code, 1860 (Act XLV of 1860)",
+      "year": 1860,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-11.html",
+      "raw_sha256": "c863519d6af20e0c",
+      "section": "s. 230 Illustration (e)",
+      "kind": "colonial_currency",
+      "needle": "Farukhabad\" taka",
+      "byte_pos": 69,
+      "snippet": "coin denominated as the Company's taka is the Queen's coin. (e) The \"Farukhabad\" taka, which was formerly used as money under the authority of the Government of India, is Bang"
+    },
+    {
+      "statute_id": "penal_code_1860",
+      "statute_title": "The Penal Code, 1860 (Act XLV of 1860)",
+      "year": 1860,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-11.html",
+      "raw_sha256": "c863519d6af20e0c",
+      "section": "s. 240 Illustration",
+      "kind": "colonial_botched_replace",
+      "needle": "counterfeit Company's taka",
+      "byte_pos": 69,
+      "snippet": "coin counterfeited, or with both. Illustration A, a coiner, delivers counterfeit Company's taka to his accomplice B, for the purpose of uttering them. B sells the taka to C, another, ut"
+    },
+    {
+      "statute_id": "penal_code_1860",
+      "statute_title": "The Penal Code, 1860 (Act XLV of 1860)",
+      "year": 1860,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-11.html",
+      "raw_sha256": "c863519d6af20e0c",
+      "section": "s. 131 / Dominions",
+      "kind": "colonial_empire",
+      "needle": "Her Majesty's dominions",
+      "byte_pos": 70,
+      "snippet": "ecutive government in any part of Bangladesh, and also in any part of Her Majesty's dominions or in any foreign country.] \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ Cha"
+    },
+    {
+      "statute_id": "penal_code_1860",
+      "statute_title": "The Penal Code, 1860 (Act XLV of 1860)",
+      "year": 1860,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-11.html",
+      "raw_sha256": "c863519d6af20e0c",
+      "section": "s. 61-62 Repeal Note",
+      "kind": "obsolete_indian_act",
+      "needle": "Indian Penal Code (Amendment) Act, 1921",
+      "byte_pos": 70,
+      "snippet": "ous and the rest simple. [Repealed] 61. [Repealed by section 4 of the Indian Penal Code (Amendment) Act, 1921 (Act No. XVI of 1921).] [Repealed] 62. [Repealed by section 4 of the Indian Penal Code (A"
+    },
+    {
+      "statute_id": "penal_code_1860",
+      "statute_title": "The Penal Code, 1860 (Act XLV of 1860)",
+      "year": 1860,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-11.html",
+      "raw_sha256": "c863519d6af20e0c",
+      "section": "s. 53A Encoding Corruption",
+      "kind": "portal_utf8_corruption",
+      "needle": "in force shallð-",
+      "byte_pos": 70,
+      "snippet": ") Any reference to transportation in any other law for the time being in force shallð- (a) if the expression means transportation for life, be construed as a reference to impri"
+    },
+    {
+      "statute_id": "general_clauses_1897",
+      "statute_title": "The General Clauses Act, 1897 (Act X of 1897)",
+      "year": 1897,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-73.html",
+      "raw_sha256": "b27d0a29fe704fdd",
+      "section": "s. 3(14a)",
+      "kind": "obsolete_capital_spelling",
+      "needle": "Dacca Metropolitan Area as defined in the Dacca Metropolitan Police Ordinance, 1976",
+      "byte_pos": 70,
+      "snippet": "-consul or consular agent: [(14a) \"Dhaka Metropolitan Area\" means the Dacca Metropolitan Area as defined in the Dacca Metropolitan Police Ordinance, 1976 (Ord. III of 1976):] (15) \"District Judge\" shall mean the Judge of a principal Civil Cour"
+    },
+    {
+      "statute_id": "general_clauses_1897",
+      "statute_title": "The General Clauses Act, 1897 (Act X of 1897)",
+      "year": 1897,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-73.html",
+      "raw_sha256": "b27d0a29fe704fdd",
+      "section": "s. 5A",
+      "kind": "pre_independence_order",
+      "needle": "Pakistan (Adaptation of Existing Pakistan Laws) Order, 1947 (Governor General's Order 20 of 1947)",
+      "byte_pos": 70,
+      "snippet": "eding its commencement. [Omitted] 5A. [Omitted by the Schedule of the Pakistan (Adaptation of Existing Pakistan Laws) Order, 1947 (Governor General's Order 20 of 1947).] Effect of repeal 6. Where this Act, or any [Act of Parliament] or Regulation made after"
+    },
+    {
+      "statute_id": "essential_commodities_1956",
+      "statute_title": "The Control of Essential Commodities Act, 1956 (East Pakistan Act I of 1956)",
+      "year": 1956,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-262.html",
+      "raw_sha256": "b2a3f7897e4a0dc0",
+      "section": "s. 10 Fine Penalty",
+      "kind": "obsolete_currency",
+      "needle": "exceeding one thousand rupees",
+      "byte_pos": 70,
+      "snippet": "empowered by the Government in this behalf to pass a sentence of fine exceeding one thousand rupees on any person convicted of contravening an order made under section 3. Presumption as to"
+    },
+    {
+      "statute_id": "essential_commodities_1956",
+      "statute_title": "The Control of Essential Commodities Act, 1956 (East Pakistan Act I of 1956)",
+      "year": 1956,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-262.html",
+      "raw_sha256": "b2a3f7897e4a0dc0",
+      "section": "Title",
+      "kind": "pre_1971_entity",
+      "needle": "East Pakistan Act",
+      "byte_pos": 48,
+      "snippet": "The Control of Essential Commodities Act, 1956 (East Pakistan Act) Toggle navigation Home Laws of Bangladesh Chronological Index Alphabetical Index Law Sea"
+    },
+    {
+      "statute_id": "state_acquisition_bonds_1957",
+      "statute_title": "The State Acquisition (Bonds) Act, 1957 (East Pakistan Act XXXVIII of 1957)",
+      "year": 1957,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-276.html",
+      "raw_sha256": "0861cea744ccb5e5",
+      "section": "s. 10 Probate Limit",
+      "kind": "obsolete_currency",
+      "needle": "exceed five thousand rupees",
+      "byte_pos": 69,
+      "snippet": "of a Bond or Bonds the face-value of which does not in the aggregate exceed five thousand rupees, probate of his Will or letters of administration of his estate or a succession certifica"
+    },
+    {
+      "statute_id": "state_acquisition_bonds_1957",
+      "statute_title": "The State Acquisition (Bonds) Act, 1957 (East Pakistan Act XXXVIII of 1957)",
+      "year": 1957,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-276.html",
+      "raw_sha256": "0861cea744ccb5e5",
+      "section": "Title",
+      "kind": "pre_1971_entity",
+      "needle": "East Pakistan Act",
+      "byte_pos": 41,
+      "snippet": "The State Acquisition (Bonds) Act, 1957 (East Pakistan Act) Toggle navigation Home Laws of Bangladesh Chronological Index Alphabetical Index Law Sea"
+    },
+    {
+      "statute_id": "essential_services_1958",
+      "statute_title": "The Essential Services (Second) Ordinance, 1958 (East Pakistan Ord. XLI of 1958)",
+      "year": 1958,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-279.html",
+      "raw_sha256": "4956474b1154a486",
+      "section": "Preamble",
+      "kind": "defunct_constitution",
+      "needle": "Article 193 of the Constitution of the Islamic Republic of Pakistan",
+      "byte_pos": 70,
+      "snippet": "AND WHEREAS by a Proclamation dated the 25th day of June, 1958, under Article 193 of the Constitution of the Islamic Republic of Pakistan, the President has assumed to himself all the powers vested in, or exercisable by the Gov"
+    },
+    {
+      "statute_id": "essential_services_1958",
+      "statute_title": "The Essential Services (Second) Ordinance, 1958 (East Pakistan Ord. XLI of 1958)",
+      "year": 1958,
+      "url": "https://bdlaws.minlaw.gov.bd/act-details-279.html",
+      "raw_sha256": "4956474b1154a486",
+      "section": "Short Title",
+      "kind": "pre_1971_entity",
+      "needle": "East Pakistan Ordinance",
+      "byte_pos": 49,
+      "snippet": "The Essential Services (Second) Ordinance, 1958 (East Pakistan Ordinance) Toggle navigation Home Laws of Bangladesh Chronological Index Alphabetical Index Law Sea"
+    }
+  ],
+  "cross_statute_citations": [
+    {
+      "src_id": "penal_code_1860",
+      "src_title": "The Penal Code, 1860 (Act XLV of 1860)",
+      "dst_name": "Code of Criminal Procedure",
+      "sample_idx": 1,
+      "total_mentions": 1,
+      "needle": "Code of Criminal Procedure",
+      "byte_pos": 60,
+      "snippet": "an order passed under sub-section (1) of section 565 of the Code of Criminal Procedure, 1898 , with imprisonment of either description for a term which may"
+    },
+    {
+      "src_id": "evidence_act_1872",
+      "src_title": "The Evidence Act, 1872 (Act I of 1872)",
+      "dst_name": "Penal Code",
+      "sample_idx": 1,
+      "total_mentions": 4,
+      "needle": "Penal Code",
+      "byte_pos": 60,
+      "snippet": "utions under section 494, 495, 497 or 498 of the [\\* \\* \\*] Penal Code. Illustrations (a) The question is, whether A and B were married. The"
+    },
+    {
+      "src_id": "evidence_act_1872",
+      "src_title": "The Evidence Act, 1872 (Act I of 1872)",
+      "dst_name": "Penal Code",
+      "sample_idx": 2,
+      "total_mentions": 4,
+      "needle": "Penal Code",
+      "byte_pos": 60,
+      "snippet": "case within any of the General Exceptions in the [\\* \\* \\*] Penal Code, or within any special exception or proviso contained in any other pa"
+    },
+    {
+      "src_id": "evidence_act_1872",
+      "src_title": "The Evidence Act, 1872 (Act I of 1872)",
+      "dst_name": "Penal Code",
+      "sample_idx": 3,
+      "total_mentions": 4,
+      "needle": "Penal Code",
+      "byte_pos": 60,
+      "snippet": "burden of proof is on A. (c) Section 325 of the [ \\* \\* \\*] Penal Code provides that whoever, except in the case provided for by section 335"
+    },
+    {
+      "src_id": "evidence_act_1872",
+      "src_title": "The Evidence Act, 1872 (Act I of 1872)",
+      "dst_name": "Penal Code",
+      "sample_idx": 4,
+      "total_mentions": 4,
+      "needle": "Penal Code",
+      "byte_pos": 60,
+      "snippet": "ve committed an offence under section 166 of the [\\* \\* \\*] Penal Code. Giving, as evidence, of document called for and produced on notice 1"
+    },
+    {
+      "src_id": "evidence_act_1872",
+      "src_title": "The Evidence Act, 1872 (Act I of 1872)",
+      "dst_name": "Code of Criminal Procedure",
+      "sample_idx": 1,
+      "total_mentions": 1,
+      "needle": "Code of Criminal Procedure",
+      "byte_pos": 59,
+      "snippet": "Magistrate exercising the powers of a Magistrate under the Code of Criminal Procedure, [1898]. How much of information received from accused may be proved"
+    },
+    {
+      "src_id": "general_clauses_1897",
+      "src_title": "The General Clauses Act, 1897 (Act X of 1897)",
+      "dst_name": "Penal Code",
+      "sample_idx": 1,
+      "total_mentions": 4,
+      "needle": "Penal Code",
+      "byte_pos": 60,
+      "snippet": "expressions, shall have the same meaning as in the [\\*\\*\\*] Penal Code: [(1a) \"Act of Parliament\" shall mean an Act passed by Parliament and"
+    },
+    {
+      "src_id": "general_clauses_1897",
+      "src_title": "The General Clauses Act, 1897 (Act X of 1897)",
+      "dst_name": "Penal Code",
+      "sample_idx": 2,
+      "total_mentions": 4,
+      "needle": "Penal Code",
+      "byte_pos": 60,
+      "snippet": "isonment of either description as defined in the [\\* \\* \\*] Penal Code: [(26a) \"Khulna Metropolitan Area\" means the Khulna Metropolitan Area"
+    },
+    {
+      "src_id": "general_clauses_1897",
+      "src_title": "The General Clauses Act, 1897 (Act X of 1897)",
+      "dst_name": "Penal Code",
+      "sample_idx": 3,
+      "total_mentions": 4,
+      "needle": "Penal Code",
+      "byte_pos": 60,
+      "snippet": "\" shall mean a public nuisance as defined in the [\\* \\* \\*] Penal Code: [\\* \\* \\*] [(44b) \"the President\" means the President of Bangladesh"
+    },
+    {
+      "src_id": "general_clauses_1897",
+      "src_title": "The General Clauses Act, 1897 (Act X of 1897)",
+      "dst_name": "Penal Code",
+      "sample_idx": 4,
+      "total_mentions": 4,
+      "needle": "Penal Code",
+      "byte_pos": 60,
+      "snippet": "S Recovery of fines 25. Sections 63 to 70 of the [\\* \\* \\*] Penal Code and the provisions of the Code of Criminal Procedure for the time bei"
+    },
+    {
+      "src_id": "general_clauses_1897",
+      "src_title": "The General Clauses Act, 1897 (Act X of 1897)",
+      "dst_name": "Code of Criminal Procedure",
+      "sample_idx": 1,
+      "total_mentions": 2,
+      "needle": "Code of Criminal Procedure",
+      "byte_pos": 60,
+      "snippet": "ercising all or any of the powers of a Magistrate under the Code of Criminal Procedure for the time being in force: (32) \"master\", used with reference to a"
+    },
+    {
+      "src_id": "general_clauses_1897",
+      "src_title": "The General Clauses Act, 1897 (Act X of 1897)",
+      "dst_name": "Code of Criminal Procedure",
+      "sample_idx": 2,
+      "total_mentions": 2,
+      "needle": "Code of Criminal Procedure",
+      "byte_pos": 60,
+      "snippet": "o 70 of the [\\* \\* \\*] Penal Code and the provisions of the Code of Criminal Procedure for the time being in force in relation to the issue and the executio"
+    },
+    {
+      "src_id": "general_clauses_1897",
+      "src_title": "The General Clauses Act, 1897 (Act X of 1897)",
+      "dst_name": "Constitution",
+      "sample_idx": 1,
+      "total_mentions": 1,
+      "needle": "Constitution of the People's Republic of Bangladesh",
+      "byte_pos": 60,
+      "snippet": "missioner of such division: [(13a) \"Constitution\" means the Constitution of the People's Republic of Bangladesh:] (14) \"Consular officer\" shall include consul-general, consul, vice-"
+    },
+    {
+      "src_id": "crpc_1898",
+      "src_title": "The Code of Criminal Procedure, 1898 (Act V of 1898)",
+      "dst_name": "Penal Code",
+      "sample_idx": 1,
+      "total_mentions": 81,
+      "needle": "Penal Code",
+      "byte_pos": 59,
+      "snippet": "to illegal omissions; and Words to have same meaning as in Penal Code all words and expressions used herein and defined in the Penal Code,"
+    },
+    {
+      "src_id": "crpc_1898",
+      "src_title": "The Code of Criminal Procedure, 1898 (Act V of 1898)",
+      "dst_name": "Penal Code",
+      "sample_idx": 2,
+      "total_mentions": 81,
+      "needle": "Penal Code",
+      "byte_pos": 60,
+      "snippet": "de all words and expressions used herein and defined in the Penal Code, and not hereinbefore defined, shall be deemed to have the meanings r"
+    },
+    {
+      "src_id": "crpc_1898",
+      "src_title": "The Code of Criminal Procedure, 1898 (Act V of 1898)",
+      "dst_name": "Penal Code",
+      "sample_idx": 3,
+      "total_mentions": 81,
+      "needle": "Penal Code",
+      "byte_pos": 60,
+      "snippet": "isable by an Executive Magistrate.] Trial of offences under Penal Code 5.(1) All offences under the Penal Code shall be investigated, inquir"
+    },
+    {
+      "src_id": "crpc_1898",
+      "src_title": "The Code of Criminal Procedure, 1898 (Act V of 1898)",
+      "dst_name": "Penal Code",
+      "sample_idx": 4,
+      "total_mentions": 81,
+      "needle": "Penal Code",
+      "byte_pos": 20,
+      "snippet": "l of offences under Penal Code 5.(1) All offences under the Penal Code shall be investigated, inquired into, tried, and otherwise dealt with"
+    },
+    {
+      "src_id": "crpc_1898",
+      "src_title": "The Code of Criminal Procedure, 1898 (Act V of 1898)",
+      "dst_name": "Evidence Act",
+      "sample_idx": 1,
+      "total_mentions": 9,
+      "needle": "Evidence Act",
+      "byte_pos": 60,
+      "snippet": "ustody of a bank or banker as defined in the Bankers' Books Evidence Act, 1891 (Act No. XVIII of 1891), and relates, or might disclose any inf"
+    },
+    {
+      "src_id": "crpc_1898",
+      "src_title": "The Code of Criminal Procedure, 1898 (Act V of 1898)",
+      "dst_name": "Evidence Act",
+      "sample_idx": 2,
+      "total_mentions": 9,
+      "needle": "Evidence Act",
+      "byte_pos": 60,
+      "snippet": ". (3) Nothing in this section shall be deemed to affect the Evidence Act, 1872 , sections 123 and 124, or to apply to a letter, postcard, tele"
+    },
+    {
+      "src_id": "crpc_1898",
+      "src_title": "The Code of Criminal Procedure, 1898 (Act V of 1898)",
+      "dst_name": "Evidence Act",
+      "sample_idx": 3,
+      "total_mentions": 9,
+      "needle": "Evidence Act",
+      "byte_pos": 60,
+      "snippet": "t such witness in the manner provided by section 145 of the Evidence Act, 1872 . When any part of such statement is so used, any part thereof"
+    },
+    {
+      "src_id": "crpc_1898",
+      "src_title": "The Code of Criminal Procedure, 1898 (Act V of 1898)",
+      "dst_name": "Evidence Act",
+      "sample_idx": 4,
+      "total_mentions": 9,
+      "needle": "Evidence Act",
+      "byte_pos": 60,
+      "snippet": "ing within the provisions of section 32, clause (1), of the Evidence Act, 1872 or to affect the provisions of section 27 of that Act.\\ \\ \\ \\ \\"
+    },
+    {
+      "src_id": "crpc_1898",
+      "src_title": "The Code of Criminal Procedure, 1898 (Act V of 1898)",
+      "dst_name": "General Clauses Act",
+      "sample_idx": 1,
+      "total_mentions": 1,
+      "needle": "General Clauses Act",
+      "byte_pos": 60,
+      "snippet": "is section shall affect the provisions of section 26 of the General Clauses Act, 1897 , or section 188 of this Code. Explanation- The dismissal of a"
+    },
+    {
+      "src_id": "crpc_1898",
+      "src_title": "The Code of Criminal Procedure, 1898 (Act V of 1898)",
+      "dst_name": "Constitution",
+      "sample_idx": 1,
+      "total_mentions": 1,
+      "needle": "Constitution of the People's Republic of Bangladesh",
+      "byte_pos": 59,
+      "snippet": "power conferred by section 554, and by [article 107 of the Constitution of the People's Republic of Bangladesh], the forms set forth in the fifth schedule, with such variation as t"
+    },
+    {
+      "src_id": "cpc_1908",
+      "src_title": "The Code of Civil Procedure, 1908 (Act V of 1908)",
+      "dst_name": "Constitution",
+      "sample_idx": 1,
+      "total_mentions": 1,
+      "needle": "Constitution of the People's Republic of Bangladesh",
+      "byte_pos": 59,
+      "snippet": "powers of the [Appellate Division under article 103 of the Constitution of the People's Republic of Bangladesh] or any other provision of that Constitution; or (b) to interfere wit"
+    },
+    {
+      "src_id": "essential_commodities_1956",
+      "src_title": "The Control of Essential Commodities Act, 1956 (East Pakistan Act I of 1956)",
+      "dst_name": "Penal Code",
+      "sample_idx": 1,
+      "total_mentions": 1,
+      "needle": "Penal Code",
+      "byte_pos": 60,
+      "snippet": "a public servant as defined in section 21 of the [\\* \\* \\*] Penal Code, 1860 . Power to try offences summarily 11. Any Magistrate or bench o"
+    },
+    {
+      "src_id": "essential_commodities_1956",
+      "src_title": "The Control of Essential Commodities Act, 1956 (East Pakistan Act I of 1956)",
+      "dst_name": "Code of Criminal Procedure",
+      "sample_idx": 1,
+      "total_mentions": 2,
+      "needle": "Code of Criminal Procedure",
+      "byte_pos": 60,
+      "snippet": "offences specified in sub-section (1) of section 260 of the Code of Criminal Procedure, 1898 may, on application in this behalf being made by the prosecutio"
+    },
+    {
+      "src_id": "essential_commodities_1956",
+      "src_title": "The Control of Essential Commodities Act, 1956 (East Pakistan Act I of 1956)",
+      "dst_name": "Code of Criminal Procedure",
+      "sample_idx": 2,
+      "total_mentions": 2,
+      "needle": "Code of Criminal Procedure",
+      "byte_pos": 60,
+      "snippet": "12. Notwithstanding anything contained in section 32 of the Code of Criminal Procedure, 1898 , it shall be lawful for any Magistrate of the First Class spec"
+    },
+    {
+      "src_id": "essential_commodities_1956",
+      "src_title": "The Control of Essential Commodities Act, 1956 (East Pakistan Act I of 1956)",
+      "dst_name": "Evidence Act",
+      "sample_idx": 1,
+      "total_mentions": 1,
+      "needle": "Evidence Act",
+      "byte_pos": 59,
+      "snippet": "by or under this Act, a Court shall, within the meaning of Evidence Act, 1872 , presume that such order was so made by that authority. Burden"
+    },
+    {
+      "src_id": "essential_services_1958",
+      "src_title": "The Essential Services (Second) Ordinance, 1958 (East Pakistan Ord. XLI of 1958)",
+      "dst_name": "Code of Criminal Procedure",
+      "sample_idx": 1,
+      "total_mentions": 3,
+      "needle": "Code of Criminal Procedure",
+      "byte_pos": 60,
+      "snippet": "is Ordinance. (2) Notwithstanding anything contained in the Code of Criminal Procedure, 1898 , an offence under this Ordinance shall be cognizable. (3) Notw"
+    },
+    {
+      "src_id": "essential_services_1958",
+      "src_title": "The Essential Services (Second) Ordinance, 1958 (East Pakistan Ord. XLI of 1958)",
+      "dst_name": "Code of Criminal Procedure",
+      "sample_idx": 2,
+      "total_mentions": 3,
+      "needle": "Code of Criminal Procedure",
+      "byte_pos": 60,
+      "snippet": "e cognizable. (3) Notwithstanding anything contained in the Code of Criminal Procedure, 1898 , a Magistrate trying an offence under this Ordinance, shall ha"
+    },
+    {
+      "src_id": "essential_services_1958",
+      "src_title": "The Essential Services (Second) Ordinance, 1958 (East Pakistan Ord. XLI of 1958)",
+      "dst_name": "Code of Criminal Procedure",
+      "sample_idx": 3,
+      "total_mentions": 3,
+      "needle": "Code of Criminal Procedure",
+      "byte_pos": 60,
+      "snippet": "uch Magistrates shall follow the procedure laid down in the Code of Criminal Procedure, 1898 , for summary trial of summons cases. [Repealed] 7. [Repeal and"
+    },
+    {
+      "src_id": "special_powers_1974",
+      "src_title": "The Special Powers Act, 1974 (Act XIV of 1974)",
+      "dst_name": "Penal Code",
+      "sample_idx": 1,
+      "total_mentions": 1,
+      "needle": "Penal Code",
+      "byte_pos": 60,
+      "snippet": "ion,- (a) counterfeit has the meaning assigned to it in the Penal Code (XLV of 1860); and (b) Government stamp means any stamp issued by the"
+    },
+    {
+      "src_id": "special_powers_1974",
+      "src_title": "The Special Powers Act, 1974 (Act XIV of 1974)",
+      "dst_name": "Code of Criminal Procedure",
+      "sample_idx": 1,
+      "total_mentions": 1,
+      "needle": "Code of Criminal Procedure",
+      "byte_pos": 60,
+      "snippet": "ng repugnant in the subject or context,- (a) Code means the Code of Criminal Procedure, 1898 (V of 1898); (b) dealing in the black-market means selling or b"
+    }
+  ]
+}

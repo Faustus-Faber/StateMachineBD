@@ -1,0 +1,61 @@
+﻿'StateMachineBD.Theorems.era2014_legal_coup_in_3_steps' does not depend on any axioms
+'StateMachineBD.Theorems.era2026_dissent_legal_coup_in_5_steps' does not depend on any axioms
+'StateMachineBD.Theorems.era2026_hardened_unbounded_safety' depends on axioms: [propext]
+'StateMachineBD.Theorems.cve04_art141a_unbounded_reset_induction' depends on axioms: [propext, Quot.sound]
+'StateMachineBD.V2.DocText.has_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateMachineBD.V2.DocText.splice_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateMachineBD.V2.DocText.absent_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateMachineBD.V2.Provision.follows_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateMachineBD.V2.Provision.always_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateMachineBD.V2.constitution_dual_track_ok' depends on axioms: [propext]
+'StateMachineBD.V2.constitution_accounted' depends on axioms: [propext]
+'StateMachineBD.V2.drifting_2026_exact' depends on axioms: [propext]
+'StateMachineBD.V2.Tests.mutation_count' depends on axioms: [propext]
+'StateMachineBD.V2.Tests.zero_mutants_survive' depends on axioms: [propext]
+'StateMachineBD.V2.Tests.all_provisions_zero_survivors' depends on axioms: [propext]
+'StateMachineBD.V2.july_charter_zero_cves' depends on axioms: [propext]
+'StateMachineBD.V2.dissent_variant_still_vulnerable' depends on axioms: [propext]
+'StateMachineBD.V2.adversarial_capture_opens_coup' depends on axioms: [propext]
+'StateMachineBD.V2.Refs.all_landing_court_verified' depends on axioms: [propext]
+'StateMachineBD.V2.Refs.all_dangling_court_verified' depends on axioms: [propext]
+'StateMachineBD.V2.Rules.all_rules_quote' depends on axioms: [propext]
+'StateMachineBD.V2.Rules.all_rules_complete' depends on axioms: [propext]
+'StateMachineBD.V2.Central.Ghosts.all_colonial_ghosts_verified' does not depend on any axioms
+'StateMachineBD.V2.Central.Ghosts.penal_code_queens_coin' depends on axioms: [propext]
+'StateMachineBD.V2.Central.Cascade.all_statute_links_verified' does not depend on any axioms
+'StateMachineBD.V2.Cases.BasicStructure.doctrine_survives_iff' does not depend on any axioms
+'StateMachineBD.V2.Cases.BasicStructure.mutual_override_deadlock_gazette' depends on axioms: [propext]
+'StateMachineBD.V2.Cases.Supermajority.two_hundred_elected_fails_art142' does not depend on any axioms
+'StateMachineBD.V2.Cases.Supermajority.supermajority_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateMachineBD.V2.Cases.OneVoteAct.one_vote_passes_act' does not depend on any axioms
+'StateMachineBD.V2.Cases.OneVoteAct.art75_2_unentitled_voter_invariant' does not depend on any axioms
+'StateMachineBD.V2.Cases.EmergencyClockReset.pm_countersign_every_day' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateMachineBD.V2.Cases.EmergencyClockReset.art141A_lacks_cooldown_everywhere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateMachineBD.V2.Cases.EmergencyClockReset.unbounded_clock_reset_exceeds_any_bound' depends on axioms: [propext,
+ Quot.sound]
+'StateMachineBD.V2.Cases.WomenSeatsSunset.fifteen_seats_1972_1979' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateMachineBD.V2.Cases.WomenSeatsSunset.twenty_five_years_2018_onwards' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateMachineBD.V2.Cases.TaxCliff.all_4999_incomes_strictly_poorer' depends on axioms: [propext, Quot.sound]
+'StateMachineBD.V2.Cases.TaxCliff.all_four_wealth_cliffs_jump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'StateMachineBD.V2.Cases.TaxCliff.repaired_tax_monotonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateMachineBD.V2.Cases.OfficialPrintDrift.twentytwo_provisions_drift_2026' depends on axioms: [propext]
+'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p1_beneficient' depends on axioms: [propext]
+'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p4_7A_alleged' depends on axioms: [propext]
+'StateMachineBD.V2.Automata.DFA.product_accepts' does not depend on any axioms
+'StateMachineBD.V2.Automata.DFA.language_empty_of_invariant' does not depend on any axioms
+'StateMachineBD.V2.Automata.DFA.isEmpty_sound' depends on axioms: [propext, Quot.sound]
+'StateMachineBD.V2.Automata.Conflicts.conflict_1_art7B_art142_empty_on_court' depends on axioms: [propext, Quot.sound]
+'StateMachineBD.V2.Automata.Conflicts.conflict_2_art7A_empty_on_court' depends on axioms: [propext, Quot.sound]
+'StateMachineBD.V2.Automata.Conflicts.bfs_finds_all_six_conflicts_on_gazette' depends on axioms: [propext]
+'StateMachineBD.V2.july_charter_four_conflicts_empty' depends on axioms: [propext, Quot.sound]
+
