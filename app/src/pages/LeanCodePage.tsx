@@ -69,7 +69,7 @@ export default function LeanCodePage({
   const codeContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    fetch('/lean_sources.json')
+    fetch('/lean_sources.json?v=2.2.0', { cache: 'no-cache' })
       .then((r) => {
         if (!r.ok) throw new Error(`Failed to load lean_sources.json (${r.status})`);
         return r.json() as Promise<LeanSourcesPayload>;

@@ -42,7 +42,7 @@ export default function App() {
   };
 
   useEffect(() => {
-    fetch('/v2_data.json')
+    fetch('/v2_data.json?v=2.2.0', { cache: 'no-cache' })
       .then((r) => {
         if (!r.ok) throw new Error(`Failed to load v2_data.json (${r.status})`);
         return r.json() as Promise<SMBDData>;
