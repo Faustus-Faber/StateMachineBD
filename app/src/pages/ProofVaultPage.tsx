@@ -29,7 +29,7 @@ export default function ProofVaultPage({
   const coupOpen = entry?.capture_reachable ?? false;
   const chain = entry?.action_chain ?? [];
 
-  const cudaRate = Number(data.cuda?.benchmark?.billion_steps_per_sec || 45.19);
+  const cudaRate = Number(data.cuda?.benchmark?.billion_steps_per_sec || 44.73);
 
   const cudaEras = useMemo(() => {
     const raw = data.cuda?.eras || [];
@@ -225,7 +225,7 @@ export default function ProofVaultPage({
               ['Architecture', `Ada Lovelace sm_89 (${data.cuda?.gpu?.sm_count || 34} SMs)`],
               ['Total timelines', (data.cuda?.benchmark?.total_timelines || 16777216).toLocaleString()],
               ['State steps', (data.cuda?.benchmark?.total_state_steps || 4026531840).toLocaleString()],
-              ['Kernel runtime', `${Number(data.cuda?.benchmark?.kernel_time_ms || 89.09).toFixed(2)} ms`],
+              ['Kernel runtime', `${Number(data.cuda?.benchmark?.kernel_time_ms || 90.02).toFixed(2)} ms`],
               ['Throughput', `${cudaRate.toFixed(2)}B steps/sec`],
               ['PTX profile', '33 regs/thread · 0 stack · 0 spills'],
               ['Struct footprint', `${data.cuda?.gpu?.state_struct_bytes || 64} bytes (L0 register-resident)`],

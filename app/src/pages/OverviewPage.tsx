@@ -11,7 +11,8 @@ export default function OverviewPage({
   onNavigate: (p: PageId) => void;
   onOpenLean: (filePath: string) => void;
 }) {
-  const cudaRate = Number(data.cuda?.benchmark?.billion_steps_per_sec || 45.19);
+  const cudaRate = Number(data.cuda?.benchmark?.billion_steps_per_sec || 44.73);
+  const cudaMs = Number(data.cuda?.benchmark?.kernel_time_ms || 90.02);
   const judCount = data.meta.judicialDrifts2026?.length ?? 9;
   const typoCount = data.meta.typoDrifts2026?.length ?? 13;
   const pdfBugsTotal = data.meta.pdfBugs ?? 25;
@@ -44,7 +45,7 @@ export default function OverviewPage({
     {
       value: `${cudaRate.toFixed(2)}B/s`,
       label: 'RTX 4060 Ti Ada CUDA',
-      detail: '4.03B model steps · 89 ms · 0 spills',
+      detail: `4.03B model steps · ${cudaMs.toFixed(2)} ms · 0 spills`,
     },
     {
       value: '0',
@@ -152,7 +153,7 @@ export default function OverviewPage({
     {
       engine: 'NVIDIA Ada sm_89 CUDA',
       method: 'Register-resident 64-byte state fuzzer (RTX 4060 Ti)',
-      scope: '16.78M timelines · 4.03B transitions in 89 ms',
+      scope: `16.78M timelines · 4.03B transitions in ${cudaMs.toFixed(2)} ms`,
       result: `${cudaRate.toFixed(2)}B steps/sec · 33 regs · 0 spills`,
     },
     {
