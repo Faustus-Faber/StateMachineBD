@@ -69,7 +69,7 @@ export default function LeanCodePage({
   const codeContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    fetch('/lean_sources.json?v=2.2.0', { cache: 'no-cache' })
+    fetch('/lean_sources.json?v=2.3.0', { cache: 'no-cache' })
       .then((r) => {
         if (!r.ok) throw new Error(`Failed to load lean_sources.json (${r.status})`);
         return r.json() as Promise<LeanSourcesPayload>;
@@ -179,7 +179,7 @@ export default function LeanCodePage({
           ['JulyCharter2026', 'StateMachineBD/Bills/JulyCharter2026.lean'],
           ['25 PDF Bugs & Art. 153(3)', 'StateMachineBD/Cases/OfficialPrintDrift.lean'],
           ['Tax Cliffs', 'StateMachineBD/Cases/BangladeshTaxCliff.lean'],
-          ['384 Mutants', 'StateMachineBD/Tests/Mutation.lean'],
+          ['413 Mutants', 'StateMachineBD/Tests/Mutation.lean'],
           ['Zero-Trust Audit', 'StateMachineBD/Audit.lean'],
           ['173 Provisions & Drifts', 'StateMachineBD/Const.lean'],
         ].map(([label, path]) => (

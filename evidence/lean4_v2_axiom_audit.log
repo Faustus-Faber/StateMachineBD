@@ -48,13 +48,16 @@
  Classical.choice,
  Quot.sound]
 'StateMachineBD.V2.Cases.TaxCliff.all_4999_incomes_strictly_poorer' depends on axioms: [propext, Quot.sound]
+'StateMachineBD.V2.Cases.TaxCliff.all_999_new_taxpayer_incomes_strictly_poorer' depends on axioms: [propext, Quot.sound]
 'StateMachineBD.V2.Cases.TaxCliff.all_four_wealth_cliffs_jump' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'StateMachineBD.V2.Cases.TaxCliff.repaired_tax_monotonic' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StateMachineBD.V2.Cases.OfficialPrintDrift.nine_judicial_overrides_2026' depends on axioms: [propext]
+'StateMachineBD.V2.Cases.OfficialPrintDrift.art44_2_voided_on_court' depends on axioms: [propext]
+'StateMachineBD.V2.Cases.OfficialPrintDrift.art116_stayed_pending_appeal' depends on axioms: [propext]
+'StateMachineBD.V2.Cases.OfficialPrintDrift.ten_judicial_overrides_2026' depends on axioms: [propext]
 'StateMachineBD.V2.Cases.OfficialPrintDrift.thirteen_typo_drifts_2026' depends on axioms: [propext]
-'StateMachineBD.V2.Cases.OfficialPrintDrift.twentytwo_provisions_drift_2026' depends on axioms: [propext]
+'StateMachineBD.V2.Cases.OfficialPrintDrift.twentythree_provisions_drift_2026' depends on axioms: [propext]
 'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p1_beneficient' depends on axioms: [propext]
 'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p4_7A_alleged' depends on axioms: [propext]
 'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p34_78_member' depends on axioms: [propext]

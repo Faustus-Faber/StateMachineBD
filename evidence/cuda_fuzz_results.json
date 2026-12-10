@@ -14,9 +14,9 @@
     "epochs_per_timeline": 240,
     "horizon_years": 10,
     "total_state_steps": 4026531840,
-    "kernel_time_ms": 90.0198,
-    "million_timelines_per_sec": 186.372,
-    "billion_steps_per_sec": 44.7294
+    "kernel_time_ms": 91.4779,
+    "million_timelines_per_sec": 183.402,
+    "billion_steps_per_sec": 44.0165
   },
   "eras": [
     {

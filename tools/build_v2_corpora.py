@@ -181,10 +181,10 @@ def extract_central_statutes():
         "penal_code_1860": [
             ("s. 230 Illustration (d)", "colonial_monarchy", "encoding_or_adaptation_bug", "Mechanical search-replace of 'rupee' -> 'taka' turned East India Company currency into 'Company's taka is the Queen's coin'.", "Company's taka is the Queen's coin"),
             ("s. 230 Illustration (e)", "colonial_currency", "obsolete_imperial_or_currency", "19th-century British Indian mint illustration still printed in living criminal code.", "Farukhabad\" taka"),
-            ("s. 240 Illustration", "colonial_botched_replace", "encoding_or_adaptation_bug", "Botched mechanical adaptation substituted 'taka' into East India Company coinage clause.", "counterfeit Company's taka"),
-            ("s. 131 / Dominions", "colonial_empire", "obsolete_imperial_or_currency", "Unadapted British Crown sovereignty language remaining in enacted criminal text.", "Her Majesty's dominions"),
-            ("s. 61-62 Repeal Note", "obsolete_indian_act", "obsolete_imperial_or_currency", "Pre-1947 repealed Indian statutory reference lingering in enacted body.", "Indian Penal Code (Amendment) Act, 1921"),
-            ("s. 53A Encoding Corruption", "portal_utf8_corruption", "encoding_or_adaptation_bug", "Live UTF-8 mojibake corruption ('shallð-') in official bdlaws portal text.", "in force shallð-"),
+            ("s. 241 Illustration", "colonial_botched_replace", "encoding_or_adaptation_bug", "Botched mechanical adaptation substituted 'taka' into East India Company coinage clause (s. 241 Illustration).", "counterfeit Company's taka"),
+            ("s. 263A(4) Postage Stamps", "colonial_empire", "obsolete_imperial_or_currency", "Unadapted British Crown sovereignty language remaining in enacted criminal text (s. 263A(4)).", "Her Majesty's dominions"),
+            ("s. 61 Repeal Note", "obsolete_indian_act", "obsolete_imperial_or_currency", "Pre-1947 repealed Indian statutory reference lingering in enacted body.", "Indian Penal Code (Amendment) Act, 1921"),
+            ("s. 53A(3) Encoding Corruption", "portal_utf8_corruption", "encoding_or_adaptation_bug", "Live UTF-8 mojibake corruption ('shallð-') in official bdlaws portal text.", "in force shallð-"),
         ],
         "general_clauses_1897": [
             ("s. 3(14a)", "obsolete_capital_spelling", "historical_adaptation_citation", "Historical statutory short title ('Dacca Metropolitan Police Ordinance, 1976') preserved prior to the 1982 'Dhaka' spelling change.", "Dacca Metropolitan Area as defined in the Dacca Metropolitan Police Ordinance, 1976"),
@@ -195,11 +195,11 @@ def extract_central_statutes():
             ("Short Title", "pre_1971_entity", "historical_adaptation_citation", "Historical short title ('East Pakistan Ordinance') retained by the Bangladesh Laws (Revision and Declaration) Act / adaptation orders.", "East Pakistan Ordinance"),
         ],
         "essential_commodities_1956": [
-            ("s. 10 Fine Penalty", "obsolete_currency", "obsolete_imperial_or_currency", "Unconverted pre-1971 currency penalty ('one thousand rupees') warranting statutory cleanup to Taka.", "exceeding one thousand rupees"),
+            ("s. 12 Fine Penalty", "obsolete_currency", "obsolete_imperial_or_currency", "Unconverted pre-1971 currency penalty ('one thousand rupees', s. 12 Special provision regarding fines) warranting statutory cleanup to Taka.", "exceeding one thousand rupees"),
             ("Title", "pre_1971_entity", "historical_adaptation_citation", "Historical short title ('East Pakistan Act') retained under statutory adaptation continuity rather than an accidental typo.", "East Pakistan Act"),
         ],
         "state_acquisition_bonds_1957": [
-            ("s. 10 Probate Limit", "obsolete_currency", "obsolete_imperial_or_currency", "Unconverted pre-1971 statutory probate ceiling ('five thousand rupees') warranting modernization.", "exceed five thousand rupees"),
+            ("s. 8(2)(i) Probate Limit", "obsolete_currency", "obsolete_imperial_or_currency", "Unconverted pre-1971 statutory probate ceiling ('five thousand rupees', s. 8(2)(i)) warranting modernization.", "exceed five thousand rupees"),
             ("Title", "pre_1971_entity", "historical_adaptation_citation", "Historical short title ('East Pakistan Act') retained under statutory adaptation continuity rather than an accidental typo.", "East Pakistan Act"),
         ],
     }

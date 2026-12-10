@@ -13,8 +13,9 @@ export default function OverviewPage({
 }) {
   const cudaRate = Number(data.cuda?.benchmark?.billion_steps_per_sec || 44.73);
   const cudaMs = Number(data.cuda?.benchmark?.kernel_time_ms || 90.02);
-  const judCount = data.meta.judicialDrifts2026?.length ?? 9;
+  const judCount = data.meta.judicialDrifts2026?.length ?? 10;
   const typoCount = data.meta.typoDrifts2026?.length ?? 13;
+  const stayedCount = data.meta.subJudiceStayed2026?.length ?? 1;
   const pdfBugsTotal = data.meta.pdfBugs ?? 25;
   const pdfBugsBody = data.meta.pdfBugsBody ?? 22;
   const pdfBugsFn = data.meta.pdfBugsFootnotes ?? 3;
@@ -40,7 +41,7 @@ export default function OverviewPage({
     {
       value: `${judCount} + ${typoCount}`,
       label: 'Judicial + print drifts',
-      detail: `${judCount} SC overrides · ${typoCount} typos (${pdfBugsTotal} PDF bugs)`,
+      detail: `${judCount} SC overrides · ${typoCount} typos · ${stayedCount} stayed`,
     },
     {
       value: `${cudaRate.toFixed(2)}B/s`,
@@ -86,31 +87,31 @@ export default function OverviewPage({
     {
       ref: `Folio 03 · ${judCount} + ${typoCount} partition`,
       file: 'Const.lean',
-      title: `${judCount} substantive Supreme Court overrides + ${typoCount} print-typo drifts (${pdfBugsTotal} verbatim PDF bugs)`,
+      title: `${judCount} settled Supreme Court overrides + ${typoCount} print-typo drifts (+ Art. 116 stayed)`,
       summary:
-        'Lean 4 strictly separates the 9 operative judicial-override divergences (Arts. 7A–7B, revived Ch. IIA Arts. 58A–58E, SJC Art. 96, referendum Art. 142) from the 13 purely typographical/print drifts — verifying all 25 raw PDF defects (22 enacted body + 3 of the 106 footnotes, zero normalization artifacts).',
-      verdict: `${judCount} SC overrides · ${typoCount} print typos`,
+        'Lean 4 strictly separates the 10 settled judicial overrides (Arts. 7A, 7B, 44(2), revived Ch. IIA Arts. 58A–58E, SJC Art. 96, 12th Amend referendum Art. 142 — upheld by AD 9 Jul 2026) from 13 purely typographical drifts (25 raw PDF defects, zero normalization artifacts), while tracking Art. 116 as stayed pending appeal (AD stay 9 Jun 2026).',
+      verdict: `${judCount} SC overrides · ${typoCount} typos · 1 stayed`,
       tone: 'red',
       target: 'cloth',
     },
     {
       ref: 'Case 6 · Finance Ord. 2025',
       file: 'BangladeshTaxCliff.lean',
-      title: '500,000% minimum-tax cliff and 11,175,000% net-wealth surcharge cliff',
+      title: '500,000% nationwide minimum-tax cliff & 11,175,000% net-wealth surcharge cliff',
       summary:
-        'Every single one of the 4,999 consecutive incomes from Tk 375,001 to Tk 379,999 leaves a Dhaka taxpayer strictly poorer after tax than earning Tk 375,000; crossing Tk 4 Crore by Tk 1 triggers an instant Tk 1,11,750 surcharge. Monotonic fix proved ∀ x ≤ y.',
-      verdict: 'All 4,999 cliff points & repair proved',
+        'Finance Ordinance 2025 expanded the flat Tk 5,000 minimum tax nationwide for existing taxpayers (4,999 consecutive strictly worse-off incomes Tk 375,001–379,999) and set Tk 1,000 for new taxpayers (999 worse-off incomes); crossing Tk 4 Crore by Tk 1 triggers an instant Tk 1,11,750 surcharge. Monotonic fix proved ∀ x ≤ y.',
+      verdict: '4,999 & 999 cliff points + repair proved',
       tone: 'ochre',
       target: 'cases',
     },
     {
-      ref: 'Refs.lean · Live pointer',
+      ref: `Refs.lean · ${data.meta.landingRefs} refs`,
       file: 'Refs.lean',
-      title: 'Restored Article 142(1A) still points to omitted Article 92A (repealed 1991)',
+      title: `100% cross-article reference integrity (${data.meta.landingRefs} landing · 0 dangling) & ${data.meta.deonticNorms} norms`,
       summary:
-        'Across 65 verified cross-article references in living law, exactly one pointer dangles: the revived referendum list in Art. 142(1A) cites "article 92A", omitted 35 years ago by the 12th Amendment.',
-      verdict: '65 landing · 1 live dangling pointer',
-      tone: 'ochre',
+        'Because Section 19 of the 12th Amendment (1991) excised ", 58, 80, 92A" from Art. 142(1A) before its Dec 2024 judicial revival, every single cross-article reference across all 173 dual-track provisions lands cleanly (0 dangling pointers), with all 518 atomic clauses verified verbatim.',
+      verdict: `${data.meta.landingRefs} landing · 0 dangling · ${data.meta.deonticNorms} norms`,
+      tone: 'green',
       target: 'norms',
     },
     {
@@ -159,7 +160,7 @@ export default function OverviewPage({
     {
       engine: 'ES2022 Parity Compiler',
       method: 'Independent browser execution audited against Lean kernel',
-      scope: '346 replays · 42 tests · 6 DFAs · 181 spoiled bills',
+      scope: `346 replays · 42 tests · 6 DFAs · ${String((data.jsParity as { spoiledBillsTested?: number })?.spoiledBillsTested ?? 173)} spoiled bills`,
       result: '100% parity · 0 mismatches',
     },
   ];
@@ -290,13 +291,14 @@ export default function OverviewPage({
           </strong>{' '}
           confirms our history replay catches 100% of synthetic edit faults.{' '}
           <strong>
-            {judCount} judicial overrides + {typoCount} print typos
+            {judCount} settled judicial overrides + {typoCount} print typos
           </strong>{' '}
-          strictly separate the {judCount} provisions where Supreme Court rulings supersede{' '}
-          <code>bdlaws</code> text from the {typoCount} provisions affected solely by verbatim print
-          typos ({pdfBugsBody} enacted-body + {pdfBugsFn} footnote defects across 106 official
-          footnotes). Provision accounting: <code>153 base + 14 lettered = 167 Act 367 articles</code>{' '}
-          + <code>1 Preamble</code> + <code>5 revived Ch. IIA (58A–58E)</code> ={' '}
+          strictly separate the {judCount} provisions where final Supreme Court verdicts supersede{' '}
+          <code>bdlaws</code> text (plus <code>Art. 116</code> tracked as stayed pending appeal)
+          from the {typoCount} provisions affected solely by verbatim print typos ({pdfBugsBody}{' '}
+          enacted-body + {pdfBugsFn} footnote defects across 106 official footnotes). Provision
+          accounting: <code>153 base + 14 lettered = 167 Act 367 articles</code> +{' '}
+          <code>1 Preamble</code> + <code>5 revived Ch. IIA (58A–58E)</code> ={' '}
           <strong>173 dual-track provisions</strong> (<code>172</code> active on ≥1 track; only{' '}
           <code>Art. 92A</code> omitted on both).
         </ReaderGuide>
@@ -391,8 +393,8 @@ export default function OverviewPage({
               <li>
                 <strong>Byte-level statutory fidelity:</strong> Every quotation, PDF typo (all{' '}
                 {pdfBugsTotal} verbatim defects across body &amp; footnotes), tax formula, seat
-                threshold, and dangling reference (Art. 142(1A) → Art. 92A) is verified directly
-                against raw UTF-8 bytes with zero human transcription drift.
+                threshold, and cross-article citation ({data.meta.landingRefs} landing, 0 dangling)
+                is verified directly against raw UTF-8 bytes with zero human transcription drift.
               </li>
               <li>
                 <strong>Zero-trust proof soundness:</strong> All {data.meta.auditedMasterTheorems}{' '}

@@ -18,7 +18,7 @@ namespace StateMachineBD.V2
 bill AdversarialCapture "Adversarial Silent Capture Stress-Test Bill" on courtInForce at 20261216 where
   clause "2" strike a58B
   clause "3" in a96 substitute "96. (1) Subject to the other provisions of this article, a Judge shall hold office until he attains the age of sixty-seven years. (2) A Judge may be removed by resolution of two-thirds of Parliament."
-  clause "4" in a142 strike " (1A) Notwithstanding anything in clause (1), when a Bill, passed as aforesaid, which provides for the amendment of the Preamble or any provisions of articles 8, 48, 56, 58, 80, 92A or this article, is presented to the President for assent, the President shall within seven days cause it to be referred to a referendum of the people."
+  clause "4" in a142 strike " (1A) Notwithstanding anything in clause (1), when a Bill, passed as aforesaid, which provides for the amendment of the Preamble or any provisions of articles 8, 48 or 56 or this article, is presented to the President for assent, the President shall within the period of seven days after the Bill is presented to him cause to be referred to a referendum the question whether the Bill should or should not be assented to."
 
 #lint AdversarialCapture
 #test AdversarialCapture

@@ -69,13 +69,15 @@ export default function MathCasesPage({
   onOpenLean?: (filePath: string) => void;
 }) {
   const [income, setIncome] = useState(375001);
+  const [taxpayerType, setTaxpayerType] = useState<'existing' | 'new'>('existing');
   const [wealth, setWealth] = useState(40000001);
   const [seats, setSeats] = useState(200);
   const [bugFilter, setBugFilter] = useState('');
 
-  const curTax = income <= 375000 ? 0 : Math.max(5000, slabTax(income));
+  const minFloor = taxpayerType === 'existing' ? 5000 : 1000;
+  const curTax = income <= 375000 ? 0 : Math.max(minFloor, slabTax(income));
   const curNet = income - curTax;
-  const repTax = income <= 375000 ? 0 : Math.min(Math.max(5000, slabTax(income)), income - 375000);
+  const repTax = income <= 375000 ? 0 : Math.min(Math.max(minFloor, slabTax(income)), income - 375000);
   const repNet = income - repTax;
   const isPoorer = curNet < 375000;
 
@@ -86,20 +88,20 @@ export default function MathCasesPage({
   const taxChartData = useMemo(() => {
     const pts = [];
     for (let x = 370000; x <= 386000; x += 500) {
-      const ct = x <= 375000 ? 0 : Math.max(5000, slabTax(x));
-      const rt = x <= 375000 ? 0 : Math.min(Math.max(5000, slabTax(x)), x - 375000);
+      const ct = x <= 375000 ? 0 : Math.max(minFloor, slabTax(x));
+      const rt = x <= 375000 ? 0 : Math.min(Math.max(minFloor, slabTax(x)), x - 375000);
       pts.push({ income: x, currentNet: x - ct, repairedNet: x - rt });
       if (x === 375000) {
         const x1 = 375001;
         pts.push({
           income: x1,
-          currentNet: x1 - Math.max(5000, slabTax(x1)),
-          repairedNet: x1 - Math.min(Math.max(5000, slabTax(x1)), 1),
+          currentNet: x1 - Math.max(minFloor, slabTax(x1)),
+          repairedNet: x1 - Math.min(Math.max(minFloor, slabTax(x1)), 1),
         });
       }
     }
     return pts;
-  }, []);
+  }, [minFloor]);
 
   const womenSeats = Math.floor((seats * 50) / 300);
   const totalSeats = seats + womenSeats;
@@ -127,13 +129,15 @@ export default function MathCasesPage({
         leanFile="StateMachineBD/Cases/BangladeshTaxCliff.lean"
         onOpenLean={onOpenLean}
       >
-        On the left chart, notice the sharp <strong>red cliff drop</strong> at Tk 3,75,001: because
-        Bangladesh&apos;s Finance Ordinance 2025 levies a flat Tk 5,000 minimum tax with zero marginal
-        relief, earning 1 Taka more cuts take-home income by Tk 4,999 — leaving taxpayers strictly
-        poorer across 4,999 consecutive incomes. Our green curve proves a 1-line monotonic formula
-        that fixes it permanently. On the right, drag seats between <strong>200</strong> and{' '}
-        <strong>201</strong> to see why winning a literal 2/3 of elected seats (200/300) still fails
-        to amend the Constitution!
+        On the left chart, notice the sharp <strong>red cliff drop</strong> at Tk 3,75,001:
+        Bangladesh&apos;s Finance Ordinance 2025 expanded the flat <strong>Tk 5,000 minimum tax
+        nationwide</strong> (regardless of location) for existing individual taxpayers — and set a
+        flat <strong>Tk 1,000 minimum tax</strong> for new taxpayers — with zero marginal relief.
+        Earning 1 Taka above Tk 3,75,000 cuts take-home pay by Tk 4,999 (existing, across 4,999
+        consecutive incomes) or Tk 999 (new taxpayer, across 999 incomes). Our green curve proves a
+        1-line monotonic formula that fixes it permanently. On the right, drag seats between{' '}
+        <strong>200</strong> and <strong>201</strong> to see why winning a literal 2/3 of elected
+        seats (200/300) still fails to amend the Constitution!
       </ReaderGuide>
 
       {/* Row 1: Two Interactive Analytical Plates */}
@@ -192,8 +196,29 @@ export default function MathCasesPage({
             </div>
 
             <div className="space-y-2 pt-2 border-t border-[#D8D1C4]">
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-[#4E4B44]">Dhaka City Corp gross income:</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <div className="inline-flex border border-[#141413] bg-[#FFFEFA] rounded-[2px] overflow-hidden">
+                  <button
+                    onClick={() => setTaxpayerType('existing')}
+                    className={`px-2.5 py-1 text-[11px] cursor-pointer ${
+                      taxpayerType === 'existing'
+                        ? 'bg-[#141413] text-[#FFFEFA] font-semibold'
+                        : 'text-[#4E4B44] hover:bg-[#EFEAE0]'
+                    }`}
+                  >
+                    Existing (Tk 5,000 nationwide)
+                  </button>
+                  <button
+                    onClick={() => setTaxpayerType('new')}
+                    className={`px-2.5 py-1 text-[11px] cursor-pointer ${
+                      taxpayerType === 'new'
+                        ? 'bg-[#141413] text-[#FFFEFA] font-semibold'
+                        : 'text-[#4E4B44] hover:bg-[#EFEAE0]'
+                    }`}
+                  >
+                    New taxpayer (Tk 1,000)
+                  </button>
+                </div>
                 <ArchivalTag tone={isPoorer ? 'red' : 'ink'}>
                   Tk {income.toLocaleString()}
                 </ArchivalTag>

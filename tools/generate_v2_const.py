@@ -287,6 +287,17 @@ def build_all_provisions():
             ], gaz_expected=today, crt_expected=today)
             return
 
+        # 8b. Article 44 (10th Judicial Override: 15th Amend 2011 s.18 substituted Art. 44; HCD 17 Dec 2024
+        #     [upheld by AD 9 Jul 2026] struck down clause (2) empowering other courts to exercise Art. 102 powers!)
+        if aid == "44":
+            c2 = " (2) Without prejudice to the powers of the High Court Division under article 102, Parliament may by law empower any other court, within the local limits of its jurisdiction, to exercise all or any of those powers."
+            assert c2 in today
+            op24_44, crt44 = make_splice(today, c2, "")
+            add_prov(lid, aid, title, part, today, [
+                {"auth": {"kind": "supremeCourt", "case": "HCD 15th Amendment Judgment voiding Art. 44(2) (17 Dec 2024; upheld by AD 9 Jul 2026)"}, "scope": "courtOnly", "day": 20241217, "op": op24_44},
+            ], gaz_expected=today, crt_expected=crt44)
+            return
+
         # 9. Post-1972 purely inserted articles
         inserted_map = {
             "18A":  (15, "s.12", 20110703),
@@ -471,6 +482,25 @@ def build_all_provisions():
             ], gaz_expected=today, crt_expected=clean_enacted)
             return
 
+        # 19b. Article 116 (Sub Judice / Stayed Pending Appeal: 1972 SC control -> 1975 4th Amend President ->
+        #      1979 5th Amend President in consultation with SC -> HCD 2 Sep 2025 restored 1972 SC control ->
+        #      Appellate Division 9 Jun 2026 STAYED HCD verdict pending final disposal of state appeal!)
+        if aid == "116":
+            cur_end = "in the President and shall be exercised by him in consultation with the Supreme Court."
+            assert today.endswith(cur_end)
+            t1972 = today[:-len(cur_end)] + "in the Supreme Court."
+            op75, t1975 = make_splice(t1972, "in the Supreme Court.", "in the President.")
+            op79, t1979 = make_splice(t1975, "in the President.", cur_end)
+            op25_hcd, t2025 = make_splice(t1979, cur_end, "in the Supreme Court.")
+            op26_stay, t2026 = make_splice(t2025, "in the Supreme Court.", cur_end)
+            add_prov(lid, aid, title, part, t1972, [
+                {"auth": {"kind": "amendment", "num": 4, "sec": "s.20"}, "scope": "both", "day": 19750125, "op": op75},
+                {"auth": {"kind": "amendment", "num": 5, "sec": "2nd Proc. 1978 (re-enacted 15th Amend 2011 s.32)"}, "scope": "both", "day": 19790406, "op": op79},
+                {"auth": {"kind": "supremeCourt", "case": "HCD Verdict restoring 1972 Art. 116 Supreme Court control (2 Sep 2025)"}, "scope": "courtOnly", "day": 20250902, "op": op25_hcd},
+                {"auth": {"kind": "supremeCourt", "case": "Appellate Division Stay of HCD Art. 116 Verdict pending appeal (9 Jun 2026)"}, "scope": "courtOnly", "day": 20260609, "op": op26_stay},
+            ], gaz_expected=today, crt_expected=t2026)
+            return
+
         # 20. Article 118 (Footnote 67: 15th Amend 2011 s.35(a))
         if aid == "118":
             new_ec = "the Chief Election Commissioner and not more than four Election Commissioners"
@@ -525,17 +555,23 @@ def build_all_provisions():
             ], gaz_expected=today, crt_expected=today)
             return
 
-        # 24. Article 142 (DUAL-TRACK FLAGSHIP: 1972 -> 1979 Referendum 142(1A) -> 2011 15th Amend removed Referendum [Gazette] vs 2024-12-17 HCD restored Referendum [Court]!)
+        # 24. Article 142 (DUAL-TRACK FLAGSHIP: 1972 -> 1979 5th Amend Referendum 142(1A) [8,48,56,58,80,92A] ->
+        #     1991 12th Amend s.19 excised ', 58, 80, 92A' leaving [Preamble, 8, 48, 56, 142] ->
+        #     2011 15th Amend removed Referendum [Gazette] vs 2024-12-17 HCD [upheld AD 9 Jul 2026] restored 12th Amend Referendum [Court]!)
         if aid == "142":
-            ref_clause = " (1A) Notwithstanding anything in clause (1), when a Bill, passed as aforesaid, which provides for the amendment of the Preamble or any provisions of articles 8, 48, 56, 58, 80, 92A or this article, is presented to the President for assent, the President shall within seven days cause it to be referred to a referendum of the people."
+            ref_1979 = " (1A) Notwithstanding anything in clause (1), when a Bill, passed as aforesaid, which provides for the amendment of the Preamble or any provisions of articles 8, 48, 56, 58, 80, 92A or this article, is presented to the President for assent, the President shall within the period of seven days after the Bill is presented to him cause to be referred to a referendum the question whether the Bill should or should not be assented to."
+            ref_1991 = " (1A) Notwithstanding anything in clause (1), when a Bill, passed as aforesaid, which provides for the amendment of the Preamble or any provisions of articles 8, 48 or 56 or this article, is presented to the President for assent, the President shall within the period of seven days after the Bill is presented to him cause to be referred to a referendum the question whether the Bill should or should not be assented to."
             t1972 = today
-            op79, t1979 = make_splice(t1972, "expiration of that period.", "expiration of that period." + ref_clause)
-            op11, t2011 = make_splice(t1979, ref_clause, "")
-            op24, t2024 = make_splice(t2011, "expiration of that period.", "expiration of that period." + ref_clause)
+            op79, t1979 = make_splice(t1972, "expiration of that period.", "expiration of that period." + ref_1979)
+            op91, t1991 = make_splice(t1979, "articles 8, 48, 56, 58, 80, 92A or this article", "articles 8, 48 or 56 or this article")
+            assert ref_1991 in t1991
+            op11, t2011 = make_splice(t1991, ref_1991, "")
+            op24, t2024 = make_splice(t2011, "expiration of that period.", "expiration of that period." + ref_1991)
             add_prov(lid, aid, title, part, t1972, [
                 {"auth": {"kind": "amendment", "num": 5,  "sec": "2nd Proc. IV"}, "scope": "both", "day": 19790406, "op": op79},
+                {"auth": {"kind": "amendment", "num": 12, "sec": "s.19(a) (omitted 58, 80, 92A)"}, "scope": "both", "day": 19910918, "op": op91},
                 {"auth": {"kind": "amendment", "num": 15, "sec": "s.42"}, "scope": "both", "day": 20110703, "op": op11},
-                {"auth": {"kind": "supremeCourt", "case": "HCD 15th Amendment Judgment restoring Referendum (17 Dec 2024)"}, "scope": "courtOnly", "day": 20241217, "op": op24},
+                {"auth": {"kind": "supremeCourt", "case": "HCD 15th Amendment Judgment restoring 12th Amend Art. 142(1A) Referendum (17 Dec 2024; upheld AD 9 Jul 2026)"}, "scope": "courtOnly", "day": 20241217, "op": op24},
             ], gaz_expected=today, crt_expected=t2024)
             return
 
@@ -640,7 +676,7 @@ def main():
     emit_lean_part("State.lean",     "Parts IX–XI (Arts. 133–153)",  "partState",     g4)
 
     # Emit Const.lean unifying all 4 modules with strict kernel partition:
-    # 9 substantive Supreme Court judicial overrides vs. 13 purely textual/print typos!
+    # 10 substantive Supreme Court judicial overrides vs. 13 purely textual/print typos + 1 sub judice stayed (Art. 116)!
     drifting = [p["id"] for p in provs if p["gazetteToday"] != p["courtToday"]]
     judicial_drifting = [
         p["id"] for p in provs
@@ -648,8 +684,14 @@ def main():
         and any(r["auth"]["kind"] == "supremeCourt" for r in p["revisions"])
     ]
     typo_drifting = [pid for pid in drifting if pid not in judicial_drifting]
-    assert len(judicial_drifting) == 9, f"Expected 9 judicial overrides, got {judicial_drifting}"
+    sub_judice_stayed = [
+        p["id"] for p in provs
+        if p["gazetteToday"] == p["courtToday"]
+        and any(r["auth"]["kind"] == "supremeCourt" for r in p["revisions"])
+    ]
+    assert len(judicial_drifting) == 10, f"Expected 10 judicial overrides, got {judicial_drifting}"
     assert len(typo_drifting) == 13, f"Expected 13 typo drifts, got {typo_drifting}"
+    assert sub_judice_stayed == ["116"], f"Expected ['116'] stayed sub judice, got {sub_judice_stayed}"
     total_revs = sum(len(p["revisions"]) for p in provs)
 
     # Exact reconciled accounting across every corpus lens (zero cross-tab discrepancies!)
@@ -673,6 +715,7 @@ def main():
         "officialPdfFootnotes": 106,
         "judicialOverrideDrifts2026": len(judicial_drifting),
         "printTypoOnlyDrifts2026": len(typo_drifting),
+        "subJudiceStayed2026": sub_judice_stayed,
         "totalDriftingProvisions2026": len(drifting),
     }
 
@@ -681,7 +724,7 @@ import StateMachineBD.Const.Executive
 import StateMachineBD.Const.Judiciary
 import StateMachineBD.Const.State
 /-!
-# StateMachineBD v2.2 — Complete 173-Provision Dual-Track Constitution of Bangladesh
+# StateMachineBD v2.3 — Complete 173-Provision Dual-Track Constitution of Bangladesh
 
 Unifies Preamble + all 167 Act 367 Articles (153 base + 14 lettered) + 5 revived
 Chapter IIA Caretaker Articles (`58A–58E`), replayed on BOTH `Track.gazette`
@@ -692,7 +735,8 @@ from 16 Dec 1972 to 16 Dec 2026.
 * Total dated dual-track revisions: {total_revs}
 * Substantive judicial-override drifts (Portal ≠ Supreme Court): **{len(judicial_drifting)}** ({", ".join(judicial_drifting)})
 * Purely textual / typographical print drifts on `bdlaws`: **{len(typo_drifting)}** ({", ".join(typo_drifting)})
-* Disjoint union (`9 + 13 = {len(drifting)}`): proved strictly inside Lean 4's kernel (`drift_partition_exact`).
+* Sub judice / stayed pending appeal (excluded from settled overrides): **{len(sub_judice_stayed)}** (`Art. 116` — HCD struck down 2 Sep 2025, stayed by Appellate Division 9 Jun 2026)
+* Disjoint union (`10 + 13 = {len(drifting)}`): proved strictly inside Lean 4's kernel (`drift_partition_exact`).
 -/
 
 namespace StateMachineBD.V2
@@ -717,7 +761,7 @@ theorem constitution_count : constitution.length = {len(provs)} := by decide +ke
 def driftingIds2026 : List String :=
   (constitution.filter fun p => p.driftsOn auditDay).map (·.id)
 
-/-- Strictly the **9 substantive judicial-override drifts** (Supreme Court altered operative law while `bdlaws` prints superseded text). -/
+/-- Strictly the **10 substantive judicial-override drifts** (Supreme Court altered operative law while `bdlaws` prints superseded text). -/
 def judicialDriftIds2026 : List String :=
   (constitution.filter fun p => p.hasJudicialDrift auditDay).map (·.id)
 
@@ -746,7 +790,7 @@ theorem typo_drift_2026_exact :
 theorem typo_drift_2026_count : typoDriftIds2026.length = {len(typo_drifting)} := by
   rw [typo_drift_2026_exact]; rfl
 
-/-- Disjointness & exhaustiveness proof: `9 judicial overrides + 13 print typos = 22 total drifts` (zero overlap!). -/
+/-- Disjointness & exhaustiveness proof: `10 judicial overrides + 13 print typos = 23 total drifts` (zero overlap!). -/
 theorem drift_partition_exact :
     judicialDriftIds2026.length + typoDriftIds2026.length = driftingIds2026.length ∧
     (judicialDriftIds2026.all fun x => !typoDriftIds2026.contains x) = true := by
@@ -763,12 +807,13 @@ end StateMachineBD.V2
         "drifting_2026": drifting,
         "judicial_drifts_2026": judicial_drifting,
         "typo_drifts_2026": typo_drifting,
+        "sub_judice_stayed_2026": sub_judice_stayed,
         "provision_accounting": provision_accounting,
         "provisions": provs,
     }, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print(f"[OK] Emitted 4 Const/*.lean modules + Const.lean + data/bd_dual_track_history.json")
-    print(f"     Total provisions: {len(provs)} | Revisions: {total_revs} | Judicial overrides ({len(judicial_drifting)}): {judicial_drifting} | Print typos ({len(typo_drifting)}): {typo_drifting}")
+    print(f"     Total provisions: {len(provs)} | Revisions: {total_revs} | Judicial overrides ({len(judicial_drifting)}): {judicial_drifting} | Print typos ({len(typo_drifting)}): {typo_drifting} | Sub judice stayed: {sub_judice_stayed}")
 
 
 if __name__ == "__main__":

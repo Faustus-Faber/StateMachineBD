@@ -25,7 +25,7 @@ const NAV_ITEMS: Array<{
   { id: 'lean', key: '5', label: 'Lean 4 Code', icon: 'ph:file-code-duotone' },
   { id: 'cases', key: '6', label: 'Math Cases', icon: 'ph:scales-duotone' },
   { id: 'central', key: '7', label: 'Statutes', icon: 'ph:books-duotone' },
-  { id: 'norms', key: '8', label: '519 Norms', icon: 'ph:list-magnifying-glass-duotone' },
+  { id: 'norms', key: '8', label: 'Deontic Norms', icon: 'ph:list-magnifying-glass-duotone' },
   { id: 'vault', key: '9', label: 'Proof Vault', icon: 'ph:seal-check-duotone' },
 ];
 
@@ -42,7 +42,7 @@ export default function App() {
   };
 
   useEffect(() => {
-    fetch('/v2_data.json?v=2.2.0', { cache: 'no-cache' })
+    fetch('/v2_data.json?v=2.3.0', { cache: 'no-cache' })
       .then((r) => {
         if (!r.ok) throw new Error(`Failed to load v2_data.json (${r.status})`);
         return r.json() as Promise<SMBDData>;
@@ -168,7 +168,9 @@ export default function App() {
                     icon={item.icon}
                     className={`w-4 h-4 shrink-0 ${active ? 'text-[#006A4E]' : 'text-[#726D62]'}`}
                   />
-                  <span className="whitespace-nowrap">{item.label}</span>
+                  <span className="whitespace-nowrap">
+                    {item.id === 'norms' ? `${data.meta.deonticNorms} Norms` : item.label}
+                  </span>
                   <span className="hidden xl:inline font-mono text-[10px] text-[#726D62] ml-0.5">
                     {item.key}
                   </span>

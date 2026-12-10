@@ -1,15 +1,16 @@
 {
-  "generatedAt": "2026-12-10T13:56:51.705Z",
+  "generatedAt": "2026-12-10T14:24:35.906Z",
   "status": "VERIFIED_100PCT_PARITY",
   "provisionsReplayed": 173,
   "dualTrackReplays": 346,
-  "totalRevisions": 90,
+  "totalRevisions": 96,
   "drifting2026": [
     "Preamble",
     "6",
     "7A",
     "7B",
     "19",
+    "44",
     "50",
     "58A",
     "58B",
@@ -31,6 +32,7 @@
   "judicialDrifts2026": [
     "7A",
     "7B",
+    "44",
     "58A",
     "58B",
     "58C",
@@ -167,8 +169,8 @@
       ]
     }
   },
-  "spoiledBillsTested": 181,
-  "spoiledBillsRefused": 181,
+  "spoiledBillsTested": 173,
+  "spoiledBillsRefused": 173,
   "spoiledSurvivors": [],
   "mismatches": 0
 }

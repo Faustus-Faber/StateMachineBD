@@ -112,7 +112,7 @@ def main():
 
     bundle = {
         "meta": {
-            "version": "2.2.0",
+            "version": "2.3.0",
             "leanFiles": len(lean_files),
             "leanLines": lean_loc,
             "leanTheorems": lean_theorems,
@@ -132,6 +132,7 @@ def main():
             "drifting2026": hist["drifting_2026"],
             "judicialDrifts2026": hist.get("judicial_drifts_2026", []),
             "typoDrifts2026": hist.get("typo_drifts_2026", []),
+            "subJudiceStayed2026": hist.get("sub_judice_stayed_2026", ["116"]),
             "provisionAccounting": hist.get("provision_accounting", {}),
             "colonialGhosts": central["ghost_count"],
             "statutesScanned": central["statute_count"],

@@ -270,7 +270,7 @@ export function lintBill(bill, baseLaw) {
   if (art7BActive && touched7B.length > 0) {
     findings.push({ severity: 'WARN', code: 'ART7B_ENTRENCHED', message: `Article 7B is active on track '${bill.track}' and declares ${touched7B.map(x => 'Art. ' + x).join(', ')} unamendable.` });
   }
-  const refTriggers = new Set(['Preamble', '8', '48', '56', '58', '80', '92A', '142']);
+  const refTriggers = new Set(['Preamble', '8', '48', '56', '142']);
   const touchedRef = [];
   for (const cl of bill.clauses) {
     if (refTriggers.has(cl.targetId) && !touchedRef.includes(cl.targetId)) touchedRef.push(cl.targetId);

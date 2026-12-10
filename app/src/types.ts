@@ -160,6 +160,7 @@ export interface SMBDData {
     drifting2026: string[];
     judicialDrifts2026?: string[];
     typoDrifts2026?: string[];
+    subJudiceStayed2026?: string[];
     provisionAccounting?: ProvisionAccounting;
     colonialGhosts: number;
     statutesScanned: number;
@@ -174,6 +175,7 @@ export interface SMBDData {
     drifting_2026: string[];
     judicial_drifts_2026?: string[];
     typo_drifts_2026?: string[];
+    sub_judice_stayed_2026?: string[];
     provision_accounting?: ProvisionAccounting;
     provisions: Provision[];
   };

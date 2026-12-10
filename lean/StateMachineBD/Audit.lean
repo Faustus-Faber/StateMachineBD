@@ -62,11 +62,14 @@ ZERO `Lean.trustCompiler`, ZERO custom axioms!
 #print axioms StateMachineBD.V2.Cases.WomenSeatsSunset.fifteen_seats_1972_1979
 #print axioms StateMachineBD.V2.Cases.WomenSeatsSunset.twenty_five_years_2018_onwards
 #print axioms StateMachineBD.V2.Cases.TaxCliff.all_4999_incomes_strictly_poorer
+#print axioms StateMachineBD.V2.Cases.TaxCliff.all_999_new_taxpayer_incomes_strictly_poorer
 #print axioms StateMachineBD.V2.Cases.TaxCliff.all_four_wealth_cliffs_jump
 #print axioms StateMachineBD.V2.Cases.TaxCliff.repaired_tax_monotonic
-#print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.nine_judicial_overrides_2026
+#print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.art44_2_voided_on_court
+#print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.art116_stayed_pending_appeal
+#print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.ten_judicial_overrides_2026
 #print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.thirteen_typo_drifts_2026
-#print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.twentytwo_provisions_drift_2026
+#print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.twentythree_provisions_drift_2026
 #print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p1_beneficient
 #print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p4_7A_alleged
 #print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p34_78_member

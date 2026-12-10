@@ -82,6 +82,8 @@ export default function BillIdePage({
   };
 
   const lineCount = code.split('\n').length;
+  const spoiledTotal = Number((data.jsParity as { spoiledBillsTested?: number })?.spoiledBillsTested ?? 173);
+  const spoiledRefused = Number((data.jsParity as { spoiledBillsRefused?: number })?.spoiledBillsRefused ?? 173);
 
   return (
     <div className="space-y-7">
@@ -89,7 +91,7 @@ export default function BillIdePage({
         folioNumber="04"
         sectionLabel="Lang/Bill.lean · #lint · #test · #cvecheck · #conflicts"
         title="Live Constitutional Bill DSL Compiler"
-        summary="Draft or edit a real Bangladesh Constitutional Amendment Bill. Every keystroke compiles verbatim against all 173 dual-track provisions (verified to 100% Lean parity with 181/181 spoiled bills refused) and evaluates all 42 Charter invariants, 10 threat-model concentration stress vectors (#cvecheck), and 6 two-tier Product DFAs (#conflicts)."
+        summary={`Draft or edit a real Bangladesh Constitutional Amendment Bill. Every keystroke compiles verbatim against all 173 dual-track provisions (verified to 100% Lean parity with ${spoiledRefused}/${spoiledTotal} spoiled bills refused) and evaluates all 42 Charter invariants, 10 threat-model concentration stress vectors (#cvecheck), and 6 two-tier Product DFAs (#conflicts).`}
         meta={
           <>
             <button
@@ -116,8 +118,8 @@ export default function BillIdePage({
         onOpenLean={onOpenLean}
       >
         Think of this as a <strong>pre-vote verbatim compiler for Parliament</strong>: editing a
-        single word inside any quoted phrase causes compilation to fail (181/181 spoiled bills
-        refused).{' '}
+        single word inside any quoted phrase causes compilation to fail ({spoiledRefused}/{spoiledTotal}{' '}
+        spoiled bills refused).{' '}
         <strong>Normative disclosure on <code>#cvecheck</code>:</strong> The 10 advisory IDs (
         <code>BD-CVE-01..10</code>) test a specific institutional-concentration threat model
         (single-coalition dominance, binding solo-PM advice, renewable emergency, partisan judicial

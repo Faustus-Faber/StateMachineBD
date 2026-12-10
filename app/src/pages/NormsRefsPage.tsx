@@ -81,8 +81,8 @@ export default function NormsRefsPage({
         meta={
           <>
             <ArchivalTag tone="green">{data.refsSummary.landing_count} landing refs</ArchivalTag>
-            <ArchivalTag tone="red">
-              {data.refsSummary.dangling_court.length} live dangling pointer (Art. 92A)
+            <ArchivalTag tone={data.refsSummary.dangling_court.length === 0 ? 'green' : 'red'}>
+              {data.refsSummary.dangling_court.length} dangling pointers
             </ArchivalTag>
           </>
         }
@@ -93,36 +93,43 @@ export default function NormsRefsPage({
         leanFile="StateMachineBD/Refs.lean"
         onOpenLean={onOpenLean}
       >
-        We decomposed every active article of the Constitution into <strong>519 atomic legal
-        norms</strong> and classified who holds each power (<code>President</code>,{' '}
-        <code>Parliament</code>, <code>Prime Minister</code>, <code>Supreme Court</code>,{' '}
-        <code>Citizens</code>) and what kind of rule it is (<code>duty</code>,{' '}
-        <code>prohibition</code>, <code>override</code>, <code>right</code>). Filter by{' '}
-        <code>override</code> to see all 20 &ldquo;Notwithstanding&rdquo; super-clauses in one view.
+        We decomposed every active article of the Constitution into{' '}
+        <strong>{data.meta.deonticNorms} atomic legal norms</strong> and classified who holds each
+        power (<code>President</code>, <code>Parliament</code>, <code>Prime Minister</code>,{' '}
+        <code>Supreme Court</code>, <code>Citizens</code>) and what kind of rule it is (
+        <code>duty</code>, <code>prohibition</code>, <code>override</code>, <code>right</code>).
+        Filter by <code>override</code> to see all 20 &ldquo;Notwithstanding&rdquo; super-clauses in
+        one view.
       </ReaderGuide>
 
-      {/* Live Dangling Pointer Callout */}
-      <div className="border-2 border-[#B91C1C] bg-[#FBEAEA] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      {/* Reference Integrity Callout */}
+      <div className="border-2 border-[#006A4E] bg-[#E6F3EE] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="font-mono text-xs font-semibold text-[#991B1B]">
-            Live dangling constitutional pointer · Refs.lean
+          <div className="font-mono text-xs font-semibold text-[#00573F]">
+            100% Cross-Article Reference Integrity · Refs.lean
           </div>
           <h2 className="font-editorial text-xl font-semibold text-[#141413]">
-            Restored Art. 142(1A) still cites omitted <code>article 92A</code> (repealed in 1991)
+            All {data.refsSummary.landing_count} cross-article references land cleanly — zero live
+            dangling pointers
           </h2>
           <p className="text-xs text-[#4E4B44] max-w-3xl leading-relaxed">
-            When the 17 Dec 2024 High Court judgment revived Art. 142(1A)&apos;s referendum list
-            (<code>&ldquo;articles 8, 48, 56, 58, 80, 92A or this article&rdquo;</code>), it
-            restored a live reference to Article 92A — omitted 35 years ago by the 12th Amendment.
+            Section 19(a) of the <strong>Twelfth Amendment Act, 1991</strong> explicitly excised{' '}
+            <code>&ldquo;, 58, 80, 92A&rdquo;</code> from Article 142(1A) on 18 September 1991,
+            narrowing the referendum list to{' '}
+            <code>&ldquo;the Preamble or any provisions of articles 8, 48 or 56 or this article&rdquo;</code>.
+            When the 17 Dec 2024 High Court verdict (upheld by the Appellate Division on 9 Jul 2026)
+            restored the 12th Amendment referendum clause, it left{' '}
+            <strong>0 dangling pointers</strong> across all 173 dual-track provisions.
           </p>
         </div>
-        <div className="shrink-0 bg-[#FFFEFA] border border-[#B91C1C]/40 px-4 py-2.5 font-mono text-xs text-[#141413]">
-          {data.refsSummary.dangling_court.map((r, i) => (
-            <div key={i}>
-              Art. {r.src_id} @byte {r.pos} →{' '}
-              <span className="text-[#991B1B] font-bold">Art. {r.dst_id} (NULL)</span>
-            </div>
-          ))}
+        <div className="shrink-0 bg-[#FFFEFA] border border-[#006A4E]/40 px-4 py-2.5 font-mono text-xs text-[#00573F] space-y-0.5">
+          <div>
+            courtInForce: <strong>{data.refsSummary.landing_count}</strong> landing ·{' '}
+            <strong>0</strong> dangling
+          </div>
+          <div>
+            gazette: <strong>0</strong> dangling
+          </div>
         </div>
       </div>
 

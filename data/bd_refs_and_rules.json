@@ -1,17 +1,7 @@
 {
   "refs": {
-    "landing_count": 65,
-    "dangling_court": [
-      {
-        "src_lean": "a142",
-        "src_id": "142",
-        "pos": 953,
-        "words": "articles 8, 48, 56, 58, 80, 92A",
-        "dst_lean": "a92A",
-        "dst_id": "92A",
-        "track": "courtInForce"
-      }
-    ],
+    "landing_count": 62,
+    "dangling_court": [],
     "dangling_gazette": [],
     "edges": [
       {
@@ -35,18 +25,6 @@
         "dst_id": "102",
         "dst_pos": 5,
         "clause": "(1)",
-        "track": "courtInForce",
-        "status": "lands"
-      },
-      {
-        "src_lean": "a44",
-        "src_id": "44",
-        "pos": 237,
-        "words": "article 102",
-        "dst_lean": "a102",
-        "dst_id": "102",
-        "dst_pos": 0,
-        "clause": "",
         "track": "courtInForce",
         "status": "lands"
       },
@@ -654,7 +632,7 @@
         "src_lean": "a142",
         "src_id": "142",
         "pos": 953,
-        "words": "articles 8, 48, 56, 58, 80, 92A",
+        "words": "articles 8, 48 or 56",
         "dst_lean": "a8",
         "dst_id": "8",
         "dst_pos": 0,
@@ -666,7 +644,7 @@
         "src_lean": "a142",
         "src_id": "142",
         "pos": 953,
-        "words": "articles 8, 48, 56, 58, 80, 92A",
+        "words": "articles 8, 48 or 56",
         "dst_lean": "a48",
         "dst_id": "48",
         "dst_pos": 0,
@@ -678,47 +656,13 @@
         "src_lean": "a142",
         "src_id": "142",
         "pos": 953,
-        "words": "articles 8, 48, 56, 58, 80, 92A",
+        "words": "articles 8, 48 or 56",
         "dst_lean": "a56",
         "dst_id": "56",
         "dst_pos": 0,
         "clause": "",
         "track": "courtInForce",
         "status": "lands"
-      },
-      {
-        "src_lean": "a142",
-        "src_id": "142",
-        "pos": 953,
-        "words": "articles 8, 48, 56, 58, 80, 92A",
-        "dst_lean": "a58",
-        "dst_id": "58",
-        "dst_pos": 0,
-        "clause": "",
-        "track": "courtInForce",
-        "status": "lands"
-      },
-      {
-        "src_lean": "a142",
-        "src_id": "142",
-        "pos": 953,
-        "words": "articles 8, 48, 56, 58, 80, 92A",
-        "dst_lean": "a80",
-        "dst_id": "80",
-        "dst_pos": 0,
-        "clause": "",
-        "track": "courtInForce",
-        "status": "lands"
-      },
-      {
-        "src_lean": "a142",
-        "src_id": "142",
-        "pos": 953,
-        "words": "articles 8, 48, 56, 58, 80, 92A",
-        "dst_lean": "a92A",
-        "dst_id": "92A",
-        "track": "courtInForce",
-        "status": "dangling"
       },
       {
         "src_lean": "a148",
@@ -808,7 +752,7 @@
   },
   "rules": {
     "reading_count": 172,
-    "total_norms": 519,
+    "total_norms": 518,
     "actor_counts": {
       "Republic": 150,
       "Citizens": 17,
@@ -816,7 +760,7 @@
       "Prime Minister": 24,
       "Persons": 13,
       "President": 106,
-      "Supreme Court": 42,
+      "Supreme Court": 41,
       "Parliament": 100,
       "Cabinet": 4,
       "Caretaker Govt": 5,
@@ -834,7 +778,7 @@
       "override": 20,
       "prohibition": 65,
       "right": 25,
-      "limit": 41,
+      "limit": 40,
       "saving": 11,
       "qualification": 5,
       "immunity": 3

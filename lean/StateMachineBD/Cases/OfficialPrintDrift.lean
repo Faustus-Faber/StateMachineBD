@@ -5,17 +5,21 @@ import StateMachineBD.Kernel.Cite
 
 Proves byte-for-byte inside Lean 4's trusted kernel:
 
-### A. Disjoint Partition of the 22 Drifting Provisions (`9 + 13 = 22`, Zero Conflation!)
-1. **Exactly 9 Substantive Judicial-Override Drifts** (Supreme Court rulings altered living law on
+### A. Disjoint Partition of the 23 Drifting Provisions (`10 + 13 = 23`, Plus 1 Sub Judice Stayed!)
+1. **Exactly 10 Substantive Judicial-Override Drifts** (Supreme Court rulings altered living law on
    `Track.courtInForce`, while `bdlaws.minlaw.gov.bd` still prints superseded text):
-   * `Arts. 7A & 7B` (pp. 3–4): Struck down by HCD 15th Amendment Judgment (17 Dec 2024).
+   * `Arts. 7A, 7B & 44(2)` (pp. 3–4, 15): Struck down by HCD 15th Amendment Judgment (17 Dec 2024; upheld by AD 9 Jul 2026).
    * `Arts. 58A–58E` (Chapter IIA, p. 23): Revived unanimously by Appellate Division (20 Nov 2025).
    * `Art. 96` (p. 44): Supreme Judicial Council restored by Appellate Division (20 Oct 2024).
-   * `Art. 142` (p. 62): Referendum clause `142(1A)` restored by HCD (17 Dec 2024).
+   * `Art. 142` (p. 62): Referendum clause `142(1A)` restored by HCD (17 Dec 2024; upheld by AD 9 Jul 2026).
 2. **Exactly 13 Purely Textual / Typographical Print Drifts** (no judicial override; divergence stems
    solely from verbatim printing/drafting typos in the official 10/12/2026 PDF):
    * `Preamble`, `Art. 6`, `Art. 19`, `Art. 50`, `Art. 59`, `Art. 66`, `Art. 67`, `Art. 74`,
      `Art. 78`, `Art. 99`, `Art. 102`, `Art. 141A`, `Art. 153`.
+3. **1 Sub Judice / Stayed Pending Appeal (`Art. 116`)**:
+   * On 2 Sep 2025, the High Court Division struck down amended `Art. 116` and restored 1972 Supreme
+     Court control over subordinate courts; on 9 Jun 2026, the Appellate Division **stayed** that
+     verdict pending final disposal of the state's appeal (`art116_stayed_pending_appeal`).
    *(Note: Raw PDF p. 31 prints `Art. 73A(2)` as `"Prime Minister, [* * *], Minister of State"` —
    omission brackets are normalized cleanly so `Art. 73A` is NOT misclassified as a typo.)*
 
@@ -70,25 +74,43 @@ theorem caretaker_revived_absent_from_portal :
     (a58E.on .gazette auditDay).isNone = true := by
   decide +kernel
 
-quote_bd art142_court_referendum : a142 on courtInForce at 20261216 says "referred to a referendum of the people"
+quote_bd art142_court_referendum : a142 on courtInForce at 20261216 says "cause to be referred to a referendum"
 
 theorem art142_gazette_omits_referendum :
     a142.speaksOn .gazette auditDay bd!"referendum" = false ∧
-    a142.speaksOn .courtInForce auditDay bd!"referendum" = true := by
+    a142.speaksOn .courtInForce auditDay bd!"referendum" = true ∧
+    a142.speaksOn .courtInForce auditDay bd!"92A" = false := by
   decide +kernel
 
-/-- Exactly 9 provisions represent substantive judicial overrides where Supreme Court verdicts
+/-- `Art. 44(2)` (p. 15) is still printed on `bdlaws` (`gazette`), yet was struck down by the
+    High Court Division on 17 Dec 2024 (upheld by the Appellate Division on 9 Jul 2026)! -/
+theorem art44_2_voided_on_court :
+    a44.speaksOn .gazette auditDay bd!"empower any other court" = true ∧
+    a44.speaksOn .courtInForce auditDay bd!"empower any other court" = false ∧
+    a44.speaksOn .courtInForce auditDay bd!"right to move the High Court Division" = true := by
+  decide +kernel
+
+/-- `Art. 116` (Subordinate Courts) Temporal Excursion Proof:
+    Diverged on 2 Sep 2025 when the HCD restored 1972 Supreme Court control, then returned to
+    parity on 9 Jun 2026 when the Appellate Division **stayed** the verdict pending final appeal! -/
+theorem art116_stayed_pending_appeal :
+    a116.driftsOn 20250902 = true ∧
+    a116.speaksOn .courtInForce 20250902 bd!"shall vest in the Supreme Court." = true ∧
+    a116.driftsOn auditDay = false := by
+  decide +kernel
+
+/-- Exactly 10 provisions represent settled substantive judicial overrides where Supreme Court verdicts
     altered living law (`Track.courtInForce`) while `bdlaws.minlaw.gov.bd` prints superseded text. -/
-theorem nine_judicial_overrides_2026 :
-    judicialDriftIds2026.length = 9 := judicial_drift_2026_count
+theorem ten_judicial_overrides_2026 :
+    judicialDriftIds2026.length = 10 := judicial_drift_2026_count
 
 /-- Exactly 13 provisions diverge solely due to verbatim printing/typographical errors on `bdlaws`. -/
 theorem thirteen_typo_drifts_2026 :
     typoDriftIds2026.length = 13 := typo_drift_2026_count
 
-/-- Master Drift Summary Theorem: `9 judicial overrides + 13 print typos = 22 total drifts` (disjoint partition). -/
-theorem twentytwo_provisions_drift_2026 :
-    driftingIds2026.length = 22 := drifting_2026_count
+/-- Master Drift Summary Theorem: `10 judicial overrides + 13 print typos = 23 total drifts` (disjoint partition). -/
+theorem twentythree_provisions_drift_2026 :
+    driftingIds2026.length = 23 := drifting_2026_count
 
 /-! ### B. All 22 Verbatim Enacted-Body Official PDF Bugs Proved Byte-for-Byte -/
 

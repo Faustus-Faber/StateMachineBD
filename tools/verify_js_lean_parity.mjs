@@ -47,10 +47,14 @@ for (const p of hist.provisions) {
 }
 assertEq(JSON.stringify(jsDrifting) === JSON.stringify(hist.drifting_2026),
   `Drifting IDs mismatch: JS=${JSON.stringify(jsDrifting)} vs Lean=${JSON.stringify(hist.drifting_2026)}`);
-assertEq(JSON.stringify(jsJudicialDrifts) === JSON.stringify(hist.judicial_drifts_2026) && jsJudicialDrifts.length === 9,
+assertEq(JSON.stringify(jsJudicialDrifts) === JSON.stringify(hist.judicial_drifts_2026) && jsJudicialDrifts.length === 10,
   `Judicial override drifts mismatch: JS=${JSON.stringify(jsJudicialDrifts)} vs Lean=${JSON.stringify(hist.judicial_drifts_2026)}`);
 assertEq(JSON.stringify(jsTypoDrifts) === JSON.stringify(hist.typo_drifts_2026) && jsTypoDrifts.length === 13,
   `Print typo drifts mismatch: JS=${JSON.stringify(jsTypoDrifts)} vs Lean=${JSON.stringify(hist.typo_drifts_2026)}`);
+// Verify Art. 116 temporal excursion: drifted on 2 Sep 2025 HCD verdict, stayed on 9 Jun 2026 AD order
+const a116 = hist.provisions.find(p => p.id === '116');
+assertEq(E.replayProvision(a116, 'gazette', 20250902) !== E.replayProvision(a116, 'courtInForce', 20250902), 'Art. 116 should drift on 2025-09-02');
+assertEq(E.replayProvision(a116, 'gazette', E.AUDIT_DAY) === E.replayProvision(a116, 'courtInForce', E.AUDIT_DAY), 'Art. 116 should be stayed (parity) on auditDay');
 console.log(`[PASS] Dual-Track Replay: ${hist.provisions.length} provisions x 2 tracks = ${hist.provisions.length * 2} replays (${totalRevs} edits), ${jsJudicialDrifts.length} judicial overrides + ${jsTypoDrifts.length} print typos = ${jsDrifting.length} drifts match Lean 4 byte-for-byte.`);
 
 // 2. All 42 Charter Tests hold on living courtInForce Constitution

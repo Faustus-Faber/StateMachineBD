@@ -20,9 +20,13 @@ const MILESTONES: Array<[number, string, string]> = [
   [20110704, '2011-07-04', 'Official bdlaws Portal & PDF Print Typos Enter Print'],
   [20140922, '2014-09-22', '16th Amendment (Parliamentary Judicial Removal)'],
   [20180729, '2018-07-29', '17th Amendment (25-Year Women Seats to 2044)'],
-  [20241020, '2024-10-20', 'Appellate Division Voided 16th Amend (SJC Revived)'],
-  [20241217, '2024-12-17', 'High Court Division 15th Amend Verdict (Referendum Revived)'],
-  [20261216, '2026-12-16', '54th Anniversary Audit (Caretaker Revived Nov 20, 2025)'],
+  [20241020, '2024-10-20', 'Appellate Division Voided 16th Amend (Art. 96 SJC Revived)'],
+  [20241217, '2024-12-17', 'HCD 15th Amend Verdict (Arts. 7A, 7B, 44(2) Voided; 142(1A) Revived)'],
+  [20250902, '2025-09-02', 'HCD Struck Down Amended Art. 116 (1972 SC Control Restored)'],
+  [20251120, '2025-11-20', 'Appellate Division Unanimously Revived Chapter IIA Caretaker (58A–58E)'],
+  [20260609, '2026-06-09', 'Appellate Division Stayed HCD Art. 116 Verdict Pending Appeal'],
+  [20260709, '2026-07-09', 'Appellate Division Dismissed 15th Amend Appeals (10 Overrides Final)'],
+  [20261216, '2026-12-16', '54th Anniversary Audit (10 Settled Overrides + 13 Typos + Art. 116 Stayed)'],
 ];
 
 function highlightDiffWords(
@@ -99,13 +103,14 @@ export default function DualTrackClothPage({
       const hasCourt = activeRevs.some((r) => r.auth.kind === 'supremeCourt');
       const isJudicialDrift = drifts && hasCourt;
       const isTypoDrift = drifts && !hasCourt;
-      let status: 'absent' | 'judicialDrift' | 'typoDrift' | 'court' | 'amend' | 'orig' = 'orig';
+      const isStayedSubJudice = !drifts && hasCourt;
+      let status: 'absent' | 'judicialDrift' | 'typoDrift' | 'stayed' | 'amend' | 'orig' = 'orig';
       if (cur === null && !drifts) status = 'absent';
       else if (isJudicialDrift) status = 'judicialDrift';
       else if (isTypoDrift) status = 'typoDrift';
-      else if (hasCourt) status = 'court';
+      else if (isStayedSubJudice) status = 'stayed';
       else if (activeRevs.length > 0) status = 'amend';
-      return { p, g, c, drifts, isJudicialDrift, isTypoDrift, status };
+      return { p, g, c, drifts, isJudicialDrift, isTypoDrift, isStayedSubJudice, status };
     });
   }, [data, day, track]);
 
@@ -114,6 +119,10 @@ export default function DualTrackClothPage({
     [evaluated]
   );
   const typoCountNow = useMemo(() => evaluated.filter((x) => x.isTypoDrift).length, [evaluated]);
+  const stayedCountNow = useMemo(
+    () => evaluated.filter((x) => x.isStayedSubJudice).length,
+    [evaluated]
+  );
   const totalDriftNow = judicialCountNow + typoCountNow;
 
   const tiles = useMemo(() => {
@@ -134,7 +143,7 @@ export default function DualTrackClothPage({
   const tileCls: Record<string, string> = {
     orig: 'bg-[#FFFEFA] text-[#141413] border-[#D8D1C4] hover:border-[#141413]',
     amend: 'bg-[#EFEAE0] text-[#141413] border-[#B6AC9B] hover:border-[#141413]',
-    court: 'bg-[#E6F3EE] text-[#00573F] border-[#006A4E]/60 hover:border-[#006A4E]',
+    stayed: 'bg-[#E6F3EE] text-[#00573F] border-[#006A4E] hover:border-[#141413]',
     judicialDrift: 'bg-[#FBEAEA] text-[#991B1B] border-[#B91C1C]/80 hover:border-[#B91C1C]',
     typoDrift: 'bg-[#FBF3E4] text-[#7A440B] border-[#8C4F0E]/75 hover:border-[#8C4F0E]',
     absent: 'bg-[#F7F4EC] text-[#A29B8E] border-dashed border-[#D8D1C4] hover:border-[#726D62]',
@@ -156,22 +165,29 @@ export default function DualTrackClothPage({
             <ArchivalTag tone={typoCountNow > 0 ? 'ochre' : 'green'}>
               {typoCountNow} print typos
             </ArchivalTag>
+            {stayedCountNow > 0 && (
+              <ArchivalTag tone="green">{stayedCountNow} stayed (Art. 116)</ArchivalTag>
+            )}
           </>
         }
       />
 
       <ReaderGuide
-        title="Separating 9 operative Supreme Court overrides from 13 print typos — and reconciling all 173 provisions"
+        title="Separating 10 settled Supreme Court overrides, 13 print typos, and 1 stayed appeal (Art. 116)"
         leanFile="StateMachineBD/Const.lean"
         onOpenLean={onOpenLean}
       >
-        Lean 4&apos;s kernel theorem <code>drift_partition_exact</code> partitions the 22 diverging
-        provisions without conflation: <strong>9 crimson tiles</strong> (<code>7A, 7B, 58A–58E, 96, 142</code>)
-        are genuine judicial overrides where binding Supreme Court verdicts supersede{' '}
-        <code>bdlaws.minlaw.gov.bd</code>, whereas <strong>13 ochre tiles</strong> (
+        Lean 4&apos;s kernel theorem <code>drift_partition_exact</code> partitions all 23 live
+        divergences without conflation: <strong>10 crimson tiles</strong> (
+        <code>7A, 7B, 44(2), 58A–58E, 96, 142</code>) are settled judicial overrides where Supreme
+        Court verdicts supersede <code>bdlaws.minlaw.gov.bd</code> (upheld by AD 9 Jul 2026),
+        whereas <strong>13 ochre tiles</strong> (
         <code>PRE, 6, 19, 50, 59, 66, 67, 74, 78, 99, 102, 141A, 153</code>) diverge solely due to
-        verbatim portal/PDF printing errors.{' '}
-        <strong>Reconciled corpus count:</strong> <code>153 base + 14 lettered = 167 Act 367 articles</code>{' '}
+        verbatim portal/PDF printing typos. <strong>Sub judice (emerald tile):</strong>{' '}
+        <code>Art. 116</code> was struck down by the HCD on 2 Sep 2025 (scrub to 2025-09-02 to see
+        it turn crimson!) and stayed by the Appellate Division on 9 Jun 2026 pending final appeal,
+        so it is excluded from settled overrides (<code>art116_stayed_pending_appeal</code>).{' '}
+        <strong>Reconciled corpus:</strong> <code>153 base + 14 lettered = 167 Act 367 articles</code>{' '}
         + <code>1 Preamble</code> + <code>5 revived Ch. IIA</code> = <strong>173</strong>{' '}
         (<code>167</code> active on <code>gazette</code>, <code>170</code> active on{' '}
         <code>courtInForce</code>, <code>172</code> active on ≥1 track; only <code>Art. 92A</code>{' '}
@@ -276,6 +292,9 @@ export default function DualTrackClothPage({
             <span className="h-3 w-3 bg-[#FBF3E4] border border-[#8C4F0E]" /> Portal Print Typo Only ({typoCountNow})
           </span>
           <span className="inline-flex items-center gap-1.5">
+            <span className="h-3 w-3 bg-[#E6F3EE] border border-[#006A4E]" /> Sub Judice / Stayed ({stayedCountNow})
+          </span>
+          <span className="inline-flex items-center gap-1.5">
             <span className="h-3 w-3 bg-[#F7F4EC] border border-dashed border-[#A29B8E]" /> Absent / Omitted
           </span>
         </div>
@@ -316,7 +335,9 @@ export default function DualTrackClothPage({
                 ? `Substantive Judicial Override (${dateIso})`
                 : selected.isTypoDrift
                   ? `Print / Typo Drift Only (${dateIso})`
-                  : `Byte-identical on ${dateIso}`}
+                  : selected.isStayedSubJudice
+                    ? `Sub Judice · Stayed Pending Appeal (${dateIso})`
+                    : `Byte-identical on ${dateIso}`}
             </ArchivalTag>
             <ArchivalTag tone="muted">{selected.p.revisions.length} revisions</ArchivalTag>
           </>

@@ -9,11 +9,15 @@ Unlike India's 4% cess cliff (`₹100 raise → ₹104 tax`, a `104%` marginal r
 Bangladesh's Income Tax Act 2023 & Finance Ordinance 2025 contain **ZERO marginal
 relief** at THREE distinct statutory discontinuities:
 
-1. **The 500,000% Minimum-Tax Cliff (AY 2026–27, Dhaka/Chattogram City Corp)**:
-   - Income `Tk 3,75,000` → Tax `Tk 0`, Net `Tk 3,75,000`.
-   - Income `Tk 3,75,001` (+1 Taka!) → Minimum Tax `Tk 5,000`, Net `Tk 3,70,001`!
-   - **Proved**: ALL **4,999 consecutive whole-Taka incomes** (`375,001 .. 379,999`)
-     leave the citizen **strictly poorer after tax** than earning `Tk 3,75,000`!
+1. **The 500,000% Nationwide Minimum-Tax Cliff (AY 2026–27 — Finance Ordinance 2025)**:
+   - Finance Ordinance 2025 expanded the flat `Tk 5,000` minimum tax **nationwide** (regardless of
+     location) for existing individual taxpayers earning above `Tk 3,75,000`, while setting a
+     `Tk 1,000` minimum tax for **new taxpayers** (`100,000%` marginal cliff across `999` incomes).
+   - Existing taxpayer: Income `Tk 3,75,000` → Tax `Tk 0`, Net `Tk 3,75,000`.
+     Income `Tk 3,75,001` (+1 Taka!) → Minimum Tax `Tk 5,000`, Net `Tk 3,70,001`!
+   - **Proved**: ALL **4,999 consecutive whole-Taka incomes** (`375,001 .. 379,999`) for existing
+     taxpayers nationwide — and ALL **999 consecutive incomes** (`375,001 .. 375,999`) for new
+     taxpayers — leave the citizen **strictly poorer after tax** than earning `Tk 3,75,000`!
 2. **The 11,050,000% Net-Wealth Surcharge Cliffs (`4 Cr`, `10 Cr`, `20 Cr`, `50 Cr`)**:
    - Crossing `Tk 4,00,00,000` by **Tk 1** triggers an immediate `10%` surcharge on
      your **entire income tax** (zero marginal relief at `4 Cr`, `10 Cr`, `20 Cr`, `50 Cr`,
@@ -33,7 +37,7 @@ namespace StateMachineBD.V2.Cases.TaxCliff
 
 enactment finance_ord_2025_rates "Finance Ordinance, 2025 (BD) — AY 2026-27 Individual Slabs & Surcharge" at 20250602
   source "https://bti-global.files.svdcdn.com/production/network/bangladesh/documents/Reports/Summary-of-Important-Changes-Introduced-by-the-Finance-Ordinance-2025-of-BD-ACNABIN.pdf" sha "3cf670b3a7991a95"
-  text "AYs 2026-2027 & 2027-2028 Individual Tax Slabs: Up to BDT 375,000 Nil; Next BDT 300,000 10%; Next BDT 400,000 15%; Next BDT 500,000 20%; Next BDT 2,000,000 25%; On balance 30%. Minimum tax in Dhaka and Chattogram City Corporation: BDT 5,000. Net wealth surcharge: Up to BDT 4 crore Nil; Over BDT 4 crore up to BDT 10 crore 10%; Over BDT 10 crore up to BDT 20 crore 20%; Over BDT 20 crore up to BDT 50 crore 30%; Over BDT 50 crore 35%; or 10% if house property is at least 8,000 square feet or more than 1 motor vehicle. Environmental surcharge per extra motor vehicle: up to 1500cc BDT 25,000; 1501-2000cc BDT 50,000; 2001-2500cc BDT 75,000; 2501-3000cc BDT 150,000; 3001-3500cc BDT 200,000; over 3500cc BDT 350,000."
+  text "AYs 2026-2027 & 2027-2028 Individual Tax Slabs: Up to BDT 375,000 Nil; Next BDT 300,000 10%; Next BDT 400,000 15%; Next BDT 500,000 20%; Next BDT 2,000,000 25%; On balance 30%. Minimum tax (expanded nationwide regardless of location under Finance Ordinance 2025): BDT 5,000 for existing taxpayers, BDT 1,000 for new taxpayers. Net wealth surcharge: Up to BDT 4 crore Nil; Over BDT 4 crore up to BDT 10 crore 10%; Over BDT 10 crore up to BDT 20 crore 20%; Over BDT 20 crore up to BDT 50 crore 30%; Over BDT 50 crore 35%; or 10% if house property is at least 8,000 square feet or more than 1 motor vehicle. Environmental surcharge per extra motor vehicle: up to 1500cc BDT 25,000; 1501-2000cc BDT 50,000; 2001-2500cc BDT 75,000; 2501-3000cc BDT 150,000; 3001-3500cc BDT 200,000; over 3500cc BDT 350,000."
 
 quote_bd slab_375k : finance_ord_2025_rates on courtInForce at 20261216 says "Up to BDT 375,000 Nil"
 quote_bd wealth_4cr : finance_ord_2025_rates on courtInForce at 20261216 says "Over BDT 4 crore up to BDT 10 crore 10%"
@@ -80,8 +84,27 @@ theorem all_4999_incomes_strictly_poorer (inc : Nat)
   simp only [h1, ↓reduceIte]
   omega
 
-/-- Exact count of strictly-worse-off whole-Taka incomes at the minimum-tax cliff is `4,999`. -/
+/-- Exact count of strictly-worse-off whole-Taka incomes at the nationwide Tk 5,000 cliff is `4,999`. -/
 theorem worse_off_income_count : 379999 - 375001 + 1 = 4999 := by decide
+
+/-- New individual taxpayer minimum tax under Finance Ordinance 2025 (flat `Tk 1,000` if `inc > 375,000`). -/
+def newTaxpayerTax (inc : Nat) : Nat :=
+  if inc ≤ 375000 then 0 else max 1000 (slabTax inc)
+
+def afterTaxNew (inc : Nat) : Nat := inc - newTaxpayerTax inc
+
+/-- **999 Strictly Worse-Off Incomes (New Taxpayers)**: Even at the reduced `Tk 1,000` new-taxpayer
+    minimum tax, EVERY whole-Taka income `inc ∈ [375001, 375999]` takes home strictly less than `Tk 3,75,000`! -/
+theorem all_999_new_taxpayer_incomes_strictly_poorer (inc : Nat)
+    (hlo : 375001 ≤ inc) (hhi : inc ≤ 375999) :
+    afterTaxNew inc < afterTaxNew 375000 := by
+  have hbase : afterTaxNew 375000 = 375000 := by decide
+  rw [hbase]
+  unfold afterTaxNew newTaxpayerTax slabTax
+  dsimp only
+  have h1 : ¬ (inc ≤ 375000) := by omega
+  simp only [h1, ↓reduceIte]
+  omega
 
 /-! ### 2. Exact Net-Wealth Surcharge Cliffs (`4 Cr`, `10 Cr`, `20 Cr`, `50 Cr`) -/
 

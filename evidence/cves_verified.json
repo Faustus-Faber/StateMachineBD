@@ -1,7 +1,7 @@
 {
   "engine": "StateMachineBD Z3 SMT Prover & K-Step BMC v1.0",
   "z3_version": "4.15.4",
-  "solve_time_ms": 532.51,
+  "solve_time_ms": 473.91,
   "total_cves": 10,
   "total_era_checks": 88,
   "eras": [

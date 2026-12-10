@@ -10,7 +10,7 @@ Checks any compiled `bill` for five real constitutional drafting defects:
 3. Bangladesh-specific **Article 7B unamendability tripwire** (Preamble, Part I,
    Part II, Part III, Art. 150) when Art. 7B stands active on the target track
 4. Bangladesh-specific **Article 142(1A) mandatory referendum tripwire**
-   (Preamble, Arts. 8, 48, 56, 58, 80, 142)
+   (Preamble, Arts. 8, 48, 56, 142 — as amended by the 12th Amendment 1991 s. 19)
 5. Silent alteration of core democratic guardrails (Art. 48(3), Art. 70, Art. 96, Art. 141A)
 -/
 
@@ -36,7 +36,7 @@ private def isArt7BProtected (aid : String) : Bool :=
   | none => false
 
 private def isReferendumTrigger (aid : String) : Bool :=
-  aid ∈ ["Preamble", "8", "48", "56", "58", "80", "92A", "142"]
+  aid ∈ ["Preamble", "8", "48", "56", "142"]
 
 private def hasSubstr (hay needle : String) : Bool :=
   (hay.splitOn needle).length > 1

@@ -5,8 +5,8 @@ import StateMachineBD.Kernel.Temporal
 
 Every single cross-article reference across all 173 Dual-Track Provisions
 is checked byte-for-byte inside Lean 4's trusted kernel:
-* **65 landing references** proved verbatim at source AND target byte offsets.
-* **1 live dangling reference(s) on `courtInForce`** proved to point at an omitted article!
+* **62 landing references** proved verbatim at source AND target byte offsets.
+* **0 live dangling reference(s) on `courtInForce`** proved to point at an omitted article!
 * **0 live dangling reference(s) on `gazette`** proved to point at an omitted article!
 -/
 namespace StateMachineBD.V2.Refs
@@ -32,7 +32,6 @@ def CrossRef.danglesOn (r : CrossRef) (tr : Track) (d : Day) : Bool :=
 def landingPart0 : List CrossRef := [
   ⟨a26, 415, DocText.mk 11 0x32343120656c6369747261, a142, 0, DocText.empty⟩,
   ⟨a44, 69, DocText.mk 25 0x32303120656c636974726120666f2029312820657375616c63, a102, 5, (DocText.mk 3 0x293128)⟩,
-  ⟨a44, 237, DocText.mk 11 0x32303120656c6369747261, a102, 0, DocText.empty⟩,
   ⟨a47A, 37, DocText.mk 10 0x313320656c6369747261, a31, 0, DocText.empty⟩,
   ⟨a47A, 72, DocText.mk 10 0x353320656c6369747261, a35, 0, DocText.empty⟩,
   ⟨a47A, 87, DocText.mk 10 0x343420656c6369747261, a44, 0, DocText.empty⟩,
@@ -83,11 +82,9 @@ def landingPart0 : List CrossRef := [
   ⟨a141B, 68, DocText.mk 34 0x323420646e61203034202c3933202c3833202c3733202c36332073656c6369747261, a39, 0, DocText.empty⟩,
   ⟨a141B, 68, DocText.mk 34 0x323420646e61203034202c3933202c3833202c3733202c36332073656c6369747261, a40, 0, DocText.empty⟩,
   ⟨a141B, 68, DocText.mk 34 0x323420646e61203034202c3933202c3833202c3733202c36332073656c6369747261, a42, 0, DocText.empty⟩,
-  ⟨a142, 953, DocText.mk 31 0x413239202c3038202c3835202c3635202c3834202c382073656c6369747261, a8, 0, DocText.empty⟩,
-  ⟨a142, 953, DocText.mk 31 0x413239202c3038202c3835202c3635202c3834202c382073656c6369747261, a48, 0, DocText.empty⟩,
-  ⟨a142, 953, DocText.mk 31 0x413239202c3038202c3835202c3635202c3834202c382073656c6369747261, a56, 0, DocText.empty⟩,
-  ⟨a142, 953, DocText.mk 31 0x413239202c3038202c3835202c3635202c3834202c382073656c6369747261, a58, 0, DocText.empty⟩,
-  ⟨a142, 953, DocText.mk 31 0x413239202c3038202c3835202c3635202c3834202c382073656c6369747261, a80, 0, DocText.empty⟩,
+  ⟨a142, 953, DocText.mk 20 0x363520726f203834202c382073656c6369747261, a8, 0, DocText.empty⟩,
+  ⟨a142, 953, DocText.mk 20 0x363520726f203834202c382073656c6369747261, a48, 0, DocText.empty⟩,
+  ⟨a142, 953, DocText.mk 20 0x363520726f203834202c382073656c6369747261, a56, 0, DocText.empty⟩,
   ⟨a148, 578, DocText.mk 25 0x33323120656c636974726120666f2029332820657375616c63, a123, 834, (DocText.mk 3 0x293328)⟩,
   ⟨a152, 177, DocText.mk 10 0x393520656c6369747261, a59, 0, DocText.empty⟩,
   ⟨a152, 464, DocText.mk 9 0x3520656c6369747261, a5, 0, DocText.empty⟩,
@@ -99,14 +96,13 @@ def landingPart0 : List CrossRef := [
 theorem landingPart0_all_land : landingPart0.all (fun r => r.landsOn .courtInForce auditDay) = true := by decide +kernel
 
 def allLandingCourt : List CrossRef := landingPart0
-theorem all_landing_court_count : allLandingCourt.length = 65 := by decide +kernel
+theorem all_landing_court_count : allLandingCourt.length = 62 := by decide +kernel
 theorem all_landing_court_verified : allLandingCourt.all (fun r => r.landsOn .courtInForce auditDay) = true := by
   simp [allLandingCourt, landingPart0_all_land]
 
 def danglingCourt : List CrossRef := [
-  ⟨a142, 953, DocText.mk 31 0x413239202c3038202c3835202c3635202c3834202c382073656c6369747261, a92A, 0, DocText.empty⟩
 ]
-theorem dangling_court_count : danglingCourt.length = 1 := by decide +kernel
+theorem dangling_court_count : danglingCourt.length = 0 := by decide +kernel
 theorem all_dangling_court_verified : danglingCourt.all (fun r => r.danglesOn .courtInForce auditDay) = true := by decide +kernel
 
 def danglingGazette : List CrossRef := [

@@ -25,7 +25,7 @@ namespace StateMachineBD.V2
 bill DissentVariant2026 "Party-Dissent Partial Constitutional Reform Bill, 2026" on courtInForce at 20261216 where
   clause "2" in a70 replace "votes in Parliament against that party;" with "votes in Parliament against that party on a Finance Bill or a vote of no-confidence;"
   clause "3" in a58C replace "all of whom shall be appointed by the President." with "all of whom shall be appointed by a parliamentary selection committee with a majority fallback if consensus fails."
-  clause "4" in a142 strike " (1A) Notwithstanding anything in clause (1), when a Bill, passed as aforesaid, which provides for the amendment of the Preamble or any provisions of articles 8, 48, 56, 58, 80, 92A or this article, is presented to the President for assent, the President shall within seven days cause it to be referred to a referendum of the people."
+  clause "4" in a142 strike " (1A) Notwithstanding anything in clause (1), when a Bill, passed as aforesaid, which provides for the amendment of the Preamble or any provisions of articles 8, 48 or 56 or this article, is presented to the President for assent, the President shall within the period of seven days after the Bill is presented to him cause to be referred to a referendum the question whether the Bill should or should not be assented to."
 
 #lint DissentVariant2026
 #test DissentVariant2026
