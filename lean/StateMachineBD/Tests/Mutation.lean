@@ -65,10 +65,10 @@ def totalMutants : Nat :=
 def totalSurvivors : Nat :=
   (constitution.map fun p => (survivors p).length).foldl (· + ·) 0
 
-/-- Exact count of mutants generated across all 89 dual-track revisions: 379 mutants! -/
-theorem mutation_count : totalMutants = 379 := by decide +kernel
+/-- Exact count of mutants generated across all 90 dual-track revisions: 384 mutants! -/
+theorem mutation_count : totalMutants = 384 := by decide +kernel
 
-/-- **100.00% Mutation Kill Theorem**: EVERY SINGLE ONE of the 379 mutants across
+/-- **100.00% Mutation Kill Theorem**: EVERY SINGLE ONE of the 384 mutants across
     ALL 173 provisions (active AND omitted, gazette AND courtInForce) is rejected! -/
 theorem zero_mutants_survive : totalSurvivors = 0 := by decide +kernel
 

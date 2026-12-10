@@ -33,6 +33,7 @@ export default function CentralStatutesPage({
 }) {
   const [repealedKey, setRepealedKey] = useState('Penal Code');
   const [ghostSearch, setGhostSearch] = useState('');
+  const [catFilter, setCatFilter] = useState<string>('ALL');
 
   const statById = useMemo(
     () => Object.fromEntries(data.central.statutes.map((s) => [s.id, s])),
@@ -133,14 +134,23 @@ export default function CentralStatutesPage({
 
   const filteredGhosts = useMemo(() => {
     const q = ghostSearch.trim().toLowerCase();
-    return data.central.colonial_ghosts.filter(
-      (g) =>
-        !q ||
+    return data.central.colonial_ghosts.filter((g) => {
+      if (catFilter !== 'ALL' && g.legal_category !== catFilter) return false;
+      if (!q) return true;
+      return (
         g.statute_title.toLowerCase().includes(q) ||
         g.needle.toLowerCase().includes(q) ||
-        g.kind.toLowerCase().includes(q)
-    );
-  }, [data, ghostSearch]);
+        g.kind.toLowerCase().includes(q) ||
+        (g.legal_note || '').toLowerCase().includes(q)
+      );
+    });
+  }, [data, ghostSearch, catFilter]);
+
+  const catMeta: Record<string, { label: string; tone: 'red' | 'ochre' | 'muted' }> = {
+    encoding_or_adaptation_bug: { label: 'Encoding / Adaptation Bug', tone: 'red' },
+    obsolete_imperial_or_currency: { label: 'Obsolete Imperial / Currency', tone: 'ochre' },
+    historical_adaptation_citation: { label: 'Historical Adaptation Citation', tone: 'muted' },
+  };
 
   return (
     <div className="space-y-9">
@@ -151,23 +161,30 @@ export default function CentralStatutesPage({
         summary="Click any of the nine living Bangladesh Central Acts in the drafting graph below to simulate repealing it — watch animated redline edges trace every broken cross-statute citation with Lean-proved byte offsets."
         meta={
           <>
-            <ArchivalTag tone="ochre">{data.central.ghost_count} colonial ghosts</ArchivalTag>
-            <ArchivalTag tone="ink">33 cross-statute links proved</ArchivalTag>
+            <ArchivalTag tone="red">3 encoding / adaptation bugs</ArchivalTag>
+            <ArchivalTag tone="ochre">6 obsolete remnants</ArchivalTag>
+            <ArchivalTag tone="muted">5 historical citations</ArchivalTag>
+            <ArchivalTag tone="ink">33 cascade links proved</ArchivalTag>
           </>
         }
       />
 
       <ReaderGuide
-        title="What statutory rot & repeal cascades reveal"
+        title="Distinguishing real statutory defects from intentionally preserved historical titles"
         leanFile="StateMachineBD/Central/ColonialGhosts.lean"
         onOpenLean={onOpenLean}
       >
-        Bangladesh&apos;s core legal codes still span 1860 to 1972. Click any statute box below (such
-        as <strong>The Penal Code, 1860</strong>) to see how many living Acts instantly develop
-        dangling references if Parliament repeals it without updating cross-citations (e.g., CrPC
-        1898 cites the Penal Code 81 times). Below the graph, inspect 14 real colonial passages still
-        printed inside living statutes today — including East India Company &ldquo;Queen&apos;s
-        coin&rdquo; and the 1956 Pakistan Constitution.
+        Bangladesh&apos;s core legal codes span 1860 to 1974. Click any statute box below (such as{' '}
+        <strong>The Penal Code, 1860</strong>) to trace how repealing it breaks cross-statute
+        citations (e.g., CrPC 1898 cites the Penal Code 81 times). Below the graph, Lean 4&apos;s{' '}
+        <code>ghost_category_partition</code> theorem classifies all 14 passages transparently:{' '}
+        <strong>3 genuine encoding/adaptation bugs</strong> (<code>&ldquo;Company&apos;s taka is the Queen&apos;s coin&rdquo;</code>,
+        UTF-8 mojibake <code>&ldquo;shallð-&rdquo;</code>),{' '}
+        <strong>6 obsolete imperial/currency remnants</strong> (<code>&ldquo;Her Majesty&apos;s dominions&rdquo;</code>,
+        pre-1971 <code>&ldquo;rupees&rdquo;</code> penalties, 1956 Pakistan Constitution), and{' '}
+        <strong>5 historical adaptation citations</strong> (such as <em>&ldquo;East Pakistan Act&rdquo;</em>{' '}
+        short titles and <em>&ldquo;Dacca Metropolitan Police Ordinance, 1976&rdquo;</em> preserved
+        intentionally under Bangladesh adaptation orders rather than accidental typos).
       </ReaderGuide>
 
       {/* Interactive React Flow Drafting Plate */}
@@ -223,21 +240,43 @@ export default function CentralStatutesPage({
         </div>
       </div>
 
-      {/* 14 Living Colonial Ghosts Ledger */}
+      {/* 14 Living Colonial & Historical Passages Ledger */}
       <FolioRule
-        title="14 colonial & obsolete passages embedded in enacted statutes"
+        title="14 passages across living Acts — separated by legal cleanup priority"
         right={
-          <div className="relative">
-            <Icon
-              icon="ph:magnifying-glass"
-              className="w-3.5 h-3.5 text-[#726D62] absolute left-2.5 top-1/2 -translate-y-1/2"
-            />
-            <input
-              value={ghostSearch}
-              onChange={(e) => setGhostSearch(e.target.value)}
-              placeholder="Filter statute or phrase…"
-              className="border border-[#D8D1C4] focus:border-[#141413] bg-[#FFFEFA] pl-8 pr-3 py-1.5 text-xs font-mono text-[#141413] w-56 rounded-[2px] focus:outline-none"
-            />
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex border border-[#141413] bg-[#FFFEFA] rounded-[2px] overflow-hidden">
+              {[
+                { id: 'ALL', lbl: 'All 14' },
+                { id: 'encoding_or_adaptation_bug', lbl: '3 Bugs' },
+                { id: 'obsolete_imperial_or_currency', lbl: '6 Obsolete' },
+                { id: 'historical_adaptation_citation', lbl: '5 Historical' },
+              ].map((b) => (
+                <button
+                  key={b.id}
+                  onClick={() => setCatFilter(b.id)}
+                  className={`px-2.5 py-1.5 text-xs font-mono cursor-pointer transition-colors ${
+                    catFilter === b.id
+                      ? 'bg-[#141413] text-[#FFFEFA] font-semibold'
+                      : 'text-[#4E4B44] hover:bg-[#EFEAE0]'
+                  }`}
+                >
+                  {b.lbl}
+                </button>
+              ))}
+            </div>
+            <div className="relative">
+              <Icon
+                icon="ph:magnifying-glass"
+                className="w-3.5 h-3.5 text-[#726D62] absolute left-2.5 top-1/2 -translate-y-1/2"
+              />
+              <input
+                value={ghostSearch}
+                onChange={(e) => setGhostSearch(e.target.value)}
+                placeholder="Filter statute or phrase…"
+                className="border border-[#D8D1C4] focus:border-[#141413] bg-[#FFFEFA] pl-8 pr-3 py-1.5 text-xs font-mono text-[#141413] w-48 rounded-[2px] focus:outline-none"
+              />
+            </div>
           </div>
         }
       >
@@ -246,8 +285,8 @@ export default function CentralStatutesPage({
             <thead>
               <tr className="border-b border-[#141413] bg-[#EFEAE0]/70 font-mono text-[11px] text-[#4E4B44]">
                 <th className="py-2.5 px-4">Living Act &amp; section</th>
-                <th className="py-2.5 px-4">Ghost class</th>
-                <th className="py-2.5 px-4">Verbatim enacted passage (footnotes excluded)</th>
+                <th className="py-2.5 px-4">Legal classification</th>
+                <th className="py-2.5 px-4">Verbatim enacted passage &amp; context</th>
                 <th className="py-2.5 px-4">SHA-256</th>
               </tr>
             </thead>
@@ -256,6 +295,7 @@ export default function CentralStatutesPage({
                 const cleanSnip = g.snippet.replace(/\\\*/g, '*');
                 const cleanNeedle = g.needle.replace(/\\\*/g, '*');
                 const idx = cleanSnip.indexOf(cleanNeedle);
+                const cm = catMeta[g.legal_category || ''] || { label: g.kind, tone: 'ochre' as const };
                 return (
                   <tr key={i} className="hover:bg-[#F7F4EC]">
                     <td className="py-3 px-4 align-top">
@@ -272,23 +312,31 @@ export default function CentralStatutesPage({
                         </a>
                       </div>
                     </td>
-                    <td className="py-3 px-4 align-top">
-                      <ArchivalTag tone="ochre">{g.kind}</ArchivalTag>
+                    <td className="py-3 px-4 align-top space-y-1">
+                      <ArchivalTag tone={cm.tone}>{cm.label}</ArchivalTag>
+                      <div className="font-mono text-[10px] text-[#726D62]">{g.kind}</div>
                     </td>
-                    <td className="py-3 px-4 align-top font-editorial text-[14px] text-[#141413] leading-relaxed max-w-xl">
-                      &hellip;
-                      {idx === -1 ? (
-                        cleanSnip
-                      ) : (
-                        <>
-                          {cleanSnip.slice(0, idx)}
-                          <mark className="bg-[#FBEAEA] text-[#991B1B] px-1 border-b border-[#B91C1C]">
-                            {cleanNeedle}
-                          </mark>
-                          {cleanSnip.slice(idx + cleanNeedle.length)}
-                        </>
+                    <td className="py-3 px-4 align-top max-w-xl space-y-1">
+                      <div className="font-editorial text-[14px] text-[#141413] leading-relaxed">
+                        &hellip;
+                        {idx === -1 ? (
+                          cleanSnip
+                        ) : (
+                          <>
+                            {cleanSnip.slice(0, idx)}
+                            <mark className="bg-[#FBEAEA] text-[#991B1B] px-1 border-b border-[#B91C1C]">
+                              {cleanNeedle}
+                            </mark>
+                            {cleanSnip.slice(idx + cleanNeedle.length)}
+                          </>
+                        )}
+                        &hellip;
+                      </div>
+                      {g.legal_note && (
+                        <div className="text-[11.5px] text-[#4E4B44] leading-snug">
+                          {g.legal_note}
+                        </div>
                       )}
-                      &hellip;
                     </td>
                     <td className="py-3 px-4 align-top font-mono text-[11px] text-[#726D62]">
                       {g.raw_sha256.slice(0, 14)}…

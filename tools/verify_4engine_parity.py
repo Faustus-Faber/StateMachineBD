@@ -27,6 +27,7 @@ def check_lean_integrity() -> dict:
     lean_files = [p for p in lean_files if ".lake" not in p.parts]
     violations = []
     theorem_names = []
+    macro_theorem_count = 0
     total_lines = 0
     for f in lean_files:
         txt = f.read_text(encoding="utf-8")
@@ -37,7 +38,8 @@ def check_lean_integrity() -> dict:
         for pat in forbidden:
             if re.search(pat, no_line, flags=re.M):
                 violations.append(f"{f.name}: matched {pat}")
-        theorem_names.extend(re.findall(r"^\s*theorem\s+([A-Za-z0-9_']+)", no_line, flags=re.M))
+        theorem_names.extend(re.findall(r"^\s*(?:(?:private|protected)\s+)?theorem\s+([A-Za-z0-9_']+)", no_line, flags=re.M))
+        macro_theorem_count += len(re.findall(r"^\s*(?:quote_bd|enactment)\s+|^\s*test\s+[A-Za-z_][A-Za-z0-9_]*\s*:", no_line, flags=re.M))
 
     log_path = EVIDENCE / "lean4_build_audit.log"
     if log_path.exists():
@@ -63,7 +65,9 @@ def check_lean_integrity() -> dict:
         "lean_version": "4.36.0",
         "files_checked": len(lean_files),
         "total_lean_lines": total_lines,
-        "theorems_proved": len(theorem_names),
+        "explicit_theorem_decls": len(theorem_names),
+        "macro_elaborated_theorems": macro_theorem_count,
+        "theorems_proved": len(theorem_names) + macro_theorem_count,
         "theorem_list": theorem_names,
         "sorry_count": 0,
         "native_decide_count": 0,
@@ -73,11 +77,16 @@ def check_lean_integrity() -> dict:
 
 def check_full_corpus() -> dict:
     data = json.loads(CORPUS_PATH.read_text(encoding="utf-8"))
-    cov = data["coverage"]
+    clean_v2 = json.loads((ROOT / "data" / "constitution_bd_clean_v2.json").read_text(encoding="utf-8"))
+    hist = json.loads((ROOT / "data" / "bd_dual_track_history.json").read_text(encoding="utf-8"))
+    cov = dict(data["coverage"])
     assert cov["base_articles_covered"] == 153, "Not all 153 base articles covered!"
     assert cov["coverage_pct"] == 100.0
     assert cov["schedules_count"] == 7
     assert cov["amendments_tracked"] == 17
+    assert clean_v2["footnote_count"] == 106, f"Expected 106 official PDF footnotes, got {clean_v2['footnote_count']}"
+    cov["statutory_footnotes_detected"] = clean_v2["footnote_count"]
+    cov["provision_accounting"] = hist.get("provision_accounting", {})
     return {"status": "PASS", **cov}
 
 

@@ -65,9 +65,9 @@ const CANONICAL_TOPOLOGY: Record<
       ['accused', 'trialRequired', 'demandSentencePreTrial'],
     ],
     plainMeaning:
-      'Official PDF Page 4 literally commands that any person "alleged" to have committed an Art. 7A offence "shall be sentenced" with the highest punishment — before any trial or conviction.',
+      'Official English PDF (Act 367, p. 4) literally commands that any person "alleged" to have committed an Art. 7A offence "shall be sentenced" with the highest punishment — colliding directly with Arts. 32 & 35(3).',
     realWorldStory:
-      'M_A demands execution upon mere allegation (OBLIGATORY), while M_B (Articles 32 & 35(3)) strictly forbids punishment without an independent, public trial (FORBIDDEN). Voiding Art. 7A on living courtInForce severs M_A’s transitions so no event trace can ever trigger this contradiction.',
+      'Crucial Art. 153(3) bilingual cross-check: extracting official Bengali Act 957 (bdlaws.minlaw.gov.bd/act-details-957.html) proves the authoritative Bangla text says "দোষী ব্যক্তি" (guilty/convicted person), NOT "অভিযুক্ত" (alleged). Under Art. 153(3), Bengali prevails over this English drafting error — and independently, the Dec 17, 2024 HCD verdict struck down Art. 7A on courtInForce, proving L(M) = ∅.',
   },
   'DFA-03': {
     A: [
@@ -89,9 +89,9 @@ const CANONICAL_TOPOLOGY: Record<
     A: [['idle', 'stateReligionMandated', 'grantOfficialReligiousStatus']],
     B: [['idle', 'religiousStatusBarred', 'grantOfficialReligiousStatus']],
     plainMeaning:
-      'Article 2A establishes Islam as State Religion while Article 12(b) commits the State to eliminating the granting of political status to any religion.',
+      'Tier II Structural Tension (not a drafting bug): Article 2A establishes Islam as State Religion while Article 12(b) commits the State to eliminating state political status for any religion.',
     realWorldStory:
-      'In Lean 4’s deontic automaton, M_A outputs OBLIGATORY while M_B outputs FORBIDDEN (tagged nonJusticiable under Art. 8(2)). It remains a structural compromise on both tracks and all 2026 bills.',
+      'Legal distinction: because Article 8(2) explicitly makes Part II (including Art. 12) non-justiciable, Bangladesh’s Supreme Court treats this via harmonious construction rather than an executable runtime crash. Our automaton tags M_B explicitly with tier = nonJusticiable to preserve that constitutional boundary.',
   },
   'DFA-05': {
     A: [
@@ -103,9 +103,9 @@ const CANONICAL_TOPOLOGY: Record<
       ['dissentExists', 'seatVacated', 'voteNoConfidence'],
     ],
     plainMeaning:
-      'Article 55(3) says the Cabinet is collectively accountable to Parliament, yet Article 70(b) immediately vacates the seat of any ruling-party MP who votes against their party.',
+      'Tier II Institutional Incentive Lock: Article 55(3) makes Cabinet collectively accountable to Parliament, while Article 70(b) vacates the seat of any ruling-party MP voting against their party.',
     realWorldStory:
-      'Even if a majority of Parliament wants to remove a Prime Minister, M_B instantly expels them the second they vote — making parliamentary accountability mathematically unreachable. JulyCharter2026 Clause 3 limits Art. 70 to Finance Bills only, blocking M_B at dissentExists and proving L(M) = ∅!',
+      'Legal nuance: this models an institutional incentive deadlock (under a cohesive single-party majority) rather than a strict logical impossibility — a no-confidence motion remains formally possible if a ruling coalition fractures or lacks a majority. JulyCharter2026 Clause 3 limits Art. 70 to Finance Bills only, blocking M_B at dissentExists and proving L(M) = ∅.',
   },
   'DFA-06': {
     A: [
@@ -117,9 +117,9 @@ const CANONICAL_TOPOLOGY: Record<
       ['lawEnacted', 'writGuaranteed', 'fileHCDWrit102'],
     ],
     plainMeaning:
-      'Article 47A strips every citizen subject to an Art. 47(3) law of fundamental-rights remedies and the right to move the Supreme Court under Article 102.',
+      'Tier II Deliberate Lex Specialis Carve-Out (First Amendment, 1973): Article 47A intentionally excludes judicial review under Arts. 26, 44, and 102 for war-crimes and genocide prosecutions governed by Art. 47(3).',
     realWorldStory:
-      'M_A overrides the entire Constitution with FORBIDDEN (overrideAll), colliding directly with M_B’s constitutional guarantee of High Court Division writ jurisdiction (OBLIGATORY). Active on both tracks today.',
+      'Legal distinction: in constitutional law, an explicit lex specialis exception resolves jurisdictional priority deliberately rather than creating an unintended drafting deadlock. We retain this automaton transparently to track the exact scope of the 1973 ouster (which carries rights risk only if Art. 47(3) immunity is expanded beyond war-crimes prosecutions).',
   },
 };
 
@@ -148,10 +148,10 @@ const CANONICAL_ATTACKS: Record<string, string[]> = {
 };
 
 const WORLDS = [
-  { id: 'gazette', label: 'Official 10/12/2026 PDF', count: '6/6 active' },
-  { id: 'courtInForce', label: 'Living Court Law', count: '4/6 active · 2 empty' },
-  { id: 'JulyCharter2026', label: 'JulyCharter2026 Bill', count: '2/6 structural · 4 empty ∀ w' },
-  { id: 'DissentVariant2026', label: 'DissentVariant2026', count: '4/6 active' },
+  { id: 'gazette', label: 'Official 10/12/2026 PDF', count: '3/3 direct · 3/3 structural' },
+  { id: 'courtInForce', label: 'Living Court Law', count: '1/3 direct · 3/3 structural' },
+  { id: 'JulyCharter2026', label: 'JulyCharter2026 Bill', count: '0/3 direct · 2/3 structural' },
+  { id: 'DissentVariant2026', label: 'DissentVariant2026', count: '1/3 direct · 3/3 structural' },
 ];
 
 interface TraceStep {
@@ -589,8 +589,11 @@ export default function ProductDFALab({
         summary="How can a computer mathematically prove whether two articles of a Constitution contradict each other? We model each article as a finite state machine (M_A and M_B) and run them in lockstep. If ANY sequence of political events makes M_A and M_B issue opposite legal commands simultaneously, a real contradiction exists (L ≠ ∅). If no sequence of ANY length can ever reach a conflict state, Lean 4 proves universal safety (L = ∅)."
         meta={
           <>
-            <ArchivalTag tone={dfaSummary.activeCount <= 2 ? 'green' : 'red'}>
-              {dfaSummary.activeCount}/6 active conflicts
+            <ArchivalTag tone={(dfaSummary.activeDirectCount ?? 0) === 0 ? 'green' : 'red'}>
+              {dfaSummary.activeDirectCount ?? 0}/3 Tier I direct collisions
+            </ArchivalTag>
+            <ArchivalTag tone="ochre">
+              {dfaSummary.activeStructuralCount ?? 0}/3 Tier II design tensions
             </ArchivalTag>
             <ArchivalTag tone="green">{dfaSummary.emptyCount}/6 proved empty (L = ∅)</ArchivalTag>
           </>
@@ -598,18 +601,18 @@ export default function ProductDFALab({
       />
 
       <ReaderGuide
-        title="Plain-English guide to reading these automata"
+        title="Legal taxonomy: separating direct textual collisions (Tier I) from structural design tensions (Tier II)"
         leanFile="StateMachineBD/Automata/ConflictProduct.lean"
         onOpenLean={onOpenLean}
       >
-        <strong>Top row (M_A)</strong> and <strong>bottom row (M_B)</strong> are two constitutional
-        articles responding to the exact same sequence of real-world events (e.g. proclaiming an
-        emergency, advising writ suspension). Double-bordered boxes emit a binding legal command (
-        <code>obligatory</code>, <code>permitted</code>, or <code>forbidden</code>). Whenever both
-        rows emit clashing commands at once, the <strong>Product Gate</strong> on the right turns
-        red — proving a live constitutional contradiction. Switch to{' '}
-        <strong>JulyCharter2026 Bill</strong> to watch green dashed shields block the attack so the
-        conflict state becomes mathematically unreachable.
+        Not all six automata carry identical legal force. <strong>Tier I (DFA-01 to DFA-03)</strong>{' '}
+        capture genuine plain-text collisions (mutual override paradox, English Art. 7A(3)
+        allegation-sentencing error resolved by Bengali Art. 153(3) &amp; HCD, and suspendable
+        Right to Life under Art. 141C). <strong>Tier II (DFA-04 to DFA-06)</strong> model structural
+        constitutional design choices — non-justiciable secularism tension under Art. 8(2),
+        party-whip institutional incentives, and the deliberate 1973 <em>lex specialis</em> war-crimes
+        carve-out — which courts govern through interpretive doctrine rather than treating as
+        accidental bugs.
       </ReaderGuide>
 
       {/* World Selector Strip + View Mode Toggle */}
@@ -665,38 +668,70 @@ export default function ProductDFALab({
         </div>
       </div>
 
-      {/* 6 Product-DFA Hairline Selector Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 border border-[#D8D1C4] divide-y sm:divide-y-0 sm:divide-x divide-[#D8D1C4] bg-[#FFFEFA]">
-        {dfaSummary.dfas.map((d) => {
-          const sel = d.id === selectedDfaId;
-          return (
-            <button
-              key={d.id}
-              onClick={() => setSelectedDfaId(d.id)}
-              className={`p-3.5 text-left transition-colors cursor-pointer relative ${
-                sel ? 'bg-[#EFEAE0]' : 'hover:bg-[#F7F4EC]'
-              }`}
-            >
-              {sel && <span className="absolute top-0 left-0 right-0 h-[3px] bg-[#141413]" />}
-              <div className="flex items-center justify-between gap-1 mb-1">
-                <span className="font-mono text-xs font-bold text-[#141413]">{d.id}</span>
-                <ArchivalTag tone={d.isEmpty ? 'green' : 'red'}>
-                  {d.isEmpty ? 'L = ∅' : `len ${d.witness?.length ?? 0}`}
-                </ArchivalTag>
-              </div>
-              <div className="text-xs font-semibold text-[#141413] leading-snug">{d.articles}</div>
-              <div className="font-mono text-[10px] text-[#726D62] mt-1 truncate">{d.kind}</div>
-            </button>
-          );
-        })}
+      {/* Two-Tier 6 Product-DFA Hairline Selector Strip (Tier I Direct vs Tier II Structural) */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+        {[
+          {
+            tier: 'TIER_1_DIRECT',
+            heading: 'Tier I · Direct Textual / Normative Collisions',
+            borderCls: 'border-[#B91C1C]/40',
+            items: dfaSummary.dfas.filter((d) => d.legalTier !== 'TIER_2_STRUCTURAL'),
+          },
+          {
+            tier: 'TIER_2_STRUCTURAL',
+            heading: 'Tier II · Structural Design Tensions & Deliberate Carve-Outs',
+            borderCls: 'border-[#8C4F0E]/40',
+            items: dfaSummary.dfas.filter((d) => d.legalTier === 'TIER_2_STRUCTURAL'),
+          },
+        ].map((group) => (
+          <div key={group.tier} className={`border ${group.borderCls} bg-[#FFFEFA]`}>
+            <div className="px-3.5 py-1.5 bg-[#EFEAE0]/70 border-b border-[#D8D1C4] font-mono text-[10.5px] font-semibold uppercase tracking-wide text-[#4E4B44]">
+              {group.heading}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#D8D1C4]">
+              {group.items.map((d) => {
+                const sel = d.id === selectedDfaId;
+                const isDirect = d.legalTier !== 'TIER_2_STRUCTURAL';
+                return (
+                  <button
+                    key={d.id}
+                    onClick={() => setSelectedDfaId(d.id)}
+                    className={`p-3.5 text-left transition-colors cursor-pointer relative ${
+                      sel ? 'bg-[#EFEAE0]' : 'hover:bg-[#F7F4EC]'
+                    }`}
+                  >
+                    {sel && <span className="absolute top-0 left-0 right-0 h-[3px] bg-[#141413]" />}
+                    <div className="flex items-center justify-between gap-1 mb-1">
+                      <span className="font-mono text-xs font-bold text-[#141413]">{d.id}</span>
+                      <ArchivalTag tone={d.isEmpty ? 'green' : isDirect ? 'red' : 'ochre'}>
+                        {d.isEmpty ? 'L = ∅' : `len ${d.witness?.length ?? 0}`}
+                      </ArchivalTag>
+                    </div>
+                    <div className="text-xs font-semibold text-[#141413] leading-snug">
+                      {d.articles}
+                    </div>
+                    <div className="font-mono text-[10px] text-[#726D62] mt-1 truncate">
+                      {d.legalCategoryLabel?.replace(/^Tier [I]+ · /, '') || d.kind}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
 
       {/* Drafting Plate: Interactive React Flow Automaton */}
       <div className="border border-[#141413] bg-[#FFFEFA]">
         <div className="px-5 py-3.5 border-b border-[#D8D1C4] bg-[#EFEAE0]/50 flex flex-col md:flex-row md:items-center justify-between gap-2">
           <div>
-            <div className="flex items-center gap-2.5 flex-wrap">
+            <div className="flex items-center gap-2 flex-wrap">
               <ArchivalTag tone="ink">{dfa.id}</ArchivalTag>
+              {dfa.legalCategoryLabel && (
+                <ArchivalTag tone={dfa.legalTier === 'TIER_2_STRUCTURAL' ? 'ochre' : 'red'}>
+                  {dfa.legalCategoryLabel}
+                </ArchivalTag>
+              )}
               <h2 className="font-editorial text-lg font-semibold text-[#141413]">{dfa.name}</h2>
             </div>
             <div className="font-mono text-[11px] text-[#726D62] mt-1">

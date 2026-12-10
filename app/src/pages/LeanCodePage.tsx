@@ -138,7 +138,7 @@ export default function LeanCodePage({
       <div className="py-20 flex flex-col items-center justify-center gap-3">
         <div className="h-5 w-5 border-2 border-[#D8D1C4] border-t-[#141413] rounded-full animate-spin" />
         <div className="font-mono text-xs text-[#4E4B44]">
-          Loading all 46 Lean 4.36 formal proof files (7,742 lines)…
+          Loading all 46 Lean 4.36 formal proof files…
         </div>
       </div>
     );
@@ -177,11 +177,11 @@ export default function LeanCodePage({
           ['Product DFAs', 'StateMachineBD/Automata/ConflictProduct.lean'],
           ['DFA Kernel', 'StateMachineBD/Automata/DFA.lean'],
           ['JulyCharter2026', 'StateMachineBD/Bills/JulyCharter2026.lean'],
-          ['21 PDF Bugs', 'StateMachineBD/Cases/OfficialPrintDrift.lean'],
+          ['25 PDF Bugs & Art. 153(3)', 'StateMachineBD/Cases/OfficialPrintDrift.lean'],
           ['Tax Cliffs', 'StateMachineBD/Cases/BangladeshTaxCliff.lean'],
-          ['379 Mutants', 'StateMachineBD/Tests/Mutation.lean'],
+          ['384 Mutants', 'StateMachineBD/Tests/Mutation.lean'],
           ['Zero-Trust Audit', 'StateMachineBD/Audit.lean'],
-          ['Const Part I–IV', 'StateMachineBD/Const/Part1_4.lean'],
+          ['173 Provisions & Drifts', 'StateMachineBD/Const.lean'],
         ].map(([label, path]) => (
           <button
             key={path}

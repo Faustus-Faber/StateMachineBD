@@ -39,16 +39,17 @@ def emit_ghosts():
         "namespace StateMachineBD.V2.Central.Ghosts",
         "",
         "structure GhostFinding where",
-        "  statuteId : String",
-        "  title     : String",
-        "  year      : Nat",
-        "  url       : String",
-        "  sha       : String",
-        "  sec       : String",
-        "  kind      : String",
-        "  pos       : Nat",
-        "  needle    : DocText",
-        "  snippet   : DocText",
+        "  statuteId     : String",
+        "  title         : String",
+        "  year          : Nat",
+        "  url           : String",
+        "  sha           : String",
+        "  sec           : String",
+        "  kind          : String",
+        "  legalCategory : String",
+        "  pos           : Nat",
+        "  needle        : DocText",
+        "  snippet       : DocText",
         "",
         "def GhostFinding.verified (g : GhostFinding) : Bool :=",
         "  g.snippet.has g.pos g.needle",
@@ -60,7 +61,7 @@ def emit_ghosts():
         lines.append(
             f"  ⟨{json.dumps(g['statute_id'])}, {json.dumps(g['statute_title'])}, {g['year']}, "
             f"{json.dumps(g['url'])}, {json.dumps(g['raw_sha256'])}, {json.dumps(g['section'])}, "
-            f"{json.dumps(g['kind'])}, {g['byte_pos']}, {dt_lean(g['needle'])}, {dt_lean(g['snippet'])}⟩{comma}"
+            f"{json.dumps(g['kind'])}, {json.dumps(g.get('legal_category', 'obsolete_imperial_or_currency'))}, {g['byte_pos']}, {dt_lean(g['needle'])}, {dt_lean(g['snippet'])}⟩{comma}"
         )
     lines += [
         "]",
@@ -71,7 +72,7 @@ def emit_ghosts():
         "/-- Headline finding: Penal Code 1860 s. 230 Illustration (d) still defines",
         "    \"the Company's taka\" as \"the Queen's coin\" in 2026! -/",
         "theorem penal_code_queens_coin :",
-        "    ((allGhosts.getD 0 ⟨\"\",\"\",0,\"\",\"\",\"\",\"\",0,DocText.empty,DocText.empty⟩).snippet.contains",
+        "    ((allGhosts.getD 0 ⟨\"\",\"\",0,\"\",\"\",\"\",\"\",\"\",0,DocText.empty,DocText.empty⟩).snippet.contains",
         "      bd!\"Company's taka is the Queen's coin\") = true := by decide +kernel",
         "",
         "/-- Headline finding: Essential Services (Second) Ordinance 1958 still invokes",
@@ -88,6 +89,14 @@ def emit_ghosts():
         "/-- Headline finding: Living 1956 & 1957 Acts still specify fines & limits in 'rupees'! -/",
         "theorem living_acts_still_cite_rupees :",
         "    (allGhosts.filter fun g => g.kind == \"obsolete_currency\").length = 2 := by decide +kernel",
+        "",
+        "/-- Transparent 3-bucket legal partition: 3 encoding/adaptation bugs + 6 obsolete imperial/currency",
+        "    remnants + 5 historical adaptation citations preserved intentionally by adaptation orders = 14! -/",
+        "theorem ghost_category_partition :",
+        "    (allGhosts.filter fun g => g.legalCategory == \"encoding_or_adaptation_bug\").length = 3 ∧",
+        "    (allGhosts.filter fun g => g.legalCategory == \"obsolete_imperial_or_currency\").length = 6 ∧",
+        "    (allGhosts.filter fun g => g.legalCategory == \"historical_adaptation_citation\").length = 5 := by",
+        "  decide +kernel",
         "",
         "end StateMachineBD.V2.Central.Ghosts",
     ]

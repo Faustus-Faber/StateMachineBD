@@ -1,4 +1,36 @@
-﻿ℹ [54/93] Replayed StateMachineBD.Bills.JulyCharter2026
+﻿✔ [20/93] Built StateMachineBD.Automata.DFA (987ms)
+✔ [22/93] Built StateMachineBD.Kernel.History (2.4s)
+✔ [24/93] Built StateMachineBD.Central.ColonialGhosts (2.5s)
+✔ [26/93] Built StateMachineBD.Kernel.Temporal (2.6s)
+✔ [28/93] Built StateMachineBD.Const.Preamble (2.6s)
+✔ [30/93] Built StateMachineBD.Const.Judiciary (2.6s)
+✔ [32/93] Built StateMachineBD.Const.State (2.6s)
+✔ [34/93] Built StateMachineBD.Const.Executive (2.7s)
+✔ [36/93] Built StateMachineBD.Kernel.Cite (1.8s)
+✔ [38/93] Built StateMachineBD.Const (1.9s)
+✔ [40/93] Built StateMachineBD.Kernel.Statute (3.5s)
+✔ [42/93] Built StateMachineBD.Cases.BangladeshTaxCliff (2.7s)
+✔ [44/93] Built StateMachineBD.Tests.Mutation (11s)
+✔ [46/93] Built StateMachineBD.Automata.ConflictProduct (11s)
+✔ [48/93] Built StateMachineBD.Lang.Bill (11s)
+✔ [50/93] Built StateMachineBD.Refs (11s)
+✔ [52/93] Built StateMachineBD.Rules.Basic (11s)
+✔ [54/93] Built StateMachineBD.Cases.BasicStructureParadox (11s)
+✔ [56/93] Built StateMachineBD.Cases.SupermajorityTrap (11s)
+✔ [58/93] Built StateMachineBD.Cases.OneVoteAct (11s)
+✔ [60/93] Built StateMachineBD.Cases.EmergencyClockReset (11s)
+✔ [62/93] Built StateMachineBD.Cases.OfficialPrintDrift (11s)
+✔ [64/93] Built StateMachineBD.Cases.WomenSeatsSunset (12s)
+✔ [66/93] Built StateMachineBD.Rules.Part8_11 (2.0s)
+✔ [68/93] Built StateMachineBD.Lang.Lint (2.2s)
+✔ [70/93] Built StateMachineBD.Lang.Test (2.2s)
+✔ [72/93] Built StateMachineBD.Rules.Part1_4 (2.2s)
+✔ [74/93] Built StateMachineBD.Rules.Part5_7 (2.3s)
+✔ [76/93] Built StateMachineBD.Rules (1.5s)
+✔ [78/93] Built StateMachineBD.Lang.CveCheck (2.0s)
+✔ [80/93] Built StateMachineBD.Charter (2.8s)
+✔ [82/93] Built StateMachineBD.Lang.ConflictCheck (1.9s)
+ℹ [84/93] Built StateMachineBD.Bills.JulyCharter2026 (8.1s)
 info: StateMachineBD/Bills/JulyCharter2026.lean:43:0: [StateMachineBD #lint] July National Charter Comprehensive Constitutional Reform Bill, 2026 (7 clauses, track=StateMachineBD.V2.Track.courtInForce)
   [INFO] REFERENDUM_TRIGGER: Amends referendum-entrenched provision(s) (Art. 48, Art. 142): referendum is MANDATORY under Art. 142(1A) on this track.
 info: StateMachineBD/Bills/JulyCharter2026.lean:44:0: [StateMachineBD #test] July National Charter Comprehensive Constitutional Reform Bill, 2026
@@ -18,14 +50,14 @@ Verdict: HARDENED (Unbounded Coup Safety PROVED) | 0/10 CVEs OPEN, 10/10 CLOSED:
   ✓ CLOSED  BD-CVE-09: Unchecked Emergency + Whip Lock Combination
   ✓ CLOSED  BD-CVE-10: Full Multi-Branch Legal Coup Reachability
 info: StateMachineBD/Bills/JulyCharter2026.lean:46:0: [StateMachineBD #conflicts] July National Charter Comprehensive Constitutional Reform Bill, 2026
-Product-DFA Reachability Audit: 2/6 active conflict languages, 4/6 PROVED EMPTY (∀ w, M(w) = false):
-  ✓ SAFE     (L = ∅)  DFA-01: Art. 7B x Art. 142 (Symmetric Override Deadlock)
-  ✓ SAFE     (L = ∅)  DFA-02: Art. 7A(3) x Art. 32/35 (Sentenced on Allegation Contradiction)
-  ✓ SAFE     (L = ∅)  DFA-03: Art. 141C x Art. 32/35 (Right-to-Life Emergency Suspension)
-  ✗ CONFLICT (L ≠ ∅)  DFA-04: Art. 2A x Art. 12(b) (State Religion vs Secularism Tension)
-  ✓ SAFE     (L = ∅)  DFA-05: Art. 55(3) x Art. 70(b) (Cabinet Responsibility vs Party-Whip Lock)
-  ✗ CONFLICT (L ≠ ∅)  DFA-06: Art. 47A x Art. 102 (Blanket Non-Obstante Supreme Court Ouster)
-ℹ [56/93] Replayed StateMachineBD.Bills.DissentVariant2026
+Product-DFA Reachability Audit: 0/3 Tier I Direct Collisions | 2/3 Tier II Design Tensions & Carve-Outs | 4/6 PROVED EMPTY (∀ w, M(w) = false):
+  ✓ EMPTY  (L = ∅)  DFA-01 [Tier I: Direct Collision]: Art. 7B x Art. 142 (Symmetric Override Deadlock)
+  ✓ EMPTY  (L = ∅)  DFA-02 [Tier I: Direct Collision]: Art. 7A(3) x Art. 32/35 (English 'Alleged' Contradiction)
+  ✓ EMPTY  (L = ∅)  DFA-03 [Tier I: Direct Collision]: Art. 141C x Art. 32/35 (Right-to-Life Emergency Suspension)
+  ✗ ACTIVE (L ≠ ∅)  DFA-04 [Tier II: Non-Justiciable Tension (Art. 8(2))]: Art. 2A x Art. 12(b) & Art. 8(2) (Non-Justiciable Ideological Tension)
+  ✓ EMPTY  (L = ∅)  DFA-05 [Tier II: Institutional Incentive Lock]: Art. 55(3) x Art. 70(b) (Cabinet Responsibility vs Party-Whip Incentive Lock)
+  ✗ ACTIVE (L ≠ ∅)  DFA-06 [Tier II: Deliberate Lex Specialis (1973)]: Art. 47(3)/47A x Art. 102 (Deliberate 1973 Lex Specialis Carve-Out)
+ℹ [86/93] Built StateMachineBD.Bills.DissentVariant2026 (8.1s)
 info: StateMachineBD/Bills/DissentVariant2026.lean:30:0: [StateMachineBD #lint] Party-Dissent Partial Constitutional Reform Bill, 2026 (3 clauses, track=StateMachineBD.V2.Track.courtInForce)
   [INFO] REFERENDUM_TRIGGER: Amends referendum-entrenched provision(s) (Art. 142): referendum is MANDATORY under Art. 142(1A) on this track.
 info: StateMachineBD/Bills/DissentVariant2026.lean:31:0: [StateMachineBD #test] Party-Dissent Partial Constitutional Reform Bill, 2026
@@ -44,14 +76,14 @@ Verdict: VULNERABLE (Legal Coup Path OPEN) | 8/10 CVEs OPEN, 2/10 CLOSED:
   ✗ OPEN    BD-CVE-09: Unchecked Emergency + Whip Lock Combination
   ✗ OPEN    BD-CVE-10: Full Multi-Branch Legal Coup Reachability
 info: StateMachineBD/Bills/DissentVariant2026.lean:33:0: [StateMachineBD #conflicts] Party-Dissent Partial Constitutional Reform Bill, 2026
-Product-DFA Reachability Audit: 4/6 active conflict languages, 2/6 PROVED EMPTY (∀ w, M(w) = false):
-  ✓ SAFE     (L = ∅)  DFA-01: Art. 7B x Art. 142 (Symmetric Override Deadlock)
-  ✓ SAFE     (L = ∅)  DFA-02: Art. 7A(3) x Art. 32/35 (Sentenced on Allegation Contradiction)
-  ✗ CONFLICT (L ≠ ∅)  DFA-03: Art. 141C x Art. 32/35 (Right-to-Life Emergency Suspension)
-  ✗ CONFLICT (L ≠ ∅)  DFA-04: Art. 2A x Art. 12(b) (State Religion vs Secularism Tension)
-  ✗ CONFLICT (L ≠ ∅)  DFA-05: Art. 55(3) x Art. 70(b) (Cabinet Responsibility vs Party-Whip Lock)
-  ✗ CONFLICT (L ≠ ∅)  DFA-06: Art. 47A x Art. 102 (Blanket Non-Obstante Supreme Court Ouster)
-ℹ [58/93] Replayed StateMachineBD.Bills.AdversarialCapture
+Product-DFA Reachability Audit: 1/3 Tier I Direct Collisions | 3/3 Tier II Design Tensions & Carve-Outs | 2/6 PROVED EMPTY (∀ w, M(w) = false):
+  ✓ EMPTY  (L = ∅)  DFA-01 [Tier I: Direct Collision]: Art. 7B x Art. 142 (Symmetric Override Deadlock)
+  ✓ EMPTY  (L = ∅)  DFA-02 [Tier I: Direct Collision]: Art. 7A(3) x Art. 32/35 (English 'Alleged' Contradiction)
+  ✗ ACTIVE (L ≠ ∅)  DFA-03 [Tier I: Direct Collision]: Art. 141C x Art. 32/35 (Right-to-Life Emergency Suspension)
+  ✗ ACTIVE (L ≠ ∅)  DFA-04 [Tier II: Non-Justiciable Tension (Art. 8(2))]: Art. 2A x Art. 12(b) & Art. 8(2) (Non-Justiciable Ideological Tension)
+  ✗ ACTIVE (L ≠ ∅)  DFA-05 [Tier II: Institutional Incentive Lock]: Art. 55(3) x Art. 70(b) (Cabinet Responsibility vs Party-Whip Incentive Lock)
+  ✗ ACTIVE (L ≠ ∅)  DFA-06 [Tier II: Deliberate Lex Specialis (1973)]: Art. 47(3)/47A x Art. 102 (Deliberate 1973 Lex Specialis Carve-Out)
+ℹ [88/93] Built StateMachineBD.Bills.AdversarialCapture (8.2s)
 info: StateMachineBD/Bills/AdversarialCapture.lean:23:0: [StateMachineBD #lint] Adversarial Silent Capture Stress-Test Bill (3 clauses, track=StateMachineBD.V2.Track.courtInForce)
   [WARN] DANGLING_REF: Striking Art. 58B leaves a dangling reference ('article 58B') in Art. 58A.
   [INFO] REFERENDUM_TRIGGER: Amends referendum-entrenched provision(s) (Art. 142): referendum is MANDATORY under Art. 142(1A) on this track.
@@ -73,14 +105,15 @@ Verdict: VULNERABLE (Legal Coup Path OPEN) | 9/10 CVEs OPEN, 1/10 CLOSED:
   ✗ OPEN    BD-CVE-09: Unchecked Emergency + Whip Lock Combination
   ✗ OPEN    BD-CVE-10: Full Multi-Branch Legal Coup Reachability
 info: StateMachineBD/Bills/AdversarialCapture.lean:26:0: [StateMachineBD #conflicts] Adversarial Silent Capture Stress-Test Bill
-Product-DFA Reachability Audit: 4/6 active conflict languages, 2/6 PROVED EMPTY (∀ w, M(w) = false):
-  ✓ SAFE     (L = ∅)  DFA-01: Art. 7B x Art. 142 (Symmetric Override Deadlock)
-  ✓ SAFE     (L = ∅)  DFA-02: Art. 7A(3) x Art. 32/35 (Sentenced on Allegation Contradiction)
-  ✗ CONFLICT (L ≠ ∅)  DFA-03: Art. 141C x Art. 32/35 (Right-to-Life Emergency Suspension)
-  ✗ CONFLICT (L ≠ ∅)  DFA-04: Art. 2A x Art. 12(b) (State Religion vs Secularism Tension)
-  ✗ CONFLICT (L ≠ ∅)  DFA-05: Art. 55(3) x Art. 70(b) (Cabinet Responsibility vs Party-Whip Lock)
-  ✗ CONFLICT (L ≠ ∅)  DFA-06: Art. 47A x Art. 102 (Blanket Non-Obstante Supreme Court Ouster)
-ℹ [92/93] Replayed StateMachineBD.Audit
+Product-DFA Reachability Audit: 1/3 Tier I Direct Collisions | 3/3 Tier II Design Tensions & Carve-Outs | 2/6 PROVED EMPTY (∀ w, M(w) = false):
+  ✓ EMPTY  (L = ∅)  DFA-01 [Tier I: Direct Collision]: Art. 7B x Art. 142 (Symmetric Override Deadlock)
+  ✓ EMPTY  (L = ∅)  DFA-02 [Tier I: Direct Collision]: Art. 7A(3) x Art. 32/35 (English 'Alleged' Contradiction)
+  ✗ ACTIVE (L ≠ ∅)  DFA-03 [Tier I: Direct Collision]: Art. 141C x Art. 32/35 (Right-to-Life Emergency Suspension)
+  ✗ ACTIVE (L ≠ ∅)  DFA-04 [Tier II: Non-Justiciable Tension (Art. 8(2))]: Art. 2A x Art. 12(b) & Art. 8(2) (Non-Justiciable Ideological Tension)
+  ✗ ACTIVE (L ≠ ∅)  DFA-05 [Tier II: Institutional Incentive Lock]: Art. 55(3) x Art. 70(b) (Cabinet Responsibility vs Party-Whip Incentive Lock)
+  ✗ ACTIVE (L ≠ ∅)  DFA-06 [Tier II: Deliberate Lex Specialis (1973)]: Art. 47(3)/47A x Art. 102 (Deliberate 1973 Lex Specialis Carve-Out)
+✔ [90/93] Built StateMachineBD (1.6s)
+ℹ [92/93] Built StateMachineBD.Audit (1.7s)
 info: StateMachineBD/Audit.lean:12:0: 'StateMachineBD.Theorems.era2014_legal_coup_in_3_steps' does not depend on any axioms
 info: StateMachineBD/Audit.lean:13:0: 'StateMachineBD.Theorems.era2026_dissent_legal_coup_in_5_steps' does not depend on any axioms
 info: StateMachineBD/Audit.lean:14:0: 'StateMachineBD.Theorems.era2026_hardened_unbounded_safety' depends on axioms: [propext]
@@ -93,52 +126,64 @@ info: StateMachineBD/Audit.lean:22:0: 'StateMachineBD.V2.Provision.always_sound'
 info: StateMachineBD/Audit.lean:25:0: 'StateMachineBD.V2.constitution_dual_track_ok' depends on axioms: [propext]
 info: StateMachineBD/Audit.lean:26:0: 'StateMachineBD.V2.constitution_accounted' depends on axioms: [propext]
 info: StateMachineBD/Audit.lean:27:0: 'StateMachineBD.V2.drifting_2026_exact' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:28:0: 'StateMachineBD.V2.Tests.mutation_count' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:29:0: 'StateMachineBD.V2.Tests.zero_mutants_survive' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:30:0: 'StateMachineBD.V2.Tests.all_provisions_zero_survivors' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:33:0: 'StateMachineBD.V2.july_charter_zero_cves' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:34:0: 'StateMachineBD.V2.dissent_variant_still_vulnerable' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:35:0: 'StateMachineBD.V2.adversarial_capture_opens_coup' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:38:0: 'StateMachineBD.V2.Refs.all_landing_court_verified' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:39:0: 'StateMachineBD.V2.Refs.all_dangling_court_verified' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:40:0: 'StateMachineBD.V2.Rules.all_rules_quote' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:41:0: 'StateMachineBD.V2.Rules.all_rules_complete' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:44:0: 'StateMachineBD.V2.Central.Ghosts.all_colonial_ghosts_verified' does not depend on any axioms
-info: StateMachineBD/Audit.lean:45:0: 'StateMachineBD.V2.Central.Ghosts.penal_code_queens_coin' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:46:0: 'StateMachineBD.V2.Central.Cascade.all_statute_links_verified' does not depend on any axioms
-info: StateMachineBD/Audit.lean:49:0: 'StateMachineBD.V2.Cases.BasicStructure.doctrine_survives_iff' does not depend on any axioms
-info: StateMachineBD/Audit.lean:50:0: 'StateMachineBD.V2.Cases.BasicStructure.mutual_override_deadlock_gazette' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:51:0: 'StateMachineBD.V2.Cases.Supermajority.two_hundred_elected_fails_art142' does not depend on any axioms
-info: StateMachineBD/Audit.lean:52:0: 'StateMachineBD.V2.Cases.Supermajority.supermajority_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: StateMachineBD/Audit.lean:53:0: 'StateMachineBD.V2.Cases.OneVoteAct.one_vote_passes_act' does not depend on any axioms
-info: StateMachineBD/Audit.lean:54:0: 'StateMachineBD.V2.Cases.OneVoteAct.art75_2_unentitled_voter_invariant' does not depend on any axioms
-info: StateMachineBD/Audit.lean:55:0: 'StateMachineBD.V2.Cases.EmergencyClockReset.pm_countersign_every_day' depends on axioms: [propext,
+info: StateMachineBD/Audit.lean:28:0: 'StateMachineBD.V2.judicial_drift_2026_exact' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:29:0: 'StateMachineBD.V2.typo_drift_2026_exact' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:30:0: 'StateMachineBD.V2.drift_partition_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StateMachineBD/Audit.lean:31:0: 'StateMachineBD.V2.Tests.mutation_count' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:32:0: 'StateMachineBD.V2.Tests.zero_mutants_survive' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:33:0: 'StateMachineBD.V2.Tests.all_provisions_zero_survivors' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:36:0: 'StateMachineBD.V2.july_charter_zero_cves' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:37:0: 'StateMachineBD.V2.dissent_variant_still_vulnerable' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:38:0: 'StateMachineBD.V2.adversarial_capture_opens_coup' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:41:0: 'StateMachineBD.V2.Refs.all_landing_court_verified' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:42:0: 'StateMachineBD.V2.Refs.all_dangling_court_verified' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:43:0: 'StateMachineBD.V2.Rules.all_rules_quote' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:44:0: 'StateMachineBD.V2.Rules.all_rules_complete' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:47:0: 'StateMachineBD.V2.Central.Ghosts.all_colonial_ghosts_verified' does not depend on any axioms
+info: StateMachineBD/Audit.lean:48:0: 'StateMachineBD.V2.Central.Ghosts.penal_code_queens_coin' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:49:0: 'StateMachineBD.V2.Central.Ghosts.ghost_category_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StateMachineBD/Audit.lean:50:0: 'StateMachineBD.V2.Central.Cascade.all_statute_links_verified' does not depend on any axioms
+info: StateMachineBD/Audit.lean:53:0: 'StateMachineBD.V2.Cases.BasicStructure.doctrine_survives_iff' does not depend on any axioms
+info: StateMachineBD/Audit.lean:54:0: 'StateMachineBD.V2.Cases.BasicStructure.mutual_override_deadlock_gazette' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:55:0: 'StateMachineBD.V2.Cases.Supermajority.two_hundred_elected_fails_art142' does not depend on any axioms
+info: StateMachineBD/Audit.lean:56:0: 'StateMachineBD.V2.Cases.Supermajority.supermajority_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StateMachineBD/Audit.lean:57:0: 'StateMachineBD.V2.Cases.OneVoteAct.one_vote_passes_act' does not depend on any axioms
+info: StateMachineBD/Audit.lean:58:0: 'StateMachineBD.V2.Cases.OneVoteAct.art75_2_unentitled_voter_invariant' does not depend on any axioms
+info: StateMachineBD/Audit.lean:59:0: 'StateMachineBD.V2.Cases.EmergencyClockReset.pm_countersign_every_day' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-info: StateMachineBD/Audit.lean:56:0: 'StateMachineBD.V2.Cases.EmergencyClockReset.art141A_lacks_cooldown_everywhere' depends on axioms: [propext,
+info: StateMachineBD/Audit.lean:60:0: 'StateMachineBD.V2.Cases.EmergencyClockReset.art141A_lacks_cooldown_everywhere' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-info: StateMachineBD/Audit.lean:57:0: 'StateMachineBD.V2.Cases.EmergencyClockReset.unbounded_clock_reset_exceeds_any_bound' depends on axioms: [propext,
+info: StateMachineBD/Audit.lean:61:0: 'StateMachineBD.V2.Cases.EmergencyClockReset.unbounded_clock_reset_exceeds_any_bound' depends on axioms: [propext,
  Quot.sound]
-info: StateMachineBD/Audit.lean:58:0: 'StateMachineBD.V2.Cases.WomenSeatsSunset.fifteen_seats_1972_1979' depends on axioms: [propext,
+info: StateMachineBD/Audit.lean:62:0: 'StateMachineBD.V2.Cases.WomenSeatsSunset.fifteen_seats_1972_1979' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-info: StateMachineBD/Audit.lean:59:0: 'StateMachineBD.V2.Cases.WomenSeatsSunset.twenty_five_years_2018_onwards' depends on axioms: [propext,
+info: StateMachineBD/Audit.lean:63:0: 'StateMachineBD.V2.Cases.WomenSeatsSunset.twenty_five_years_2018_onwards' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-info: StateMachineBD/Audit.lean:60:0: 'StateMachineBD.V2.Cases.TaxCliff.all_4999_incomes_strictly_poorer' depends on axioms: [propext, Quot.sound]
-info: StateMachineBD/Audit.lean:61:0: 'StateMachineBD.V2.Cases.TaxCliff.all_four_wealth_cliffs_jump' depends on axioms: [propext,
+info: StateMachineBD/Audit.lean:64:0: 'StateMachineBD.V2.Cases.TaxCliff.all_4999_incomes_strictly_poorer' depends on axioms: [propext, Quot.sound]
+info: StateMachineBD/Audit.lean:65:0: 'StateMachineBD.V2.Cases.TaxCliff.all_four_wealth_cliffs_jump' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-info: StateMachineBD/Audit.lean:62:0: 'StateMachineBD.V2.Cases.TaxCliff.repaired_tax_monotonic' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: StateMachineBD/Audit.lean:63:0: 'StateMachineBD.V2.Cases.OfficialPrintDrift.twentytwo_provisions_drift_2026' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:64:0: 'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p1_beneficient' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:65:0: 'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p4_7A_alleged' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:68:0: 'StateMachineBD.V2.Automata.DFA.product_accepts' does not depend on any axioms
-info: StateMachineBD/Audit.lean:69:0: 'StateMachineBD.V2.Automata.DFA.language_empty_of_invariant' does not depend on any axioms
-info: StateMachineBD/Audit.lean:70:0: 'StateMachineBD.V2.Automata.DFA.isEmpty_sound' depends on axioms: [propext, Quot.sound]
-info: StateMachineBD/Audit.lean:71:0: 'StateMachineBD.V2.Automata.Conflicts.conflict_1_art7B_art142_empty_on_court' depends on axioms: [propext, Quot.sound]
-info: StateMachineBD/Audit.lean:72:0: 'StateMachineBD.V2.Automata.Conflicts.conflict_2_art7A_empty_on_court' depends on axioms: [propext, Quot.sound]
-info: StateMachineBD/Audit.lean:73:0: 'StateMachineBD.V2.Automata.Conflicts.bfs_finds_all_six_conflicts_on_gazette' depends on axioms: [propext]
-info: StateMachineBD/Audit.lean:74:0: 'StateMachineBD.V2.july_charter_four_conflicts_empty' depends on axioms: [propext, Quot.sound]
+info: StateMachineBD/Audit.lean:66:0: 'StateMachineBD.V2.Cases.TaxCliff.repaired_tax_monotonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StateMachineBD/Audit.lean:67:0: 'StateMachineBD.V2.Cases.OfficialPrintDrift.nine_judicial_overrides_2026' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:68:0: 'StateMachineBD.V2.Cases.OfficialPrintDrift.thirteen_typo_drifts_2026' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:69:0: 'StateMachineBD.V2.Cases.OfficialPrintDrift.twentytwo_provisions_drift_2026' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:70:0: 'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p1_beneficient' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:71:0: 'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p4_7A_alleged' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:72:0: 'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p34_78_member' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:73:0: 'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p46_102_whereon' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:74:0: 'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p71_fn9_formar' does not depend on any axioms
+info: StateMachineBD/Audit.lean:75:0: 'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p72_fn36_zero_of' does not depend on any axioms
+info: StateMachineBD/Audit.lean:76:0: 'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p73_fn67_commissoners' does not depend on any axioms
+info: StateMachineBD/Audit.lean:77:0: 'StateMachineBD.V2.Cases.OfficialPrintDrift.art7A_3_bengali_says_guilty_not_alleged' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:80:0: 'StateMachineBD.V2.Automata.DFA.product_accepts' does not depend on any axioms
+info: StateMachineBD/Audit.lean:81:0: 'StateMachineBD.V2.Automata.DFA.language_empty_of_invariant' does not depend on any axioms
+info: StateMachineBD/Audit.lean:82:0: 'StateMachineBD.V2.Automata.DFA.isEmpty_sound' depends on axioms: [propext, Quot.sound]
+info: StateMachineBD/Audit.lean:83:0: 'StateMachineBD.V2.Automata.Conflicts.conflict_1_art7B_art142_empty_on_court' depends on axioms: [propext, Quot.sound]
+info: StateMachineBD/Audit.lean:84:0: 'StateMachineBD.V2.Automata.Conflicts.conflict_2_art7A_empty_on_court' depends on axioms: [propext, Quot.sound]
+info: StateMachineBD/Audit.lean:85:0: 'StateMachineBD.V2.Automata.Conflicts.bfs_finds_all_six_conflicts_on_gazette' depends on axioms: [propext]
+info: StateMachineBD/Audit.lean:86:0: 'StateMachineBD.V2.july_charter_four_conflicts_empty' depends on axioms: [propext, Quot.sound]
 Build completed successfully (93 jobs).

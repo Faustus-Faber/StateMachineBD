@@ -70,20 +70,22 @@ export default function ProofVaultPage({
       />
 
       <ReaderGuide
-        title="How to read the 128-Config Patch Matrix, CUDA survival chart, and axiom audit"
+        title="How to read the Patch Matrix, CUDA survival chart, reconciled counts, and model boundaries"
         leanFile="StateMachineBD/Theorems.lean"
         onOpenLean={onOpenLean}
       >
-        <strong>1. Patch Matrix:</strong> Toggle any of the 7 constitutional safeguards on or off —
-        Z3 SMT immediately tells you whether a sitting government can still execute a 100%-legal
-        authoritarian capture, and prints the exact shortest sequence of lawful steps if vulnerable.{' '}
-        <strong>2. GPU Fuzzing Chart:</strong> Each bar shows what percentage of 2.1 million
-        simulated 10-year timelines survived without falling to legal capture (notice{' '}
-        <code>1975</code> &amp; <code>2014</code> fail over half the time, while{' '}
-        <code>2026_HARD</code> hits 100.0% survival).{' '}
-        <strong>3. Axiom Log:</strong> Proves every Lean theorem uses strictly standard mathematics
-        (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>) with zero
-        hidden shortcuts.
+        <strong>1. Patch Matrix:</strong> Toggle any of the 7 safeguards to query Z3 SMT across all
+        128 configurations relative to our executive-concentration threat model.{' '}
+        <strong>2. GPU Simulation Boundary:</strong> The CUDA chart shows what fraction of 2.1M
+        randomized timelines per era avoided the modeled capture state inside our 64-byte legal
+        transition alphabet — <code>100.00% survival / 0.00% capture</code> on{' '}
+        <code>2026_HARD</code> proves zero reachable bad states <em>within that formal model</em>,
+        not immunity against extra-constitutional coups or non-legal coercion.{' '}
+        <strong>3. Reconciled Corpus Accounting:</strong> <code>153 base + 14 lettered = 167 Act 367 articles</code>{' '}
+        + <code>1 Preamble</code> + <code>5 revived Ch. IIA (58A–58E)</code> ={' '}
+        <strong>173 dual-track provisions</strong> (<code>172</code> active on ≥1 track;{' '}
+        <strong>106 official PDF footnotes</strong> verified identically in{' '}
+        <code>parity_certificate.json</code>).
       </ReaderGuide>
 
       {/* 128-Config Z3 Patch Matrix */}
@@ -173,37 +175,45 @@ export default function ProofVaultPage({
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
         <div className="xl:col-span-2">
           <FolioRule
-            title="RTX 4060 Ti Ada (sm_89) — 8-Era survival vs. legal capture"
+            title="RTX 4060 Ti Ada (sm_89) — 8-Era modeled legal-transition survival"
             right={<ArchivalTag tone="green">{cudaRate.toFixed(2)}B steps/sec</ArchivalTag>}
           >
-            <div className="border border-[#141413] bg-[#FFFEFA] p-4 h-72">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={cudaEras} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5DFD3" />
-                  <XAxis
-                    dataKey="era"
-                    interval={0}
-                    tick={{ fill: '#141413', fontSize: 10.5, fontFamily: 'IBM Plex Mono' }}
-                  />
-                  <YAxis
-                    domain={[0, 100]}
-                    unit="%"
-                    tick={{ fill: '#4E4B44', fontSize: 10.5, fontFamily: 'IBM Plex Mono' }}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#FFFEFA',
-                      borderColor: '#141413',
-                      borderRadius: 2,
-                      fontSize: 12,
-                      fontFamily: 'IBM Plex Mono',
-                    }}
-                  />
-                  <Legend wrapperStyle={{ fontSize: 12, fontFamily: 'IBM Plex Sans' }} />
-                  <Bar dataKey="survival" name="Republic survival %" fill="#006A4E" />
-                  <Bar dataKey="capture" name="Legal coup capture %" fill="#B91C1C" />
-                </BarChart>
-              </ResponsiveContainer>
+            <div className="border border-[#141413] bg-[#FFFEFA] p-4 space-y-2">
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={cudaEras} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E5DFD3" />
+                    <XAxis
+                      dataKey="era"
+                      interval={0}
+                      tick={{ fill: '#141413', fontSize: 10.5, fontFamily: 'IBM Plex Mono' }}
+                    />
+                    <YAxis
+                      domain={[0, 100]}
+                      unit="%"
+                      tick={{ fill: '#4E4B44', fontSize: 10.5, fontFamily: 'IBM Plex Mono' }}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: '#FFFEFA',
+                        borderColor: '#141413',
+                        borderRadius: 2,
+                        fontSize: 12,
+                        fontFamily: 'IBM Plex Mono',
+                      }}
+                    />
+                    <Legend wrapperStyle={{ fontSize: 12, fontFamily: 'IBM Plex Sans' }} />
+                    <Bar dataKey="survival" name="Modeled survival %" fill="#006A4E" />
+                    <Bar dataKey="capture" name="Modeled capture %" fill="#B91C1C" />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="border-t border-[#D8D1C4] pt-2 font-mono text-[10.5px] text-[#726D62] leading-relaxed">
+                <strong>Scope note:</strong> Percentages reflect reachability strictly within the
+                encoded 64-byte constitutional transition alphabet (16.78M timelines). A 0% capture
+                rate proves no bad state is reachable via those modeled transitions — it does not
+                claim real-world immunity against extra-constitutional subversion.
+              </div>
             </div>
           </FolioRule>
         </div>

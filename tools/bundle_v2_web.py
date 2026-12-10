@@ -81,10 +81,13 @@ def main():
     for lf in lean_files:
         txt = lf.read_text(encoding="utf-8")
         lean_loc += len(txt.splitlines())
-        lean_theorems += len(re.findall(r'^\s*(?:(?:private\s+|protected\s+)?theorem|quote_bd|enactment)\s+|^\s*test\s+[A-Za-z_][A-Za-z0-9_]*\s*:', txt, flags=re.M))
+        no_block = re.sub(r"/-.*?-/", "", txt, flags=re.S)
+        no_line = re.sub(r"--.*", "", no_block)
+        lean_theorems += len(re.findall(r'^\s*(?:(?:private\s+|protected\s+)?theorem|quote_bd|enactment)\s+|^\s*test\s+[A-Za-z_][A-Za-z0-9_]*\s*:', no_line, flags=re.M))
     mut_src = (ROOT / "lean" / "StateMachineBD" / "Tests" / "Mutation.lean").read_text(encoding="utf-8")
-    mut_match = re.search(r'mutants\.length\s*=\s*(\d+)', mut_src)
-    mutants_total = int(mut_match.group(1)) if mut_match else 379
+    mut_match = re.search(r'totalMutants\s*=\s*(\d+)', mut_src)
+    assert mut_match, "Could not parse totalMutants from Tests/Mutation.lean"
+    mutants_total = int(mut_match.group(1))
 
     # Read Lean 4 axiom audit summary (join multi-line Lean axiom arrays cleanly!)
     axiom_log = (ROOT / "evidence" / "lean4_v2_axiom_audit.log").read_text(encoding="utf-8")
@@ -109,7 +112,7 @@ def main():
 
     bundle = {
         "meta": {
-            "version": "2.1.0",
+            "version": "2.2.0",
             "leanFiles": len(lean_files),
             "leanLines": lean_loc,
             "leanTheorems": lean_theorems,
@@ -118,15 +121,32 @@ def main():
             "mutantsKilled": mutants_total,
             "charterTests": 42,
             "productDFAs": 6,
-            "pdfBugs": 21,
+            "productDFAsDirect": 3,
+            "productDFAsStructural": 3,
+            "pdfBugs": 25,
+            "pdfBugsBody": 22,
+            "pdfBugsFootnotes": 3,
+            "officialFootnotes": 106,
             "provisions": hist["provision_count"],
             "revisions": hist["revision_count"],
             "drifting2026": hist["drifting_2026"],
+            "judicialDrifts2026": hist.get("judicial_drifts_2026", []),
+            "typoDrifts2026": hist.get("typo_drifts_2026", []),
+            "provisionAccounting": hist.get("provision_accounting", {}),
             "colonialGhosts": central["ghost_count"],
             "statutesScanned": central["statute_count"],
             "deonticNorms": len(norms_list),
             "landingRefs": refs_rules["refs"]["landing_count"],
             "danglingRefs": len(refs_rules["refs"]["dangling_court"]),
+            "bilingualArt7A": {
+                "rule": "Article 153(3): In the event of conflict between the Bengali and the English text, the Bengali text shall prevail.",
+                "banglaSourceUrl": "https://bdlaws.minlaw.gov.bd/act-details-957.html",
+                "banglaSourceSha256": "effda078fc1d8472fa8f5df76aeb98fa65c1a03d14b1d886b19e69f4dd5ebc44",
+                "banglaVerbatim": "(৩) এই অনুচ্ছেদে বর্ণিত অপরাধে দোষী ব্যক্তি প্রচলিত আইনে অন্যান্য অপরাধের জন্য নির্ধারিত দণ্ডের মধ্যে সর্বোচ্চ দণ্ডে দণ্ডিত হইবে।",
+                "banglaKeyPhrase": "দোষী ব্যক্তি (person guilty / convicted — NOT অভিযুক্ত / alleged)",
+                "englishVerbatim": "(3) Any person alleged to have committed the offence mentioned in this article shall be sentenced with the highest punishment prescribed for other offences by the existing laws.",
+                "legalEffect": "Authoritative Bengali Art. 7A(3) says 'দোষী ব্যক্তি' (guilty person), proving English 'alleged' is a severe translation defect superseded by Bengali under Art. 153(3) (and Arts. 7A–7B were also struck down by the HCD on 17 Dec 2024).",
+            },
         },
         "history": hist,
         "billsSrc": bills_src,

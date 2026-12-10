@@ -334,8 +334,12 @@ def extract_full_constitution() -> dict[str, Any]:
         else:
             pc["active"] += 1
 
-    # 5. Count footnotes
-    footnote_count = len(re.findall(r"(?:^|\s)\d{1,3}\s+(?:Substituted|Inserted|Omitted|The words|Clause|Article|Proviso)", footnotes_raw))
+    # 5. Count ALL official footnotes directly from the complete <li class="footnoteList"> list (exact match to 106 PDF footnotes!)
+    idx_fn_html = raw.find("footnoteListAll")
+    if idx_fn_html != -1:
+        footnote_count = len(re.findall(r'<li class="footnoteList">', raw[idx_fn_html:]))
+    else:
+        footnote_count = len(re.findall(r"(?:^|\s)\d{1,3}\s+(?:Substituted|Inserted|Omitted|The words|Clause|Article|Proviso)", footnotes_raw))
 
     corpus = {
         "source": "Laws of Bangladesh — Act 367 (https://bdlaws.minlaw.gov.bd/act-details-367.html)",
@@ -375,7 +379,11 @@ def extract_full_constitution() -> dict[str, Any]:
         "art153_bilingual_note": {
             "article": "153(3)",
             "rule": "In the event of conflict between the Bengali and the English text, the Bengali text shall prevail.",
-            "bdlaws_finding": "Official bdlaws.minlaw.gov.bd Act 957 (Bengali Constitution) is still served in non-Unicode legacy Bijoy/ASCII font encoding (0 Unicode U+0980-U+09FF codepoints in raw HTML), creating a machine-readability barrier for automated Art. 153(3) statutory verification.",
+            "bdlaws_source": "https://bdlaws.minlaw.gov.bd/act-details-957.html",
+            "bdlaws_act957_sha256": "effda078fc1d8472fa8f5df76aeb98fa65c1a03d14b1d886b19e69f4dd5ebc44",
+            "art7A_3_bangla_verbatim": "(৩) এই অনুচ্ছেদে বর্ণিত অপরাধে দোষী ব্যক্তি প্রচলিত আইনে অন্যান্য অপরাধের জন্য নির্ধারিত দণ্ডের মধ্যে সর্বোচ্চ দণ্ডে দণ্ডিত হইবে।",
+            "art7A_3_english_verbatim": "(3) Any person alleged to have committed the offence mentioned in this article shall be sentenced with the highest punishment prescribed for other offences by the existing laws.",
+            "bdlaws_finding": "Decoded from official bdlaws Act 957 (UTF-16BE): authoritative Bengali Art. 7A(3) reads 'দোষী ব্যক্তি' (guilty/convicted person), NOT 'অভিযুক্ত ব্যক্তি' (alleged). Under Art. 153(3), the authoritative Bengali text prevails over the English portal's 'alleged' translation defect.",
         },
     }
 

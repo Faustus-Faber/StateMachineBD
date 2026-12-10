@@ -17,7 +17,7 @@ const MILESTONES: Array<[number, string, string]> = [
   [19960328, '1996-03-28', '13th Amendment (Chapter IIA Caretaker Govt)'],
   [20040517, '2004-05-17', '14th Amendment (45 Women Seats, Judge Age 67)'],
   [20110703, '2011-07-03', '15th Amendment (Caretaker & Referendum Omitted; 7A/7B)'],
-  [20110704, '2011-07-04', 'Official bdlaws Portal & PDF Typos Enter Print'],
+  [20110704, '2011-07-04', 'Official bdlaws Portal & PDF Print Typos Enter Print'],
   [20140922, '2014-09-22', '16th Amendment (Parliamentary Judicial Removal)'],
   [20180729, '2018-07-29', '17th Amendment (25-Year Women Seats to 2044)'],
   [20241020, '2024-10-20', 'Appellate Division Voided 16th Amend (SJC Revived)'],
@@ -72,6 +72,8 @@ function highlightDiffWords(
   });
 }
 
+type DriftFilter = 'all' | 'judicial' | 'typo' | 'anyDrift';
+
 export default function DualTrackClothPage({
   data,
   onOpenLean,
@@ -81,57 +83,60 @@ export default function DualTrackClothPage({
 }) {
   const [milestoneIdx, setMilestoneIdx] = useState(MILESTONES.length - 1);
   const [track, setTrack] = useState<'courtInForce' | 'gazette'>('courtInForce');
-  const [onlyDrift, setOnlyDrift] = useState(false);
+  const [driftFilter, setDriftFilter] = useState<DriftFilter>('all');
   const [search, setSearch] = useState('');
   const [selectedId, setSelectedId] = useState('96');
 
   const [day, dateIso, milestoneDesc] = MILESTONES[milestoneIdx];
 
+  const evaluated = useMemo(() => {
+    return data.history.provisions.map((p) => {
+      const g = E.replayProvision(p, 'gazette', day);
+      const c = E.replayProvision(p, 'courtInForce', day);
+      const cur = track === 'gazette' ? g : c;
+      const drifts = g !== c;
+      const activeRevs = p.revisions.filter((r) => r.day <= day);
+      const hasCourt = activeRevs.some((r) => r.auth.kind === 'supremeCourt');
+      const isJudicialDrift = drifts && hasCourt;
+      const isTypoDrift = drifts && !hasCourt;
+      let status: 'absent' | 'judicialDrift' | 'typoDrift' | 'court' | 'amend' | 'orig' = 'orig';
+      if (cur === null && !drifts) status = 'absent';
+      else if (isJudicialDrift) status = 'judicialDrift';
+      else if (isTypoDrift) status = 'typoDrift';
+      else if (hasCourt) status = 'court';
+      else if (activeRevs.length > 0) status = 'amend';
+      return { p, g, c, drifts, isJudicialDrift, isTypoDrift, status };
+    });
+  }, [data, day, track]);
+
+  const judicialCountNow = useMemo(
+    () => evaluated.filter((x) => x.isJudicialDrift).length,
+    [evaluated]
+  );
+  const typoCountNow = useMemo(() => evaluated.filter((x) => x.isTypoDrift).length, [evaluated]);
+  const totalDriftNow = judicialCountNow + typoCountNow;
+
   const tiles = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return data.history.provisions
-      .map((p) => {
-        const g = E.replayProvision(p, 'gazette', day);
-        const c = E.replayProvision(p, 'courtInForce', day);
-        const cur = track === 'gazette' ? g : c;
-        const drifts = g !== c;
-        const activeRevs = p.revisions.filter((r) => r.day <= day);
-        const hasCourt = activeRevs.some((r) => r.auth.kind === 'supremeCourt');
-        let status: 'absent' | 'drift' | 'court' | 'amend' | 'orig' = 'orig';
-        if (cur === null && !drifts) status = 'absent';
-        else if (drifts) status = 'drift';
-        else if (hasCourt) status = 'court';
-        else if (activeRevs.length > 0) status = 'amend';
-        return { p, drifts, status };
-      })
-      .filter(({ p, drifts }) => {
-        if (onlyDrift && !drifts) return false;
-        if (!q) return true;
-        return p.id.toLowerCase().includes(q) || p.title.toLowerCase().includes(q);
-      });
-  }, [data, day, track, onlyDrift, search]);
-
-  const driftCountNow = useMemo(
-    () =>
-      data.history.provisions.filter(
-        (p) => E.replayProvision(p, 'gazette', day) !== E.replayProvision(p, 'courtInForce', day)
-      ).length,
-    [data, day]
-  );
+    return evaluated.filter(({ p, drifts, isJudicialDrift, isTypoDrift }) => {
+      if (driftFilter === 'judicial' && !isJudicialDrift) return false;
+      if (driftFilter === 'typo' && !isTypoDrift) return false;
+      if (driftFilter === 'anyDrift' && !drifts) return false;
+      if (!q) return true;
+      return p.id.toLowerCase().includes(q) || p.title.toLowerCase().includes(q);
+    });
+  }, [evaluated, driftFilter, search]);
 
   const selected = useMemo(() => {
-    const p =
-      data.history.provisions.find((x) => x.id === selectedId) || data.history.provisions[0];
-    const g = E.replayProvision(p, 'gazette', day);
-    const c = E.replayProvision(p, 'courtInForce', day);
-    return { p, g, c, drifts: g !== c };
-  }, [data, selectedId, day]);
+    return evaluated.find((x) => x.p.id === selectedId) || evaluated[0];
+  }, [evaluated, selectedId]);
 
   const tileCls: Record<string, string> = {
     orig: 'bg-[#FFFEFA] text-[#141413] border-[#D8D1C4] hover:border-[#141413]',
     amend: 'bg-[#EFEAE0] text-[#141413] border-[#B6AC9B] hover:border-[#141413]',
     court: 'bg-[#E6F3EE] text-[#00573F] border-[#006A4E]/60 hover:border-[#006A4E]',
-    drift: 'bg-[#FBEAEA] text-[#991B1B] border-[#B91C1C]/70 hover:border-[#B91C1C]',
+    judicialDrift: 'bg-[#FBEAEA] text-[#991B1B] border-[#B91C1C]/80 hover:border-[#B91C1C]',
+    typoDrift: 'bg-[#FBF3E4] text-[#7A440B] border-[#8C4F0E]/75 hover:border-[#8C4F0E]',
     absent: 'bg-[#F7F4EC] text-[#A29B8E] border-dashed border-[#D8D1C4] hover:border-[#726D62]',
   };
 
@@ -139,36 +144,43 @@ export default function DualTrackClothPage({
     <div className="space-y-8">
       <FolioHeader
         folioNumber="03"
-        sectionLabel="Const/*.lean · 173 Provisions · 89 Dated Revisions"
+        sectionLabel={`Const/*.lean · 173 Provisions · ${data.meta.revisions} Dated Revisions`}
         title="Dual-Track Constitutional Cloth (1972 → 2026)"
-        summary="Scrub across 54 years of constitutional history. Every provision replays simultaneously on official Ministry of Law portal text (gazette) and living Supreme Court jurisprudence (courtInForce), exposing all 22 live divergences verbatim."
+        summary="Scrub across 54 years of constitutional history. Every provision replays simultaneously on official Ministry of Law portal text (gazette) and living Supreme Court jurisprudence (courtInForce), strictly separating substantive judicial overrides (crimson) from pure print/typographical drifts (ochre)."
         meta={
           <>
             <ArchivalTag tone="ink">{dateIso}</ArchivalTag>
-            <ArchivalTag tone={driftCountNow > 0 ? 'red' : 'green'}>
-              {driftCountNow} drifting provisions
+            <ArchivalTag tone={judicialCountNow > 0 ? 'red' : 'green'}>
+              {judicialCountNow} judicial overrides
+            </ArchivalTag>
+            <ArchivalTag tone={typoCountNow > 0 ? 'ochre' : 'green'}>
+              {typoCountNow} print typos
             </ArchivalTag>
           </>
         }
       />
 
       <ReaderGuide
-        title="Why Bangladesh needs two tracks — and what the red tiles show"
-        leanFile="StateMachineBD/Cases/OfficialPrintDrift.lean"
+        title="Separating 9 operative Supreme Court overrides from 13 print typos — and reconciling all 173 provisions"
+        leanFile="StateMachineBD/Const.lean"
         onOpenLean={onOpenLean}
       >
-        When the Supreme Court of Bangladesh strikes down a constitutional amendment (like the 16th
-        Amendment on 20 Oct 2024 or the 15th Amendment&apos;s abolition of the Caretaker Government
-        on 20 Nov 2025), the older law automatically revives in binding jurisprudence — even if the
-        Ministry of Law&apos;s official website (<code>bdlaws.minlaw.gov.bd</code>) has not been
-        updated yet. <strong>Red tiles</strong> show all 22 articles where the official government
-        portal still prints struck-down text or typos instead of living law. Drag the slider back to
-        1972 to watch every amendment unfold.
+        Lean 4&apos;s kernel theorem <code>drift_partition_exact</code> partitions the 22 diverging
+        provisions without conflation: <strong>9 crimson tiles</strong> (<code>7A, 7B, 58A–58E, 96, 142</code>)
+        are genuine judicial overrides where binding Supreme Court verdicts supersede{' '}
+        <code>bdlaws.minlaw.gov.bd</code>, whereas <strong>13 ochre tiles</strong> (
+        <code>PRE, 6, 19, 50, 59, 66, 67, 74, 78, 99, 102, 141A, 153</code>) diverge solely due to
+        verbatim portal/PDF printing errors.{' '}
+        <strong>Reconciled corpus count:</strong> <code>153 base + 14 lettered = 167 Act 367 articles</code>{' '}
+        + <code>1 Preamble</code> + <code>5 revived Ch. IIA</code> = <strong>173</strong>{' '}
+        (<code>167</code> active on <code>gazette</code>, <code>170</code> active on{' '}
+        <code>courtInForce</code>, <code>172</code> active on ≥1 track; only <code>Art. 92A</code>{' '}
+        omitted on both).
       </ReaderGuide>
 
       {/* Timeline & Tapestry Plate */}
       <div className="border border-[#141413] bg-[#FFFEFA] p-5 space-y-5">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#D8D1C4]">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 border-b border-[#D8D1C4]">
           <div>
             <div className="font-mono text-xs text-[#006A4E] font-semibold">{dateIso}</div>
             <div className="font-editorial text-xl font-semibold text-[#141413] mt-0.5">
@@ -186,16 +198,32 @@ export default function DualTrackClothPage({
               <option value="gazette">View: Official bdlaws Portal</option>
             </select>
 
-            <button
-              onClick={() => setOnlyDrift((v) => !v)}
-              className={`border px-3 py-1.5 text-xs font-mono font-semibold rounded-[2px] cursor-pointer transition-colors ${
-                onlyDrift
-                  ? 'bg-[#B91C1C] text-[#FFFEFA] border-[#B91C1C]'
-                  : 'bg-[#FFFEFA] text-[#991B1B] border-[#B91C1C] hover:bg-[#FBEAEA]'
-              }`}
-            >
-              {onlyDrift ? 'Show all 173 provisions' : `Filter ${driftCountNow} drifting only`}
-            </button>
+            <div className="inline-flex border border-[#141413] bg-[#FFFEFA] rounded-[2px] overflow-hidden">
+              {(
+                [
+                  { id: 'all', lbl: 'All 173' },
+                  { id: 'judicial', lbl: `${judicialCountNow} Judicial` },
+                  { id: 'typo', lbl: `${typoCountNow} Typos` },
+                  { id: 'anyDrift', lbl: `All ${totalDriftNow} Drifts` },
+                ] as const
+              ).map((btn) => (
+                <button
+                  key={btn.id}
+                  onClick={() => setDriftFilter(btn.id)}
+                  className={`px-2.5 py-1.5 text-xs font-mono cursor-pointer transition-colors ${
+                    driftFilter === btn.id
+                      ? btn.id === 'judicial'
+                        ? 'bg-[#B91C1C] text-[#FFFEFA] font-semibold'
+                        : btn.id === 'typo'
+                          ? 'bg-[#8C4F0E] text-[#FFFEFA] font-semibold'
+                          : 'bg-[#141413] text-[#FFFEFA] font-semibold'
+                      : 'text-[#4E4B44] hover:bg-[#EFEAE0]'
+                  }`}
+                >
+                  {btn.lbl}
+                </button>
+              ))}
+            </div>
 
             <div className="relative">
               <Icon
@@ -206,7 +234,7 @@ export default function DualTrackClothPage({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Art. # or title…"
-                className="border border-[#D8D1C4] focus:border-[#141413] bg-[#F7F4EC] pl-8 pr-3 py-1.5 text-xs font-mono text-[#141413] w-44 rounded-[2px] focus:outline-none"
+                className="border border-[#D8D1C4] focus:border-[#141413] bg-[#F7F4EC] pl-8 pr-3 py-1.5 text-xs font-mono text-[#141413] w-40 rounded-[2px] focus:outline-none"
               />
             </div>
           </div>
@@ -233,7 +261,7 @@ export default function DualTrackClothPage({
           </div>
         </div>
 
-        {/* Swatch Key */}
+        {/* Swatch Key (distinct crimson Judicial Override vs ochre Print Typo) */}
         <div className="flex flex-wrap gap-4 text-[11px] font-mono text-[#4E4B44]">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-3 w-3 bg-[#FFFEFA] border border-[#D8D1C4]" /> 1972 Original
@@ -242,10 +270,10 @@ export default function DualTrackClothPage({
             <span className="h-3 w-3 bg-[#EFEAE0] border border-[#B6AC9B]" /> Amended by Parliament
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-3 w-3 bg-[#E6F3EE] border border-[#006A4E]" /> Revived by Supreme Court
+            <span className="h-3 w-3 bg-[#FBEAEA] border border-[#B91C1C]" /> Judicial Override Drift ({judicialCountNow})
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-3 w-3 bg-[#FBEAEA] border border-[#B91C1C]" /> Portal ≠ Court Drift
+            <span className="h-3 w-3 bg-[#FBF3E4] border border-[#8C4F0E]" /> Portal Print Typo Only ({typoCountNow})
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-3 w-3 bg-[#F7F4EC] border border-dashed border-[#A29B8E]" /> Absent / Omitted
@@ -279,8 +307,16 @@ export default function DualTrackClothPage({
         } — ${selected.p.title}`}
         right={
           <>
-            <ArchivalTag tone={selected.drifts ? 'red' : 'green'}>
-              {selected.drifts ? `Drift detected on ${dateIso}` : `Byte-identical on ${dateIso}`}
+            <ArchivalTag
+              tone={
+                selected.isJudicialDrift ? 'red' : selected.isTypoDrift ? 'ochre' : 'green'
+              }
+            >
+              {selected.isJudicialDrift
+                ? `Substantive Judicial Override (${dateIso})`
+                : selected.isTypoDrift
+                  ? `Print / Typo Drift Only (${dateIso})`
+                  : `Byte-identical on ${dateIso}`}
             </ArchivalTag>
             <ArchivalTag tone="muted">{selected.p.revisions.length} revisions</ArchivalTag>
           </>
@@ -307,7 +343,9 @@ export default function DualTrackClothPage({
                 Track B · Official bdlaws.minlaw.gov.bd Portal (gazette)
               </span>
               {selected.drifts && (
-                <span className="font-mono text-[10.5px] text-[#B91C1C]">red = portal drift/bug</span>
+                <span className="font-mono text-[10.5px] text-[#B91C1C]">
+                  red = {selected.isJudicialDrift ? 'superseded text' : 'portal print typo'}
+                </span>
               )}
             </div>
             <div className="font-editorial text-[16px] leading-[1.7] text-[#141413] max-h-80 overflow-y-auto whitespace-pre-wrap">
@@ -342,7 +380,7 @@ export default function DualTrackClothPage({
                         r.scope === 'courtOnly'
                           ? 'green'
                           : r.scope === 'gazetteOnly'
-                            ? 'red'
+                            ? 'ochre'
                             : 'muted'
                       }
                     >

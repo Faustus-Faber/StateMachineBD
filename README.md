@@ -7,87 +7,71 @@
 </p>
 
 <p align="center">
-  <strong>Developed by <a href="https://github.com/Faustus-Faber">Farhan Zarif (@Faustus-Faber)</a></strong> · Live Demo: <a href="https://statemachinebd.vercel.app">statemachinebd.vercel.app</a>
+  <strong>Developed by <a href="https://github.com/Faustus-Faber">Farhan Zarif (@Faustus-Faber)</a></strong> · Live Studio: <a href="https://statemachinebd.vercel.app">statemachinebd.vercel.app</a>
 </p>
 
-# StateMachineBD v2.1
+# StateMachineBD v2.2 (Audit-Hardened Edition)
 
-**The entire Constitution of Bangladesh (`1972 → 2026`, including the Page 1 Supra-Preamble) as a Dual-Track Branching Formal State Machine & Synchronous Product-DFA Conflict Engine — adversarially verified across 5 independent engines: Lean 4.36, Z3 SMT, TLA+ TLC, Bare-Metal NVIDIA Ada (`sm_89`) CUDA, and an independent 100%-parity JavaScript Bill & Automata Engine.**
+**The entire Constitution of Bangladesh (`1972 → 2026`, including the Page 1 Supra-Preamble, all 106 official PDF footnotes, and an Article 153(3) bilingual cross-check against official Bengali Act 957) as a Dual-Track Branching Formal State Machine & Two-Tier Synchronous Product-DFA Engine — independently verified across 5 engines: Lean 4.36, Z3 SMT, TLA+ TLC, Bare-Metal NVIDIA Ada (`sm_89`) CUDA, and an audited JavaScript compiler.**
 
-> **Zero `sorry` · Zero `admit` · Zero `native_decide` · Zero Mathlib · 100% Mutation Kill Rate (`379/379`) · 46 Lean Files (`7,742` lines) · `299` Kernel Theorems · `6` Product DFAs (`#conflicts`) · `49` Audited Master Theorems · `80/80` 4-Engine Parity · `181/181` Spoiled Bills Refused · `44.9B` GPU Steps/sec on RTX 4060 Ti**
+> **Zero `sorry` · Zero `admit` · Zero `native_decide` · Zero Mathlib · 100% Mutation Kill Rate (`384/384`) · 46 Lean Files (`7,898` LOC) · `310` Kernel Theorems (`193` explicit + `117` macro-elaborated) · `61` Axiom-Audited Master Theorems · `6` Product DFAs (`3` Tier-I Direct + `3` Tier-II Structural) · `9` Judicial Overrides + `13` Print Typos · `25` Verbatim PDF Bugs (`22` Body + `3` Footnotes) · `80/80` 4-Engine Parity · `181/181` Spoiled Bills Refused · `~45B` GPU Steps/sec on RTX 4060 Ti**
 
 ---
 
-## Why This Exists (And Why It Goes Beyond Single-Track Legal Formalization)
+## Reconciled Corpus Accounting (Zero Cross-Tab Drift)
 
-Constitutions are not static books — they are **adversarial multi-actor state machines** whose bugs stay hidden until someone exploits them to lawfully capture a republic.
+Every count across all 9 interactive folios, Lean proofs, and signed JSON certificates reconciles identically:
 
-**StateMachineBD v2.1** combines full verbatim byte-level legal formalization, **Formal Automata Theory (Synchronous Product DFAs)**, and **adversarial protocol verification** built specifically for Bangladesh's unique constitutional architecture (16 December 1972 → 17 Amendments → 6 Supreme Court strike-downs/revivals → the 2025–2026 July National Charter):
-
-| Capability | StateMachineBD v2.1 |
-|---|---|
-| **Synchronous Product-DFA Conflict Engine (`Automata/`)** | Formalizes **Deterministic Finite Automata, Synchronous Product Automata (`DFA.product_accepts`), Constructive BFS Shortest-Witness Synthesis, and Kernel-Decidable Universal Language-Emptiness (`DFA.isEmpty_sound`: $\mathcal{L}(M) = \emptyset \implies \forall w \in \Sigma^*, M(w) = \text{false}$)** in pure Lean 4.36! Compiles live constitutional bytes into **6 text-anchored Product DFAs** and checks any proposed bill via **`#conflicts <BillName>`**! |
-| **Dual-Track Branching Replay (`1972 → 2026`)** | Replays **all 173 provisions** (including the Page 1 Supra-Preamble *Bismillah*, all 153/153 base / 167 Act 367 Articles + revived Chapter IIA Arts. `58A–58E`, `89` dated revisions) simultaneously on **`Track.gazette`** (`bdlaws.minlaw.gov.bd` / 10-12-2026 official 75-page PDF) AND **`Track.courtInForce`** (binding Supreme Court jurisprudence), with byte-level `blame` provenance & universal every-day quantification (`follows_sound`, `always_sound`). |
-| **100.00% Mutation Kill Rate (`379/379`)** | 5-way automated mutation suite (`Tests/Mutation.lean`) corrupts every dated revision (`drop`, `shift`, `typoOld`, `typoNew`, `twice` = **379 mutants**). Because `PatchOp.omit` verifies exact omitted bytes, **379 / 379 mutants are rejected (`0` survivors across both active AND omitted articles!)**. |
-| **Constitutional `bill` DSL (`#lint`, `#test`, `#cvecheck`, `#conflicts`)** | Write real Bangladesh Constitutional Amendment Bills in Lean 4; auto-proves every edit verbatim (`by decide +kernel`), runs `#lint`, **42 kernel-checked Charter tests**, **`#cvecheck`** (10 Constitutional CVEs & legal-coup reachability), AND **`#conflicts`** (6 Product DFAs with universal emptiness proofs!). |
-| **4-Engine Adversarial Stack + GPU Fuzzing** | Independently proves 10 Constitutional CVEs, constructive **3-step (`ERA_2014`)** & **5-step (`ERA_2026_DISSENT`)** 100%-legal coups, unbounded `∀ n` inductive safety (`ERA_2026_HARDENED`), a full **`2^7 = 128`** Z3 patch matrix, real Java **TLA+ TLC** traces, and **~45B steps/sec** bare-metal Ada (`sm_89`) CUDA fuzzing (**0 spills, 33 regs**) with **80/80 cross-engine parity**. |
-| **5th Verification Axis: JS/Lean Dual-Engine Parity** | Independent ES2022 browser engine (`web/engine.js`) verified by `node tools/verify_js_lean_parity.mjs` on **346 dual-track replays**, **42 Charter tests**, **all 6 Product DFAs (exact BFS shortest witnesses & emptiness)** across both tracks & all **3 real 2026 Lean Bills**, and **181/181 spoiled bills** with **0 mismatches**. |
+| Corpus Lens | Exact Count | Breakdown |
+|---|---:|---|
+| Original numbered base Articles | `153` | Articles `1–153` (100% coverage) |
+| Lettered Articles printed on `bdlaws` Act 367 | `+14` | `2A, 4A, 7A, 7B, 18A, 23A, 47A, 73A, 92A, 116A, 141A, 141B, 141C, 145A` → **`167` Act 367 article entries** (`166` active + `1` omitted `Art. 92A`) |
+| Supra-Preamble & Preamble | `+1` | Page 1 *Bismillah* + Preamble |
+| Revived Chapter IIA Caretaker Articles | `+5` | `58A–58E` (omitted on `bdlaws`, revived unanimously by Appellate Division on 20 Nov 2025) |
+| **Total Dual-Track Provisions (`Const.lean`)** | **`173`** | `167` active on `Track.gazette` · `170` active on `Track.courtInForce` · **`172` active on ≥1 track** (source of all **519 Deontic Norms**; only `Art. 92A` omitted on both tracks) |
+| **Official PDF Footnotes (pp. 71–75)** | **`106`** | Numbered `1..106`, reconciled identically in `constitution_bd_clean_v2.json` and `parity_certificate.json` |
+| **Disjoint Drift Partition (`drift_partition_exact`)** | **`9 + 13 = 22`** | **`9` substantive Supreme Court overrides** (`7A, 7B, 58A–58E, 96, 142`) + **`13` purely typographical/print drifts** (`PRE, 6, 19, 50, 59, 66, 67, 74, 78, 99, 102, 141A, 153`) |
 
 ---
 
 ## Headline Findings Proved Inside Lean 4's Trusted Kernel
 
-### 1. Six Synchronous Product-DFA Constitutional Conflicts & Universal Emptiness Proofs (`Automata/ConflictProduct.lean`)
-Every constitutional conflict is proved **directly from the verbatim UTF-8 text** via `quote_bd` + synchronous product automata $M_{A \times B} = M_A \times M_B$:
+### 1. Two-Tier Synchronous Product-DFA Engine (`Automata/ConflictProduct.lean`)
+Every automaton is compiled directly from verbatim UTF-8 constitutional bytes via `quote_bd` and explicitly separated into **Tier I (Direct Textual / Normative Collisions)** vs. **Tier II (Structural Constitutional Design Tensions & Deliberate Carve-Outs)** so legal distinctions are never flattened:
 
-| DFA ID | Constitutional Pair | Conflict Class | `bdlaws` Portal (`gazette`) | Living Law (`courtInForce`) | After `JulyCharter2026` |
+| DFA ID | Legal Tier | Constitutional Pair | `bdlaws` Portal (`gazette`) | Living Law (`courtInForce`) | After `JulyCharter2026` |
 |---|---|---|---|---|---|
-| **`DFA-01`** | `Art. 7B × Art. 142` | Symmetric Override Deadlock | **CONFLICT** (`len 2`) | **SAFE ($\mathcal{L} = \emptyset$ ∀ $w$)** | **SAFE ($\mathcal{L} = \emptyset$ ∀ $w$)** |
-| **`DFA-02`** | `Art. 7A(3) × Art. 32/35(3)` | **"Sentenced on Allegation"** Contradiction (PDF p. 4!) | **CONFLICT** (`len 2`) | **SAFE ($\mathcal{L} = \emptyset$ ∀ $w$)** | **SAFE ($\mathcal{L} = \emptyset$ ∀ $w$)** |
-| **`DFA-03`** | `Art. 141C(1) × Art. 32/35/44` | **Right-to-Life Emergency Suspension** (lacks India's 44th Amend guard!) | **CONFLICT** (`len 3`) | **CONFLICT** (`len 3`) | **SAFE ($\mathcal{L} = \emptyset$ ∀ $w$)** via Clause 8! |
-| **`DFA-04`** | `Art. 2A × Art. 12(b)` | State Religion vs. Secularism Tension (muted by `Art. 8(2)`) | **CONFLICT** (`len 1`) | **CONFLICT** (`len 1`) | Structural (`CONFLICT`) |
-| **`DFA-05`** | `Art. 55(3) × Art. 70(b)` | Cabinet Responsibility vs. Floor-Crossing Lock | **CONFLICT** (`len 2`) | **CONFLICT** (`len 2`) | **SAFE ($\mathcal{L} = \emptyset$ ∀ $w$)** via Clause 3! |
-| **`DFA-06`** | `Art. 47(3)/47A × Art. 26/44/102` | Blanket Non-Obstante Supreme Court Writ Ouster | **CONFLICT** (`len 2`) | **CONFLICT** (`len 2`) | Structural (`CONFLICT`) |
+| **`DFA-01`** | **Tier I · Direct Collision** | `Art. 7B × Art. 142` (Mutual `"Notwithstanding"` paradox) | **ACTIVE** (`len 2`) | **EMPTY ($\mathcal{L} = \emptyset$ ∀ $w$)** | **EMPTY ($\mathcal{L} = \emptyset$ ∀ $w$)** |
+| **`DFA-02`** | **Tier I · Direct Collision** | `Art. 7A(3) × Art. 32/35(3)` (English `"alleged"` sentencing defect — **superseded by Bengali Act 957 `"দোষী ব্যক্তি"` under Art. 153(3)** & HCD 2024) | **ACTIVE** (`len 2`, English text) | **EMPTY ($\mathcal{L} = \emptyset$ ∀ $w$)** | **EMPTY ($\mathcal{L} = \emptyset$ ∀ $w$)** |
+| **`DFA-03`** | **Tier I · Direct Collision** | `Art. 141C(1) × Art. 32/35/44` (Emergency Right-to-Life & Anti-Torture suspension; lacks India's 44th Amend carve-out) | **ACTIVE** (`len 3`) | **ACTIVE** (`len 3`) | **EMPTY ($\mathcal{L} = \emptyset$ ∀ $w$)** via Clause 8 |
+| **`DFA-04`** | **Tier II · Non-Justiciable Tension** | `Art. 2A × Art. 12(b) & Art. 8(2)` (State Religion vs. Secularism; Part II non-justiciable → harmonious construction) | Structural (`len 1`) | Structural (`len 1`) | Structural (`len 1`) |
+| **`DFA-05`** | **Tier II · Incentive Lock** | `Art. 55(3) × Art. 70(b)` (Collective Cabinet responsibility vs. party-whip seat vacation; institutional incentive deadlock) | Structural (`len 2`) | Structural (`len 2`) | **EMPTY ($\mathcal{L} = \emptyset$ ∀ $w$)** via Clause 3 |
+| **`DFA-06`** | **Tier II · Lex Specialis (1973)** | `Art. 47(3)/47A × Art. 26/44/102` (Deliberate First Amendment 1973 carve-out for war-crimes/genocide prosecutions) | Carve-out (`len 2`) | Carve-out (`len 2`) | Carve-out (`len 2`) |
 
-- **`bfs_finds_all_six_conflicts_on_gazette`**: Automatically synthesizes all 6 shortest conflict traces via BFS inside Lean 4's kernel.
-- **`july_charter_four_conflicts_empty`**: Universally proves **`∀ w : List ConstEvent, M.accepts w = false`** for `DFA-01`, `DFA-02`, `DFA-03`, and `DFA-05` under `JulyCharter2026`!
+### 2. Landmark Bilingual Article 153(3) Discovery & 25 Verbatim PDF Bugs (`Cases/OfficialPrintDrift.lean`)
+- **Bilingual Art. 153(3) Proof (`art7A_3_bengali_says_guilty_not_alleged`)**: Under **Article 153(3)**, *"in the event of conflict between the Bengali and the English text, the Bengali text shall prevail."* Decoding the official authoritative Bengali Constitution directly from [`bdlaws.minlaw.gov.bd/act-details-957.html`](https://bdlaws.minlaw.gov.bd/act-details-957.html) (SHA-256 `effda078fc1d8472fa8f5df76aeb98fa65c1a03d14b1d886b19e69f4dd5ebc44`) proves that authoritative Bengali **অনুচ্ছেদ ৭ক(৩)** reads **`"দোষী ব্যক্তি"`** (*guilty / convicted person*), NOT `"অভিযুক্ত"` (*alleged*). Thus the official English PDF's `"Any person alleged to have committed ... shall be sentenced"` (p. 4) is a severe English translation defect legally superseded by the authoritative Bengali text (independently of the HCD striking down Arts. 7A–7B on 17 Dec 2024).
+- **Disjoint Drift Partition (`drift_partition_exact`)**: Proves **9 substantive judicial-override drifts** (`7A, 7B, 58A–58E, 96, 142`) and **13 purely typographical/print drifts** (`PRE, 6, 19, 50, 59, 66, 67, 74, 78, 99, 102, 141A, 153`) with zero overlap.
+- **25 Verbatim Official PDF Defects (Zero Normalization Artifacts)**:
+  - **22 Enacted-Body Defects**: p. 1 `"the Beneficient"` · p. 3 `"Bangladeshies"` · p. 3 `"any of its article ;"` · p. 4 `"Any person alleged ... shall be sentenced"` · p. 7 `"(3)The State Shall"` · p. 18 `"five years form the date"` · p. 24 `"Everybody such as is referred"` · p. 27 `"not to be disqualified its holder"` · p. 28 `"(a) if fails,"` · p. 31 `"(b) it he"` & `"(d) it he"` · **p. 34 Art. 78(5) `"committees and member may be determined"`** · p. 45 Art. 99 `"offece of profit"`, `"Jugde"`, `"rermoval therefrom"` · pp. 45–46 Art. 102 `"in connec-tion with"`, `"the forgoing clauses"`, **`"(4) Whereon an application made"`**, `"has heen given"`, `"sub-caluse (b)"` · p. 61 Art. 141A(2)(c) **`"occurs first.]."`** (stray duplicate period across closing editorial bracket) · p. 70 Art. 153(3) `"accordance which clause (2)"`.
+  - **3 Official Footnote Defects (pp. 71–73 of the 106 Footnotes)**: **fn. 9** `"formar article 6"` · **fn. 36** `"Act No 29 0f 2018"` (digit zero `0` in `0f`) · **fn. 67** `"Election Commissoners"`.
+  - *(Note: Raw PDF p. 31 prints `Art. 73A(2)` as `"Prime Minister, [* * *], Minister of State"` — normalized cleanly and explicitly excluded from the bug count.)*
 
-### 2. 22 Live Portal Drifts & 21 Verbatim Official PDF Bugs (`Cases/OfficialPrintDrift.lean`)
-Replaying 1972 → 2026 against the **75-page official Ministry of Law PDF (printed 10/12/2026)** proves **22 provisions diverge on 16 December 2026**:
-- **9 Judicial-Override Drifts** unreflected on `bdlaws.minlaw.gov.bd`:
-  - **`Art. 96` (p. 44)**: Still prints struck-down **16th Amendment (2014)** instead of the Oct 20, 2024 Appellate Division-revived **Supreme Judicial Council**.
-  - **`Arts. 58A–58E` (p. 23)**: Still prints `[OMITTED]` despite the Nov 20, 2025 unanimous Appellate Division revival of **Chapter IIA (Non-Party Caretaker Government)**.
-  - **`Arts. 7A, 7B, 142` (pp. 3–4, 62)**: Still prints `Art. 7A/7B` and omits the referendum clause after the Dec 17, 2024 High Court Division verdict.
-- **21 Verbatim Official PDF Printing & Drafting Bugs** proved byte-for-byte via `quote_bd`:
-  - **Substantive Drafting Bug (p. 4, `Art. 7A(3)`)**: Literally commands **`"Any person alleged to have committed the offence mentioned in this article shall be sentenced with the highest punishment"`** (sentencing upon *allegation*, not conviction!).
-  - **20 Official Print/Grammar Defects**: `p. 1 Supra-Preamble "Beneficient"` · `p. 3 Art. 6(2) "Bangladeshies"` · `p. 3 Art. 7A "any of its article ;"` · `p. 7 Art. 19 "(3)The State Shall"` · `p. 18 Art. 50 "five years form the date"` · `p. 24 Art. 59 "Everybody such as is referred"` · `p. 27 Art. 66 "not to be disqualified its holder"` · `p. 28 Art. 67 "(a) if fails,"` · `p. 31 Art. 73A "Prime Minister,,"` · `p. 31 Art. 74 "(b) it he" & "(d) it he"` · `p. 45 Art. 99 "offece of profit" / "Jugde" / "rermoval therefrom"` (3 typos in 2 sentences!) · `pp. 45–46 Art. 102 "in connec-tion with" / "the forgoing clauses" / "has heen given" / "sub-caluse (b)"` · `p. 61 Art. 141A "occurs first.."` · `p. 70 Art. 153 "accordance which clause (2)"`.
+### 3. Quantitative Legal Proofs, Live Dangling Pointer & Classified Central Statutes
+- **Bangladesh Tax Cliffs (`Cases/BangladeshTaxCliff.lean`)**: Finance Ordinance 2025 minimum-tax cliff (`500,000%` marginal rate across all `4,999` consecutive incomes `Tk 375,001..379,999`), net-wealth surcharge cliff (`11,175,000%` at `Tk 4 Crore + Tk 1`), and formally proved monotonic repair (`repaired_tax_monotonic`).
+- **233/350 Supermajority Trap (`Cases/SupermajorityTrap.lean`)**: `3 * (m + (m * 50) / 300) ≥ 700 ↔ 201 ≤ m` (`200/300` elected seats yields only `233/350`, short of Art. 142 by 1/3 of a seat).
+- **One-Vote Act (`Cases/OneVoteAct.lean`)**, **Emergency Clock Reset (`Cases/EmergencyClockReset.lean`)**, **72-Year Women's Seats Sunset (`Cases/WomenSeatsSunset.lean`)**, and **Live Dangling Pointer (`Refs.lean`)**: restored `Art. 142(1A)` still points to omitted `Art. 92A` (repealed 1991).
+- **Central Statutes (`Central/ColonialGhosts.lean` & `StatuteCascade.lean`)**: 33 verbatim cross-statute links across 9 living Acts, plus all 14 passages transparently classified via `ghost_category_partition`: **3 encoding/adaptation bugs** (`"Company's taka is the Queen's coin"`, UTF-8 `"shallð-"`), **6 obsolete imperial/currency remnants** (`"Her Majesty's dominions"`, pre-1971 `"rupees"`, 1956 Pakistan Constitution), and **5 historical adaptation citations** (`"East Pakistan Act"`, `"Dacca Metropolitan Police Ordinance, 1976"`, `"Governor General's Order 20 of 1947"`) intentionally retained by adaptation orders (P.O. 48 of 1972).
 
-### 3. Live 2026 Constitutional Bills Tested by `#lint`, `#test`, `#cvecheck`, & `#conflicts`
-- **[`Bills/JulyCharter2026.lean`](lean/StateMachineBD/Bills/JulyCharter2026.lean)** (Comprehensive July National Charter Reform Bill): `7 clauses` (including Clause 8 Right-to-Life guard in `Art. 141C`) → **HARDENED (`0/10 CVEs OPEN`, `4/6 Product DFAs PROVED EMPTY ∀ w`, unbounded coup safety proved via `decide +kernel`)**.
-- **[`Bills/DissentVariant2026.lean`](lean/StateMachineBD/Bills/DissentVariant2026.lean)** (Party-Dissent Partial Reform Bill): `3 clauses` → **VULNERABLE (`8/10 CVEs OPEN`, `4/6 Product DFAs ACTIVE`, legal coup path remains OPEN)**.
-- **[`Bills/AdversarialCapture.lean`](lean/StateMachineBD/Bills/AdversarialCapture.lean)** (3-Clause Silent Capture Stress-Test): `#lint` catches **`DANGLING_REF` (`article 58B` in Art. 58A)** + **`REFERENDUM_TRIGGER`**, `#test` catches 3 broken Charter guarantees, `#cvecheck` catches **`9/10 CVEs OPEN`**, and `#conflicts` flags `4/6 Product DFAs ACTIVE` BEFORE a vote!
+---
 
-### 4. Bangladesh's 500,000% & 11,175,000% Tax Cliffs + Formally Proved Repair (`Cases/BangladeshTaxCliff.lean`)
-Pinned via `enactment` to Bangladesh's **Finance Ordinance 2025 (AY 2026–27 & 2027–28, SHA-256 `3cf670b3a7991a95`)**:
-- **Minimum-Tax Cliff (Dhaka/Chattogram City Corp)**: Earning **Tk 1** above `Tk 3,75,000` (`Tk 3,75,001`) triggers an instant **Tk 5,000** tax (`500,000%` marginal rate). Proved universally: **all `4,999` consecutive whole-Taka incomes (`375,001 .. 379,999`)** leave the citizen strictly poorer after tax than earning `Tk 3,75,000`!
-- **Net-Wealth Surcharge Cliffs (`4 Cr`, `10 Cr`, `20 Cr`, `50 Cr` + `8,000 sq ft`)**: Zero marginal relief at all four slabs! At `income = Tk 50L` (`baseTax = Tk 11,17,500`), crossing `Tk 4 Crore` by **1 Taka** (or `7,999 → 8,000 sq ft` by **1 sq ft**) triggers an instant **Tk 1,11,750** surcharge (`11,175,000%` marginal rate)!
-- **Environmental Surcharge Cliff**: Crossing `3500 cc → 3501 cc` (+1 cc) jumps annual tax by **+Tk 1,50,000**.
-- **Proved Repair (`repaired_tax_monotonic`)**: Proves `∀ x y : Nat, x ≤ y → afterTaxRepaired x ≤ afterTaxRepaired y`!
+## Methodological Scope & Epistemic Boundaries
 
-### 5. 14 Colonial & Obsolete Ghosts in Living Bangladesh Statutes (`Central/ColonialGhosts.lean`)
-Extracted strictly from **enacted statutory bodies** (footnotes excluded) on `bdlaws.minlaw.gov.bd`:
-- **The Penal Code, 1860 (`act-details-11.html`, s. 230 Illus. d)**: Still defines **`"The coin denominated as the Company's taka is the Queen's coin"`** (a 1973 find-and-replace of `"rupee" → "taka"` on East India Company coinage!), still cites **`"Her Majesty's dominions"`**, and contains broken UTF-8 **`"in force shallð-"`**.
-- **The Essential Services (Second) Ordinance, 1958 (`act-details-279.html`)**: Still invokes **`"Article 193 of the Constitution of the Islamic Republic of Pakistan"`** in its enacted preamble!
-- **The General Clauses Act, 1897 (`act-details-73.html`, s. 3(14a))**: Defines `"Dhaka Metropolitan Area"` using **`"Dacca Metropolitan Area as defined in the Dacca Metropolitan Police Ordinance, 1976"`**, and s. 5A still cites **`"Governor General's Order 20 of 1947"`**.
-- **Control of Essential Commodities Act, 1956 (`act-details-262.html`)** & **State Acquisition (Bonds) Act, 1957 (`act-details-276.html`)**: Still impose statutory fines and limits in **`"rupees"`**!
-- **Repeal Cascade (`Central/StatuteCascade.lean`)**: Proves **33 verbatim cross-statute links** across 9 living Acts (e.g., CrPC 1898 cites the Penal Code **81 times**, Evidence Act **9 times**, and Constitution **9 times**).
-
-### 6. Four More Signature Constitutional Proofs (`Cases/`, `Refs.lean`, `Rules.lean`)
-- **The 233/350 Supermajority Trap (`Cases/SupermajorityTrap.lean`)**: Winning `200/300` elected seats (`66.67%`) yields only `233/350` total (`699 < 700`), failing Art. 142 by 1/3 of a seat — exact iff theorem `3 * totalSeats m ≥ 700 ↔ 201 ≤ m` proved for ALL `m ≤ 300`.
-- **The 10-Year Sunset Extended to 72 Years (`Cases/WomenSeatsSunset.lean`)**: Every-day `follows_sound` proofs of `Art. 65(3)` from 1972 (15 seats, 10 yrs) → 2018 (50 seats, 25 yrs until 2044) + spent `Art. 65(3A)`.
-- **One-Vote Act & Unentitled-Voter Immunity (`Cases/OneVoteAct.lean`)**: `Art. 75` allows a 1-vote Act (60 present, 59 abstaining, 1 Aye) and validates proceedings even with unentitled voters (`Art. 75(1)(c)`).
-- **Live Dangling Constitutional Reference (`Refs.lean`)**: Proves **65 landing cross-article citations** AND **1 live dangling pointer**: restored `Art. 142(1A)` STILL points at **`article 92A`** (omitted by the 12th Amendment in 1991!).
-- **519 Clause-Complete Typed Deontic Norms (`Rules.lean`)**: Every enacted clause across all **172 active provisions** verified verbatim (`all_rules_quote`) with zero skipped clauses (`all_rules_complete`).
+1. **What Is Mathematically Guaranteed**: 100% mathematical fidelity between our formal models, UTF-8 statutory bytes, and all 5 independent verification engines (Lean 4.36, Z3 4.15, TLA+ TLC, RTX 4060 Ti CUDA, ES2022 JS) with `0 sorry`, `0 native_decide`, and `0` mismatches.
+2. **What Formal Verification Cannot Prove**:
+   - **Model-to-law abstraction & judicial doctrine**: Formal proof checkers cannot validate the human translation of legal prose into finite-state transitions, nor mechanically replace judicial doctrines like *harmonious construction* (`Art. 8(2)` in `DFA-04`), *proportionality*, or *lex specialis* (First Amendment 1973 carve-out in `DFA-06`).
+   - **Normative threat-model assumptions**: The 10 `#cvecheck` advisory vectors (`BD-CVE-01..10`) evaluate executive-concentration risks relative to a specific, inspectable threat model; `0/10` on `JulyCharter2026` proves it closes all 10 encoded vectors rather than making a value-free claim against alternative parliamentary designs.
+   - **Simulation boundary**: A `0.00%` modeled capture rate on `ERA_2026_HARDENED` (16.78M GPU timelines) proves zero reachable bad states within our 64-byte legal transition alphabet — it cannot rule out extra-constitutional coups or coercion outside the model.
+   - **Article 153(3) Bengali supremacy**: Binding constitutional meaning rests on the authoritative Bengali text whenever English and Bengali conflict (demonstrated live via our official Act 957 proof on `Art. 7A(3)`).
 
 ---
 
@@ -96,52 +80,19 @@ Extracted strictly from **enacted statutory bodies** (footnotes excluded) on `bd
 Requires: Lean 4.36 (`elan`), Python 3.11+ (`z3-solver`), Java 21+ (for TLA+ TLC), Node 20+, and NVIDIA CUDA Toolkit (tested on RTX 4060 Ti `sm_89`).
 
 ```powershell
-# Re-runs all 8 stages: Generators -> 46 Lean Files (6 Product DFAs) -> Zero-Trust Axiom Audit ->
-# Node JS/Lean Parity -> Z3 SMT -> TLA+ TLC -> RTX 4060 Ti CUDA -> Web Bundle
+# Re-runs all 8 stages: Full Audit (106 Footnotes) -> Generators -> 46 Lean Files ->
+# Zero-Trust Axiom Audit -> Node JS/Lean Parity -> Z3 SMT -> TLA+ TLC -> RTX 4060 Ti CUDA -> Web Bundle
 .\reproduce.ps1
 ```
 
-Or run the zero-trust Lean 4.36 audit and JS/Lean parity checks individually:
-```powershell
-powershell -ExecutionPolicy Bypass -File .\tools\audit_lean.ps1
-node .\tools\verify_js_lean_parity.mjs
-```
-
-Launch **StateMachineBD Studio v2.1** locally (React 19 + Vite 8 + TypeScript `strict: true` + Tailwind CSS v4 + Framer Motion + React Flow + Recharts + Icônes):
+Launch **StateMachineBD Studio v2.2** locally (`React 19`, `Vite 8`, strict TypeScript, Tailwind CSS v4, Framer Motion, React Flow, Recharts, Icônes):
 ```powershell
 cd app
 npm install
 npm run dev
-# Opens at http://127.0.0.1:5173/ (or build production assets via `npm run build`)
 ```
 
-### One-Click Deployment to Vercel
-The repository includes a root [`vercel.json`](vercel.json) preconfigured to build `app/` into `app/dist/` (with `app/public/v2_data.json`, Open Graph banner `/og-banner.jpg`, and SPA rewrites ready out of the box):
-1. Push this repository to GitHub and import it at [vercel.com/new](https://vercel.com/new) (no manual Root Directory or Build Command overrides needed!).
-2. Or deploy straight from the command line:
-   ```powershell
-   npx vercel --prod
-   ```
-
-*(A zero-server offline fallback also remains bundled at [`web/index.html`](web/index.html).)*
-
----
-
-## Repository Map
-
-| Directory / File | Contents |
-|---|---|
-| `app/` | **StateMachineBD Studio v2.1** web application (`React 19`, `Vite 8`, `DESIGN.md`, strict TypeScript, `public/v2_data.json`, `og-banner.jpg`, `logo-mark.png`) |
-| `assets/` | Repository editorial branding (`banner.jpg` 16:9 social banner & `logo.jpg` 1:1 DFA seal) |
-| `docs/` | Full audit documentation ([`SECURITY_AUDIT.md`](docs/SECURITY_AUDIT.md)) |
-| `lean/StateMachineBD/Automata/` | Formal `DFA.lean` (`product_accepts`, `isEmpty_sound`, BFS) & `ConflictProduct.lean` (**6 text-anchored Product DFAs**) |
-| `lean/StateMachineBD/Kernel/` | Base-256 GMP `Bytes.lean`, Dual-Track `History.lean`, Every-Day `Temporal.lean`, `Cite.lean` (`quote_bd`), `Statute.lean` (`enactment`) |
-| `lean/StateMachineBD/Const/` | All **173 Dual-Track Provisions** (`1972 → 2026`, `89` revisions, `22` drifts) + `Tests/Mutation.lean` (**379/379 mutants killed**) |
-| `lean/StateMachineBD/Lang/` & `Bills/` | Constitutional `bill` DSL, `#lint`, `#test` (42 invariants), `#cvecheck`, `#conflicts`, & 3 real 2026 Bills |
-| `lean/StateMachineBD/Refs.lean` & `Rules/` | 65 landing + 1 live dangling cross-article ref; **519 verbatim, clause-complete deontic norms** across 172 active provisions |
-| `lean/StateMachineBD/Central/` & `Cases/` | 14 living colonial ghosts, 33 cross-statute cascade links, & **7 signature mathematical legal cases (21 PDF bugs)** |
-| `lean/StateMachineBD/Protocol.lean` & `Theorems.lean` | Executable 8-Era state machine, 10 CVEs, 3-step & 5-step legal coups, & unbounded `∀ n` safety |
-| `prover/`, `specs/`, `cuda/` | Z3 4.15 SMT prover (`1,496` checks), real TLA+ TLC spec, & bare-metal Ada `sm_89` CUDA fuzzer (`45.19B steps/s`) |
-| `data/` & `evidence/` | Primary JSON corpora & all signed zero-trust proof / cross-engine parity certificates |
-| `web/` | Single-source JS + Product-DFA engine (`web/engine.js`) & offline single-file fallback (`web/index.html`) |
-| `vercel.json` & `reproduce.ps1` | Zero-config Vercel deployment config & 1-command 8-stage reproducible verification pipeline |
+Deploy directly to Vercel (zero-config root [`vercel.json`](vercel.json)):
+```powershell
+npx vercel --prod
+```

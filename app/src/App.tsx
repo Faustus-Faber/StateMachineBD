@@ -220,8 +220,8 @@ export default function App() {
             </div>
             <p className="leading-relaxed">
               Independent five-engine formal verification of the Constitution of the People&apos;s
-              Republic of Bangladesh (1972–2026). All 299 kernel theorems verified without{' '}
-              <code>sorry</code>, <code>native_decide</code>, or Mathlib.
+              Republic of Bangladesh (1972–2026). All {data.meta.leanTheorems} kernel theorems
+              verified without <code>sorry</code>, <code>native_decide</code>, or Mathlib.
             </p>
             <div className="pt-1 font-mono text-[11.5px] text-[#141413]">
               Developed by{' '}
@@ -238,8 +238,9 @@ export default function App() {
           <div>
             <div className="font-mono font-semibold text-[#141413] mb-1">Primary Legal Sources</div>
             <p className="leading-relaxed">
-              Official Ministry of Law portal (<code>bdlaws.minlaw.gov.bd</code>, Act 367 &amp;
-              10/12/2026 PDF), Supreme Court of Bangladesh Appellate &amp; High Court Divisions
+              Official Ministry of Law portal (<code>bdlaws.minlaw.gov.bd</code>, English Act 367
+              &amp; 10/12/2026 PDF with 106 footnotes, plus authoritative Bengali Act 957 under
+              Art. 153(3)), Supreme Court of Bangladesh Appellate &amp; High Court Divisions
               (2024–2025 revivals), and Finance Ordinance 2025.
             </p>
           </div>

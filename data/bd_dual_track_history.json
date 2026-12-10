@@ -1,6 +1,6 @@
 {
   "provision_count": 173,
-  "revision_count": 89,
+  "revision_count": 90,
   "drifting_2026": [
     "Preamble",
     "6",
@@ -16,8 +16,8 @@
     "59",
     "66",
     "67",
-    "73A",
     "74",
+    "78",
     "96",
     "99",
     "102",
@@ -25,6 +25,52 @@
     "142",
     "153"
   ],
+  "judicial_drifts_2026": [
+    "7A",
+    "7B",
+    "58A",
+    "58B",
+    "58C",
+    "58D",
+    "58E",
+    "96",
+    "142"
+  ],
+  "typo_drifts_2026": [
+    "Preamble",
+    "6",
+    "19",
+    "50",
+    "59",
+    "66",
+    "67",
+    "74",
+    "78",
+    "99",
+    "102",
+    "141A",
+    "153"
+  ],
+  "provision_accounting": {
+    "baseArticles": 153,
+    "letteredAct367Articles": 14,
+    "act367ArticleEntries": 167,
+    "act367ActiveArticles": 166,
+    "act367OmittedArticles": 1,
+    "preambleEntries": 1,
+    "revivedChapterIIAArticles": 5,
+    "totalDualTrackProvisions": 173,
+    "activeOnGazette2026": 167,
+    "activeOnCourtInForce2026": 170,
+    "activeOnAtLeastOneTrack2026": 172,
+    "omittedOnBothTracks2026": [
+      "92A"
+    ],
+    "officialPdfFootnotes": 106,
+    "judicialOverrideDrifts2026": 9,
+    "printTypoOnlyDrifts2026": 13,
+    "totalDriftingProvisions2026": 22
+  },
   "provisions": [
     {
       "lean_id": "preamble",
@@ -1662,23 +1708,9 @@
             "old": "Prime Minister, Deputy Prime Minister, Minister of State",
             "new": "Prime Minister, Minister of State"
           }
-        },
-        {
-          "auth": {
-            "kind": "portalDrift",
-            "note": "bdlaws Act 367 double comma ',,' left after omitting Deputy Prime Minister"
-          },
-          "scope": "gazetteOnly",
-          "day": 19910919,
-          "op": {
-            "op": "splice",
-            "pos": 291,
-            "old": "Prime Minister, Minister of State",
-            "new": "Prime Minister,, Minister of State"
-          }
         }
       ],
-      "gazetteToday": "73A. (1) Every Minister shall have the right to speak in, and otherwise to take part in the proceedings of, Parliament, but shall not be entitled to vote or to speak on any matter not related to his Ministry unless he is a member of Parliament also. (2) In this article, Minister includes a Prime Minister,, Minister of State and Deputy Minister.",
+      "gazetteToday": "73A. (1) Every Minister shall have the right to speak in, and otherwise to take part in the proceedings of, Parliament, but shall not be entitled to vote or to speak on any matter not related to his Ministry unless he is a member of Parliament also. (2) In this article, Minister includes a Prime Minister, Minister of State and Deputy Minister.",
       "courtToday": "73A. (1) Every Minister shall have the right to speak in, and otherwise to take part in the proceedings of, Parliament, but shall not be entitled to vote or to speak on any matter not related to his Ministry unless he is a member of Parliament also. (2) In this article, Minister includes a Prime Minister, Minister of State and Deputy Minister."
     },
     {
@@ -1770,10 +1802,25 @@
       "id": "78",
       "title": "Privileges and immunities of Parliament and members",
       "part": "Part V",
-      "adopted1972": "78. (1) The validity of the proceedings in Parliament shall not be questioned in any court. (2) A member or officer of Parliament in whom powers are vested for the regulation of procedure, the conduct of business or the maintenance of order in Parliament, shall not in relation to the exercise by him of any such powers be subject to the jurisdiction of any court. (3) A member of Parliament shall not be liable to proceedings in any court in respect of anything said, or any vote given, by him in Parliament or in any committee thereof. (4) A person shall not be liable to proceedings in any court in respect of the publication by or under the authority of Parliament of any report, paper, vote or proceeding. (5) Subject to this article, the privileges of Parliament and of its committees and member may be determined by Act of Parliament.",
-      "revisions": [],
+      "adopted1972": "78. (1) The validity of the proceedings in Parliament shall not be questioned in any court. (2) A member or officer of Parliament in whom powers are vested for the regulation of procedure, the conduct of business or the maintenance of order in Parliament, shall not in relation to the exercise by him of any such powers be subject to the jurisdiction of any court. (3) A member of Parliament shall not be liable to proceedings in any court in respect of anything said, or any vote given, by him in Parliament or in any committee thereof. (4) A person shall not be liable to proceedings in any court in respect of the publication by or under the authority of Parliament of any report, paper, vote or proceeding. (5) Subject to this article, the privileges of Parliament and of its committees and members may be determined by Act of Parliament.",
+      "revisions": [
+        {
+          "auth": {
+            "kind": "portalDrift",
+            "note": "bdlaws Act 367 Page 34 typo: singular 'member' for 'members' in Art. 78(5)"
+          },
+          "scope": "gazetteOnly",
+          "day": 20110704,
+          "op": {
+            "op": "splice",
+            "pos": 773,
+            "old": "of its committees and members may be determined",
+            "new": "of its committees and member may be determined"
+          }
+        }
+      ],
       "gazetteToday": "78. (1) The validity of the proceedings in Parliament shall not be questioned in any court. (2) A member or officer of Parliament in whom powers are vested for the regulation of procedure, the conduct of business or the maintenance of order in Parliament, shall not in relation to the exercise by him of any such powers be subject to the jurisdiction of any court. (3) A member of Parliament shall not be liable to proceedings in any court in respect of anything said, or any vote given, by him in Parliament or in any committee thereof. (4) A person shall not be liable to proceedings in any court in respect of the publication by or under the authority of Parliament of any report, paper, vote or proceeding. (5) Subject to this article, the privileges of Parliament and of its committees and member may be determined by Act of Parliament.",
-      "courtToday": "78. (1) The validity of the proceedings in Parliament shall not be questioned in any court. (2) A member or officer of Parliament in whom powers are vested for the regulation of procedure, the conduct of business or the maintenance of order in Parliament, shall not in relation to the exercise by him of any such powers be subject to the jurisdiction of any court. (3) A member of Parliament shall not be liable to proceedings in any court in respect of anything said, or any vote given, by him in Parliament or in any committee thereof. (4) A person shall not be liable to proceedings in any court in respect of the publication by or under the authority of Parliament of any report, paper, vote or proceeding. (5) Subject to this article, the privileges of Parliament and of its committees and member may be determined by Act of Parliament."
+      "courtToday": "78. (1) The validity of the proceedings in Parliament shall not be questioned in any court. (2) A member or officer of Parliament in whom powers are vested for the regulation of procedure, the conduct of business or the maintenance of order in Parliament, shall not in relation to the exercise by him of any such powers be subject to the jurisdiction of any court. (3) A member of Parliament shall not be liable to proceedings in any court in respect of anything said, or any vote given, by him in Parliament or in any committee thereof. (4) A person shall not be liable to proceedings in any court in respect of the publication by or under the authority of Parliament of any report, paper, vote or proceeding. (5) Subject to this article, the privileges of Parliament and of its committees and members may be determined by Act of Parliament."
     },
     {
       "lean_id": "a79",
@@ -2181,12 +2228,12 @@
       "id": "102",
       "title": "Powers of High Court Division to issue certain orders and directions, etc.",
       "part": "Part VI",
-      "adopted1972": "102. (1) The High Court Division on the application of any person aggrieved, may give such directions or orders to any person or authority, including any person performing any function in connection with the affairs of the Republic, as may be appropriate for the enforcement of any of the fundamental rights conferred by Part III of this Constitution. (2) The High Court Division may, if satisfied that no other equally efficacious remedy is provided by law \u0013 (a) on the application of any person aggrieved, make an order- (i) directing a person performing any functions in connection with the affairs of the Republic or of a local authority, to refrain from doing that which he is not permitted by law to do or to do that which he is required by law to do; or (ii) declaring that any act done or proceeding taken by a person performing functions in connection with the affairs of the Republic or of a local authority, has been done or taken without lawful authority and is of no legal effect; or (b) on the application of any person, make an order- (i) directing that a person in custody be brought before it so that it may satisfy itself that he is not being held in custody without lawful authority or in an unlawful manner; or (ii) requiring a person holding or purporting to hold a public office to show under what authority he claims to hold that office. (3) Notwithstanding anything contained in the foregoing clauses, the High Court Division shall have no power under this article to pass any interim or other order in relation to any law to which article 47 applies. (4) Whereon an application made under clause (1) or sub-clause (a) of clause (2), an interim order is prayed for and such interim order is likely to have the effect of- (a) prejudicing or interfering with any measure designed to implement any development programme, or any development work; or (b) being otherwise harmful to the public interest, the High Court Division shall not make an interim order unless the Attorney-General has been given reasonable notice of the application and he (or an advocate authorised by him in that behalf) has been given an opportunity of being heard, and the High Court Division is satisfied that the interim order would not have the effect referred to in sub-clause (a) or sub-clause (b). (5) In this article, unless the context otherwise requires, person includes a statutory public authority and any court or tribunal, other than a court or tribunal established under a law relating to the defence services of Bangladesh or any disciplined force or a tribunal to which article 117 applies.",
+      "adopted1972": "102. (1) The High Court Division on the application of any person aggrieved, may give such directions or orders to any person or authority, including any person performing any function in connection with the affairs of the Republic, as may be appropriate for the enforcement of any of the fundamental rights conferred by Part III of this Constitution. (2) The High Court Division may, if satisfied that no other equally efficacious remedy is provided by law \u0013 (a) on the application of any person aggrieved, make an order- (i) directing a person performing any functions in connection with the affairs of the Republic or of a local authority, to refrain from doing that which he is not permitted by law to do or to do that which he is required by law to do; or (ii) declaring that any act done or proceeding taken by a person performing functions in connection with the affairs of the Republic or of a local authority, has been done or taken without lawful authority and is of no legal effect; or (b) on the application of any person, make an order- (i) directing that a person in custody be brought before it so that it may satisfy itself that he is not being held in custody without lawful authority or in an unlawful manner; or (ii) requiring a person holding or purporting to hold a public office to show under what authority he claims to hold that office. (3) Notwithstanding anything contained in the foregoing clauses, the High Court Division shall have no power under this article to pass any interim or other order in relation to any law to which article 47 applies. (4) Where on an application made under clause (1) or sub-clause (a) of clause (2), an interim order is prayed for and such interim order is likely to have the effect of- (a) prejudicing or interfering with any measure designed to implement any development programme, or any development work; or (b) being otherwise harmful to the public interest, the High Court Division shall not make an interim order unless the Attorney-General has been given reasonable notice of the application and he (or an advocate authorised by him in that behalf) has been given an opportunity of being heard, and the High Court Division is satisfied that the interim order would not have the effect referred to in sub-clause (a) or sub-clause (b). (5) In this article, unless the context otherwise requires, person includes a statutory public authority and any court or tribunal, other than a court or tribunal established under a law relating to the defence services of Bangladesh or any disciplined force or a tribunal to which article 117 applies.",
       "revisions": [
         {
           "auth": {
             "kind": "portalDrift",
-            "note": "bdlaws Act 367 typo 'connec-tion'"
+            "note": "bdlaws Act 367 p.45 typo 'connec-tion'"
           },
           "scope": "gazetteOnly",
           "day": 20110704,
@@ -2200,7 +2247,7 @@
         {
           "auth": {
             "kind": "portalDrift",
-            "note": "bdlaws Act 367 typo 'forgoing'"
+            "note": "bdlaws Act 367 p.46 typo 'forgoing'"
           },
           "scope": "gazetteOnly",
           "day": 20110704,
@@ -2214,7 +2261,21 @@
         {
           "auth": {
             "kind": "portalDrift",
-            "note": "bdlaws Act 367 typo 'heen'"
+            "note": "bdlaws Act 367 p.46 typo 'Whereon' for 'Where on'"
+          },
+          "scope": "gazetteOnly",
+          "day": 20110704,
+          "op": {
+            "op": "splice",
+            "pos": 1576,
+            "old": "(4) Where on an application",
+            "new": "(4) Whereon an application"
+          }
+        },
+        {
+          "auth": {
+            "kind": "portalDrift",
+            "note": "bdlaws Act 367 p.46 typo 'heen'"
           },
           "scope": "gazetteOnly",
           "day": 20110704,
@@ -2228,7 +2289,7 @@
         {
           "auth": {
             "kind": "portalDrift",
-            "note": "bdlaws Act 367 typo 'sub-caluse'"
+            "note": "bdlaws Act 367 p.46 typo 'sub-caluse'"
           },
           "scope": "gazetteOnly",
           "day": 20110704,
@@ -2241,7 +2302,7 @@
         }
       ],
       "gazetteToday": "102. (1) The High Court Division on the application of any person aggrieved, may give such directions or orders to any person or authority, including any person performing any function in connection with the affairs of the Republic, as may be appropriate for the enforcement of any of the fundamental rights conferred by Part III of this Constitution. (2) The High Court Division may, if satisfied that no other equally efficacious remedy is provided by law \u0013 (a) on the application of any person aggrieved, make an order- (i) directing a person performing any functions in connec-tion with the affairs of the Republic or of a local authority, to refrain from doing that which he is not permitted by law to do or to do that which he is required by law to do; or (ii) declaring that any act done or proceeding taken by a person performing functions in connection with the affairs of the Republic or of a local authority, has been done or taken without lawful authority and is of no legal effect; or (b) on the application of any person, make an order- (i) directing that a person in custody be brought before it so that it may satisfy itself that he is not being held in custody without lawful authority or in an unlawful manner; or (ii) requiring a person holding or purporting to hold a public office to show under what authority he claims to hold that office. (3) Notwithstanding anything contained in the forgoing clauses, the High Court Division shall have no power under this article to pass any interim or other order in relation to any law to which article 47 applies. (4) Whereon an application made under clause (1) or sub-clause (a) of clause (2), an interim order is prayed for and such interim order is likely to have the effect of- (a) prejudicing or interfering with any measure designed to implement any development programme, or any development work; or (b) being otherwise harmful to the public interest, the High Court Division shall not make an interim order unless the Attorney-General has heen given reasonable notice of the application and he (or an advocate authorised by him in that behalf) has been given an opportunity of being heard, and the High Court Division is satisfied that the interim order would not have the effect referred to in sub-clause (a) or sub-caluse (b). (5) In this article, unless the context otherwise requires, person includes a statutory public authority and any court or tribunal, other than a court or tribunal established under a law relating to the defence services of Bangladesh or any disciplined force or a tribunal to which article 117 applies.",
-      "courtToday": "102. (1) The High Court Division on the application of any person aggrieved, may give such directions or orders to any person or authority, including any person performing any function in connection with the affairs of the Republic, as may be appropriate for the enforcement of any of the fundamental rights conferred by Part III of this Constitution. (2) The High Court Division may, if satisfied that no other equally efficacious remedy is provided by law \u0013 (a) on the application of any person aggrieved, make an order- (i) directing a person performing any functions in connection with the affairs of the Republic or of a local authority, to refrain from doing that which he is not permitted by law to do or to do that which he is required by law to do; or (ii) declaring that any act done or proceeding taken by a person performing functions in connection with the affairs of the Republic or of a local authority, has been done or taken without lawful authority and is of no legal effect; or (b) on the application of any person, make an order- (i) directing that a person in custody be brought before it so that it may satisfy itself that he is not being held in custody without lawful authority or in an unlawful manner; or (ii) requiring a person holding or purporting to hold a public office to show under what authority he claims to hold that office. (3) Notwithstanding anything contained in the foregoing clauses, the High Court Division shall have no power under this article to pass any interim or other order in relation to any law to which article 47 applies. (4) Whereon an application made under clause (1) or sub-clause (a) of clause (2), an interim order is prayed for and such interim order is likely to have the effect of- (a) prejudicing or interfering with any measure designed to implement any development programme, or any development work; or (b) being otherwise harmful to the public interest, the High Court Division shall not make an interim order unless the Attorney-General has been given reasonable notice of the application and he (or an advocate authorised by him in that behalf) has been given an opportunity of being heard, and the High Court Division is satisfied that the interim order would not have the effect referred to in sub-clause (a) or sub-clause (b). (5) In this article, unless the context otherwise requires, person includes a statutory public authority and any court or tribunal, other than a court or tribunal established under a law relating to the defence services of Bangladesh or any disciplined force or a tribunal to which article 117 applies."
+      "courtToday": "102. (1) The High Court Division on the application of any person aggrieved, may give such directions or orders to any person or authority, including any person performing any function in connection with the affairs of the Republic, as may be appropriate for the enforcement of any of the fundamental rights conferred by Part III of this Constitution. (2) The High Court Division may, if satisfied that no other equally efficacious remedy is provided by law \u0013 (a) on the application of any person aggrieved, make an order- (i) directing a person performing any functions in connection with the affairs of the Republic or of a local authority, to refrain from doing that which he is not permitted by law to do or to do that which he is required by law to do; or (ii) declaring that any act done or proceeding taken by a person performing functions in connection with the affairs of the Republic or of a local authority, has been done or taken without lawful authority and is of no legal effect; or (b) on the application of any person, make an order- (i) directing that a person in custody be brought before it so that it may satisfy itself that he is not being held in custody without lawful authority or in an unlawful manner; or (ii) requiring a person holding or purporting to hold a public office to show under what authority he claims to hold that office. (3) Notwithstanding anything contained in the foregoing clauses, the High Court Division shall have no power under this article to pass any interim or other order in relation to any law to which article 47 applies. (4) Where on an application made under clause (1) or sub-clause (a) of clause (2), an interim order is prayed for and such interim order is likely to have the effect of- (a) prejudicing or interfering with any measure designed to implement any development programme, or any development work; or (b) being otherwise harmful to the public interest, the High Court Division shall not make an interim order unless the Attorney-General has been given reasonable notice of the application and he (or an advocate authorised by him in that behalf) has been given an opportunity of being heard, and the High Court Division is satisfied that the interim order would not have the effect referred to in sub-clause (a) or sub-clause (b). (5) In this article, unless the context otherwise requires, person includes a statutory public authority and any court or tribunal, other than a court or tribunal established under a law relating to the defence services of Bangladesh or any disciplined force or a tribunal to which article 117 applies."
     },
     {
       "lean_id": "a103",
@@ -2757,7 +2818,7 @@
         {
           "auth": {
             "kind": "portalDrift",
-            "note": "bdlaws Act 367 double period 'occurs first..'"
+            "note": "bdlaws Act 367 p.61 stray duplicate period across closing bracket ('occurs first.].' -> 'occurs first..')"
           },
           "scope": "gazetteOnly",
           "day": 20110704,

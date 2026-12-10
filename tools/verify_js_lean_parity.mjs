@@ -31,17 +31,27 @@ const assertEq = (cond, msg) => {
 // 1. Dual-Track Replay Agreement (all 173 provisions x 2 tracks = 346 replays!)
 let totalRevs = 0;
 const jsDrifting = [];
+const jsJudicialDrifts = [];
+const jsTypoDrifts = [];
 for (const p of hist.provisions) {
   totalRevs += p.revisions.length;
   const g = E.replayProvision(p, 'gazette', E.AUDIT_DAY);
   const c = E.replayProvision(p, 'courtInForce', E.AUDIT_DAY);
   assertEq(g === p.gazetteToday, `Gazette replay mismatch on Art. ${p.id}`);
   assertEq(c === p.courtToday, `Court replay mismatch on Art. ${p.id}`);
-  if (g !== c) jsDrifting.push(p.id);
+  if (g !== c) {
+    jsDrifting.push(p.id);
+    if (p.revisions.some(r => r.auth.kind === 'supremeCourt')) jsJudicialDrifts.push(p.id);
+    else jsTypoDrifts.push(p.id);
+  }
 }
 assertEq(JSON.stringify(jsDrifting) === JSON.stringify(hist.drifting_2026),
   `Drifting IDs mismatch: JS=${JSON.stringify(jsDrifting)} vs Lean=${JSON.stringify(hist.drifting_2026)}`);
-console.log(`[PASS] Dual-Track Replay: ${hist.provisions.length} provisions x 2 tracks = ${hist.provisions.length * 2} replays (${totalRevs} edits), ${jsDrifting.length} drifting IDs match Lean 4 byte-for-byte.`);
+assertEq(JSON.stringify(jsJudicialDrifts) === JSON.stringify(hist.judicial_drifts_2026) && jsJudicialDrifts.length === 9,
+  `Judicial override drifts mismatch: JS=${JSON.stringify(jsJudicialDrifts)} vs Lean=${JSON.stringify(hist.judicial_drifts_2026)}`);
+assertEq(JSON.stringify(jsTypoDrifts) === JSON.stringify(hist.typo_drifts_2026) && jsTypoDrifts.length === 13,
+  `Print typo drifts mismatch: JS=${JSON.stringify(jsTypoDrifts)} vs Lean=${JSON.stringify(hist.typo_drifts_2026)}`);
+console.log(`[PASS] Dual-Track Replay: ${hist.provisions.length} provisions x 2 tracks = ${hist.provisions.length * 2} replays (${totalRevs} edits), ${jsJudicialDrifts.length} judicial overrides + ${jsTypoDrifts.length} print typos = ${jsDrifting.length} drifts match Lean 4 byte-for-byte.`);
 
 // 2. All 42 Charter Tests hold on living courtInForce Constitution
 const courtLaw = E.snapshotLaw(hist.provisions, 'courtInForce', E.AUDIT_DAY);
@@ -170,6 +180,8 @@ const cert = {
   dualTrackReplays: hist.provisions.length * 2,
   totalRevisions: totalRevs,
   drifting2026: jsDrifting,
+  judicialDrifts2026: jsJudicialDrifts,
+  typoDrifts2026: jsTypoDrifts,
   charterTestCount: baseTests.length,
   productDFAsVerified: {
     totalDFAs: 6,

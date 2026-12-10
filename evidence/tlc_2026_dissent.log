@@ -1,13 +1,13 @@
 ﻿TLC2 Version 2026.12.06.053005 (rev: ee917f6)
-Running breadth-first search Model-Checking with fp 113 and seed 9160681791410579551 with 1 worker on 12 cores with 3584MB heap and 64MB offheap memory [pid: 8272] (Windows 11 10.0 amd64, Oracle Corporation 25 64bit, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with fp 66 and seed 5783605891350137580 with 1 worker on 12 cores with 3584MB heap and 64MB offheap memory [pid: 22408] (Windows 11 10.0 amd64, Oracle Corporation 25 64bit, MSBDiskFPSet, DiskStateQueue).
 Parsing file D:\Project\Ada Kernel\StateMachineBD\specs\StateMachineBD.tla
-Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-9426132167717337669\Integers.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
-Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-9426132167717337669\FiniteSets.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-9426132167717337669\_TLCTrace.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-9426132167717337669\Naturals.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-9426132167717337669\Sequences.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-9426132167717337669\TLC.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-9426132167717337669\TLCExt.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-11964281509119223267\Integers.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-11964281509119223267\FiniteSets.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-11964281509119223267\_TLCTrace.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-11964281509119223267\Naturals.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-11964281509119223267\Sequences.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-11964281509119223267\TLC.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\faustus\AppData\Local\Temp\tlc-11964281509119223267\TLCExt.tla (jar:file:/D:/Project/Ada%20Kernel/StateMachineBD/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -19,9 +19,9 @@ Semantic processing of module StateMachineBD
 Linting of module TLCExt
 Linting of module _TLCTrace
 Linting of module StateMachineBD
-Starting... (2026-12-10 18:08:45)
+Starting... (2026-12-10 19:56:58)
 Computing initial states...
-Finished computing initial states: 1 distinct state generated at 2026-12-10 18:08:46.
+Finished computing initial states: 1 distinct state generated at 2026-12-10 19:56:58.
 Error: Invariant Inv_NoAuthoritarianCapture is violated.
 Error: The behavior up to this point is:
 State 1: <Initial predicate>
@@ -110,5 +110,5 @@ State 6: <CaptureElectionCaretaker line 204, col 5 to line 211, col 74 of module
 
 603 states generated, 247 distinct states found, 127 states left on queue.
 The depth of the complete state graph search is 6.
-Finished in 00s at (2026-12-10 18:08:46)
-Trace exploration spec path: .\StateMachineBD_TTrace_1796904525.tla
+Finished in 00s at (2026-12-10 19:56:58)
+Trace exploration spec path: .\StateMachineBD_TTrace_1796911018.tla

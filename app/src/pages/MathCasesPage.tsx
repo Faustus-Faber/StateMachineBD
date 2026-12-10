@@ -21,28 +21,46 @@ function slabTax(inc: number) {
   return Math.floor((s1 * 10 + s2 * 15 + s3 * 20 + s4 * 25 + s5 * 30) / 100);
 }
 
-const PDF_BUGS = [
-  { page: 'p. 4', art: 'Art. 7A(3)', kind: 'Substantive', bad: 'Any person alleged to have committed ... shall be sentenced with the highest punishment', fix: 'Sentencing upon allegation rather than conviction — direct Art. 32/35 collision' },
-  { page: 'p. 1', art: 'Supra-Preamble', kind: 'Spelling', bad: 'the Beneficient, the Merciful', fix: 'Beneficent' },
-  { page: 'p. 3', art: 'Art. 6(2)', kind: 'Spelling', bad: 'Bangladeshies', fix: 'Bangladeshis' },
-  { page: 'p. 3', art: 'Art. 7A(1)(a)', kind: 'Grammar', bad: 'any of its article ;', fix: 'any of its articles;' },
-  { page: 'p. 7', art: 'Art. 19(3)', kind: 'Typography', bad: '(3)The State Shall', fix: '(3) The State shall' },
-  { page: 'p. 18', art: 'Art. 50(1)', kind: 'Spelling', bad: 'five years form the date', fix: 'five years from the date' },
-  { page: 'p. 24', art: 'Art. 59(2)', kind: 'Semantic typo', bad: 'Everybody such as is referred', fix: 'Every body such as is referred' },
-  { page: 'p. 27', art: 'Art. 66(2)(f)', kind: 'Grammar', bad: 'not to be disqualified its holder', fix: 'not to disqualify its holder' },
-  { page: 'p. 28', art: 'Art. 67(1)(a)', kind: 'Omitted word', bad: '(a) if fails,', fix: '(a) if he fails,' },
-  { page: 'p. 31', art: 'Art. 73A(2)', kind: 'Punctuation', bad: 'Prime Minister,, Minister of State', fix: 'Single comma' },
-  { page: 'p. 31', art: 'Art. 74(2)(b)', kind: 'Spelling', bad: '(b) it he becomes', fix: '(b) if he becomes' },
-  { page: 'p. 31', art: 'Art. 74(2)(d)', kind: 'Spelling', bad: '(d) it he resigns', fix: '(d) if he resigns' },
-  { page: 'p. 45', art: 'Art. 99(1)', kind: 'Spelling', bad: 'offece of profit', fix: 'office of profit' },
-  { page: 'p. 45', art: 'Art. 99(1)', kind: 'Spelling', bad: 'Jugde', fix: 'Judge' },
-  { page: 'p. 45', art: 'Art. 99(2)', kind: 'Spelling', bad: 'rermoval therefrom', fix: 'removal therefrom' },
-  { page: 'p. 45', art: 'Art. 102(2)', kind: 'Hyphenation', bad: 'in connec-tion with', fix: 'in connection with' },
-  { page: 'p. 46', art: 'Art. 102(3)', kind: 'Spelling', bad: 'the forgoing clauses', fix: 'the foregoing clauses' },
-  { page: 'p. 46', art: 'Art. 102(4)', kind: 'OCR typo', bad: 'has heen given', fix: 'has been given' },
-  { page: 'p. 46', art: 'Art. 102(4)', kind: 'Spelling', bad: 'sub-caluse (b)', fix: 'sub-clause (b)' },
-  { page: 'p. 61', art: 'Art. 141A(2)(c)', kind: 'Punctuation', bad: 'occurs first..', fix: 'Single period' },
-  { page: 'p. 70', art: 'Art. 153(3)', kind: 'Wrong word', bad: 'accordance which clause (2)', fix: 'accordance with clause (2)' },
+const PDF_BUGS: Array<{
+  page: string;
+  art: string;
+  scope: 'Body' | 'Footnote';
+  kind: string;
+  bad: string;
+  fix: string;
+}> = [
+  {
+    page: 'p. 4',
+    art: 'Art. 7A(3)',
+    scope: 'Body',
+    kind: 'Substantive / Translation',
+    bad: 'Any person alleged to have committed ... shall be sentenced with the highest punishment',
+    fix: 'English commands sentencing on allegation (direct Art. 32/35 collision); authoritative Bengali Act 957 reads "দোষী ব্যক্তি" (guilty person), overriding English under Art. 153(3)',
+  },
+  { page: 'p. 1', art: 'Supra-Preamble', scope: 'Body', kind: 'Spelling', bad: 'the Beneficient, the Merciful', fix: 'Beneficent' },
+  { page: 'p. 3', art: 'Art. 6(2)', scope: 'Body', kind: 'Spelling', bad: 'Bangladeshies', fix: 'Bangladeshis' },
+  { page: 'p. 3', art: 'Art. 7A(1)(a)', scope: 'Body', kind: 'Grammar', bad: 'any of its article ;', fix: 'any of its articles;' },
+  { page: 'p. 7', art: 'Art. 19(3)', scope: 'Body', kind: 'Typography', bad: '(3)The State Shall', fix: '(3) The State shall' },
+  { page: 'p. 18', art: 'Art. 50(1)', scope: 'Body', kind: 'Spelling', bad: 'five years form the date', fix: 'five years from the date' },
+  { page: 'p. 24', art: 'Art. 59(2)', scope: 'Body', kind: 'Semantic typo', bad: 'Everybody such as is referred', fix: 'Every body such as is referred' },
+  { page: 'p. 27', art: 'Art. 66(2)(f)', scope: 'Body', kind: 'Grammar', bad: 'not to be disqualified its holder', fix: 'not to disqualify its holder' },
+  { page: 'p. 28', art: 'Art. 67(1)(a)', scope: 'Body', kind: 'Omitted word', bad: '(a) if fails,', fix: '(a) if he fails,' },
+  { page: 'p. 31', art: 'Art. 74(2)(b)', scope: 'Body', kind: 'Spelling', bad: '(b) it he becomes', fix: '(b) if he becomes' },
+  { page: 'p. 31', art: 'Art. 74(2)(d)', scope: 'Body', kind: 'Spelling', bad: '(d) it he resigns', fix: '(d) if he resigns' },
+  { page: 'p. 34', art: 'Art. 78(5)', scope: 'Body', kind: 'Grammar', bad: 'of its committees and member may be determined', fix: 'of its committees and members may be determined (singular member)' },
+  { page: 'p. 45', art: 'Art. 99(1)', scope: 'Body', kind: 'Spelling', bad: 'offece of profit', fix: 'office of profit' },
+  { page: 'p. 45', art: 'Art. 99(1)', scope: 'Body', kind: 'Spelling', bad: 'Jugde', fix: 'Judge' },
+  { page: 'p. 45', art: 'Art. 99(2)', scope: 'Body', kind: 'Spelling', bad: 'rermoval therefrom', fix: 'removal therefrom' },
+  { page: 'p. 45', art: 'Art. 102(2)', scope: 'Body', kind: 'Hyphenation', bad: 'in connec-tion with', fix: 'in connection with' },
+  { page: 'p. 46', art: 'Art. 102(3)', scope: 'Body', kind: 'Spelling', bad: 'the forgoing clauses', fix: 'the foregoing clauses' },
+  { page: 'p. 46', art: 'Art. 102(4)', scope: 'Body', kind: 'Fused word', bad: '(4) Whereon an application made', fix: '(4) Where, on an application made (or Where on)' },
+  { page: 'p. 46', art: 'Art. 102(4)', scope: 'Body', kind: 'OCR typo', bad: 'has heen given', fix: 'has been given' },
+  { page: 'p. 46', art: 'Art. 102(4)', scope: 'Body', kind: 'Spelling', bad: 'sub-caluse (b)', fix: 'sub-clause (b)' },
+  { page: 'p. 61', art: 'Art. 141A(2)(c)', scope: 'Body', kind: 'Punctuation', bad: 'occurs first.].', fix: 'Stray duplicate period split across closing editorial bracket (normalizes to occurs first..)' },
+  { page: 'p. 70', art: 'Art. 153(3)', scope: 'Body', kind: 'Wrong word', bad: 'accordance which clause (2)', fix: 'accordance with clause (2)' },
+  { page: 'p. 71', art: 'Footnote 9', scope: 'Footnote', kind: 'Footnote typo', bad: 'substituted for the formar article 6', fix: 'former article 6 (pp. 71–75, 106 official footnotes)' },
+  { page: 'p. 72', art: 'Footnote 36', scope: 'Footnote', kind: 'Digit-for-letter', bad: '(Act No 29 0f 2018)', fix: '(Act No 29 of 2018) — digit zero 0 instead of letter o' },
+  { page: 'p. 73', art: 'Footnote 67', scope: 'Footnote', kind: 'Footnote typo', bad: 'other Election Commissoners if any', fix: 'Election Commissioners (missing i)' },
 ];
 
 export default function MathCasesPage({
@@ -99,9 +117,9 @@ export default function MathCasesPage({
     <div className="space-y-9">
       <FolioHeader
         folioNumber="06"
-        sectionLabel="Cases/*.lean · Arithmetic & Statutory Proofs"
-        title="Seven mathematical legal cases & 21 official PDF bugs"
-        summary="Interactive mathematical instruments backed by Lean 4 arithmetic theorems — from Finance Ordinance 2025’s 500,000% & 11,175,000% tax cliffs to Article 65/142’s 233/350 supermajority trap and every verbatim defect in the 10 December 2026 Ministry of Law PDF."
+        sectionLabel="Cases/*.lean · Arithmetic, Bilingual Art. 153(3) & Verbatim PDF Proofs"
+        title="Seven mathematical legal cases & 25 verbatim PDF bugs"
+        summary="Interactive mathematical instruments backed by Lean 4 arithmetic theorems — from Finance Ordinance 2025’s 500,000% & 11,175,000% tax cliffs to Article 65/142’s 233/350 supermajority trap and all 25 verbatim defects (22 enacted body + 3 footnotes, zero normalization artifacts) verified directly against the 10 December 2026 PDF."
       />
 
       <ReaderGuide
@@ -327,9 +345,9 @@ export default function MathCasesPage({
         </div>
       </FolioRule>
 
-      {/* Case 7: All 21 Official PDF Bugs Table */}
+      {/* Case 7: Bilingual Art. 153(3) Plate + All 25 Verbatim Official PDF Bugs */}
       <FolioRule
-        title="Case 7 — All 21 verbatim printing & drafting bugs in the 10 Dec 2026 PDF"
+        title="Case 7 — All 25 verbatim PDF bugs (22 body + 3 footnotes) & Art. 153(3) Bengali check"
         right={
           <div className="relative">
             <Icon
@@ -339,20 +357,50 @@ export default function MathCasesPage({
             <input
               value={bugFilter}
               onChange={(e) => setBugFilter(e.target.value)}
-              placeholder="Filter article or typo…"
-              className="border border-[#D8D1C4] focus:border-[#141413] bg-[#FFFEFA] pl-8 pr-3 py-1.5 text-xs font-mono text-[#141413] w-52 rounded-[2px] focus:outline-none"
+              placeholder="Filter article, footnote, typo…"
+              className="border border-[#D8D1C4] focus:border-[#141413] bg-[#FFFEFA] pl-8 pr-3 py-1.5 text-xs font-mono text-[#141413] w-56 rounded-[2px] focus:outline-none"
             />
           </div>
         }
       >
-        <div className="border border-[#D8D1C4] bg-[#FFFEFA] overflow-x-auto max-h-96 overflow-y-auto">
+        <div className="mb-4 border border-[#006A4E] bg-[#E6F3EE] p-4 grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+          <div className="space-y-1">
+            <div className="font-mono text-[10.5px] font-semibold uppercase tracking-wide text-[#00573F]">
+              Article 153(3) Bilingual Cross-Check · Official Bengali Act 957
+            </div>
+            <div className="font-editorial text-[14.5px] text-[#141413] leading-relaxed">
+              &ldquo;(৩) এই অনুচ্ছেদে বর্ণিত অপরাধে{' '}
+              <strong className="text-[#00573F] underline">দোষী ব্যক্তি</strong> প্রচলিত আইনে
+              অন্যান্য অপরাধের জন্য নির্ধারিত দণ্ডের মধ্যে সর্বোচ্চ দণ্ডে দণ্ডিত হইবে।&rdquo;
+            </div>
+            <div className="font-mono text-[10.5px] text-[#4E4B44]">
+              Source: <code>bdlaws.minlaw.gov.bd/act-details-957.html</code> · SHA-256{' '}
+              <code>effda078…</code>
+            </div>
+          </div>
+          <div className="space-y-1 text-[#00573F] leading-relaxed">
+            <div className="font-mono text-[10.5px] font-semibold uppercase tracking-wide">
+              Lean 4 Theorem: art7A_3_bengali_says_guilty_not_alleged
+            </div>
+            <p>
+              Authoritative Bengali Art. 7A(3) literally reads{' '}
+              <strong>&ldquo;দোষী ব্যক্তি&rdquo;</strong> (<em>guilty / convicted person</em>) and
+              does <strong>not</strong> contain <code>অভিযুক্ত</code> (<em>alleged</em>). Under
+              Article 153(3) (<em>&ldquo;the Bengali text shall prevail&rdquo;</em>), the English
+              PDF&apos;s <em>&ldquo;alleged&rdquo;</em> phrase is a severe translation defect
+              legally superseded by Bengali — independently of the HCD striking down Arts. 7A–7B.
+            </p>
+          </div>
+        </div>
+
+        <div className="border border-[#D8D1C4] bg-[#FFFEFA] overflow-x-auto max-h-[420px] overflow-y-auto">
           <table className="w-full text-left text-xs">
             <thead className="sticky top-0 bg-[#EFEAE0] z-10">
               <tr className="border-b border-[#141413] font-mono text-[11px] text-[#4E4B44]">
                 <th className="py-2.5 px-4">PDF page</th>
                 <th className="py-2.5 px-4">Provision</th>
                 <th className="py-2.5 px-4">Class</th>
-                <th className="py-2.5 px-4">Verbatim PDF text</th>
+                <th className="py-2.5 px-4">Verbatim raw PDF text</th>
                 <th className="py-2.5 px-4">Expected / legal impact</th>
               </tr>
             </thead>
@@ -360,9 +408,19 @@ export default function MathCasesPage({
               {filteredBugs.map((b, i) => (
                 <tr key={i} className="hover:bg-[#F7F4EC]">
                   <td className="py-2.5 px-4 font-mono text-[#726D62] whitespace-nowrap">{b.page}</td>
-                  <td className="py-2.5 px-4 font-mono font-semibold text-[#141413] whitespace-nowrap">{b.art}</td>
+                  <td className="py-2.5 px-4 font-mono font-semibold text-[#141413] whitespace-nowrap">
+                    {b.art}
+                  </td>
                   <td className="py-2.5 px-4">
-                    <ArchivalTag tone={b.kind === 'Substantive' ? 'red' : 'ochre'}>
+                    <ArchivalTag
+                      tone={
+                        b.kind.startsWith('Substantive')
+                          ? 'red'
+                          : b.scope === 'Footnote'
+                            ? 'muted'
+                            : 'ochre'
+                      }
+                    >
                       {b.kind}
                     </ArchivalTag>
                   </td>
@@ -373,6 +431,11 @@ export default function MathCasesPage({
             </tbody>
           </table>
         </div>
+        <p className="mt-2.5 font-mono text-[11px] text-[#726D62]">
+          Zero normalization artifacts: raw PDF p. 31 prints Art. 73A(2) as{' '}
+          <code>&ldquo;Prime Minister, [* * *], Minister of State&rdquo;</code> (bracketed 12th
+          Amendment omission marker), which is normalized cleanly and excluded from the bug count.
+        </p>
       </FolioRule>
     </div>
   );

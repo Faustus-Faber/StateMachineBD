@@ -19,7 +19,9 @@ STEPS = Path(r"C:\Users\faustus\.gemini\antigravity\brain\c999b5f3-1529-411c-8e1
 def clean_bdlaws_text(raw_text: str) -> str:
     """Remove editorial footnote numbers (e.g. '6 [Bangla]' -> 'Bangla') while keeping verbatim words and official typos."""
     s = raw_text
-    # Remove inline omitted-clause markers like '14 [* * *]' -> ''
+    # Remove inline omitted-clause markers cleanly WITHOUT creating synthetic double commas (e.g. Art. 73A(2) 'Prime Minister, 50 [* * *], Minister' -> 'Prime Minister, Minister')
+    s = re.sub(r',\s*\b\d+\s*\[\s*\*\s*\*\s*\*\s*\]\s*,', ',', s)
+    s = re.sub(r',\s*\[\s*\*\s*\*\s*\*\s*\]\s*,', ',', s)
     s = re.sub(r'\b\d+\s*\[\s*\*\s*\*\s*\*\s*\]', '', s)
     s = re.sub(r'\[\s*\*\s*\*\s*\*\s*\]', '', s)
     # Remove footnote number immediately before '[' (e.g. '6 [Bangla]' -> '[Bangla]')
@@ -89,9 +91,13 @@ def extract_clean_constitution():
         json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     print(f"[OK] Act 367 clean v2: {len(articles)} articles, {len(footnotes)} official footnotes, sha={sha154[:16]}")
-    # Sanity check ALL 19 official Act 367 PDF typos/bugs survived verbatim!
+    # Sanity check ALL 22 enacted-body + 3 official footnote verbatim PDF bugs survived (0 normalization artifacts!)
     by_id = {a["id"]: a["text"] for a in articles}
     by_id["Preamble"] = preamble_clean
+    fn_by_num = {f["num"]: f["text"] for f in footnotes}
+    # Verify Art. 73A(2) no longer produces a synthetic double comma!
+    assert "Prime Minister,, Minister" not in by_id["73A"], "Synthetic double comma still present in Art. 73A!"
+    assert "Prime Minister, Minister of State" in by_id["73A"], "Art. 73A(2) clean comma failed!"
     checks = [
         ("Preamble", "Beneficient"),
         ("6", "Bangladeshies"),
@@ -102,14 +108,15 @@ def extract_clean_constitution():
         ("59", "Everybody such as is referred"),
         ("66", "not to be disqualified its holder"),
         ("67", "(a) if fails,"),
-        ("73A", "Prime Minister,, Minister of State"),
         ("74", "(b) it he becomes"),
         ("74", "(d) it he resigns"),
+        ("78", "committees and member may be determined"),
         ("99", "offece of profit"),
         ("99", "Jugde"),
         ("99", "rermoval therefrom"),
         ("102", "in connec-tion with"),
         ("102", "forgoing"),
+        ("102", "Whereon an application made"),
         ("102", "has heen given"),
         ("102", "sub-caluse (b)"),
         ("141A", "occurs first.."),
@@ -117,7 +124,17 @@ def extract_clean_constitution():
     ]
     for aid, needle in checks:
         assert needle in by_id[aid], f"Missing official PDF bug {needle!r} in Art {aid}!"
-    print(f"[OK] All {len(checks)} official Act 367 PDF typos & drafting bugs preserved byte-for-byte!")
+    fn_checks = [
+        (9, "formar article 6"),
+        (36, "Act No 29 0f 2018"),
+        (67, "Election Commissoners"),
+    ]
+    for fnum, needle in fn_checks:
+        assert needle in fn_by_num[fnum], f"Missing official PDF footnote bug {needle!r} in fn. {fnum}!"
+    # Also confirm raw Art. 141A(2)(c) carries the literal PDF split double period 'occurs first.].'
+    raw_141a = next(a["raw_text"] for a in articles if a["id"] == "141A")
+    assert "occurs first.]. " in raw_141a or "occurs first.]." in raw_141a, "Raw 141A missing literal 'occurs first.].'"
+    print(f"[OK] All {len(checks)} enacted-body + {len(fn_checks)} footnote = {len(checks)+len(fn_checks)} verbatim official PDF bugs preserved (0 normalization artifacts)!")
     return out
 
 def strip_statute_enacted_body(md: str) -> str:
@@ -156,30 +173,34 @@ def extract_central_statutes():
     ]
 
     # Exact curated ghosts to extract verbatim from the enacted bodies (not footnotes!)
+    # Transparently classified into 3 legal categories:
+    #   - encoding_or_adaptation_bug    (3): Clear mechanical/UTF-8 defects needing immediate fix
+    #   - obsolete_imperial_or_currency (6): British Crown, pre-1971 rupee fines, defunct 1956 Pakistan Const.
+    #   - historical_adaptation_citation (5): Historical short titles / pre-1971 statutory citations intentionally preserved by adaptation orders (P.O. 48 of 1972)
     ghost_queries = {
         "penal_code_1860": [
-            ("s. 230 Illustration (d)", "colonial_monarchy", "Company's taka is the Queen's coin"),
-            ("s. 230 Illustration (e)", "colonial_currency", "Farukhabad\" taka"),
-            ("s. 240 Illustration", "colonial_botched_replace", "counterfeit Company's taka"),
-            ("s. 131 / Dominions", "colonial_empire", "Her Majesty's dominions"),
-            ("s. 61-62 Repeal Note", "obsolete_indian_act", "Indian Penal Code (Amendment) Act, 1921"),
-            ("s. 53A Encoding Corruption", "portal_utf8_corruption", "in force shallð-"),
+            ("s. 230 Illustration (d)", "colonial_monarchy", "encoding_or_adaptation_bug", "Mechanical search-replace of 'rupee' -> 'taka' turned East India Company currency into 'Company's taka is the Queen's coin'.", "Company's taka is the Queen's coin"),
+            ("s. 230 Illustration (e)", "colonial_currency", "obsolete_imperial_or_currency", "19th-century British Indian mint illustration still printed in living criminal code.", "Farukhabad\" taka"),
+            ("s. 240 Illustration", "colonial_botched_replace", "encoding_or_adaptation_bug", "Botched mechanical adaptation substituted 'taka' into East India Company coinage clause.", "counterfeit Company's taka"),
+            ("s. 131 / Dominions", "colonial_empire", "obsolete_imperial_or_currency", "Unadapted British Crown sovereignty language remaining in enacted criminal text.", "Her Majesty's dominions"),
+            ("s. 61-62 Repeal Note", "obsolete_indian_act", "obsolete_imperial_or_currency", "Pre-1947 repealed Indian statutory reference lingering in enacted body.", "Indian Penal Code (Amendment) Act, 1921"),
+            ("s. 53A Encoding Corruption", "portal_utf8_corruption", "encoding_or_adaptation_bug", "Live UTF-8 mojibake corruption ('shallð-') in official bdlaws portal text.", "in force shallð-"),
         ],
         "general_clauses_1897": [
-            ("s. 3(14a)", "obsolete_capital_spelling", "Dacca Metropolitan Area as defined in the Dacca Metropolitan Police Ordinance, 1976"),
-            ("s. 5A", "pre_independence_order", "Pakistan (Adaptation of Existing Pakistan Laws) Order, 1947 (Governor General's Order 20 of 1947)"),
+            ("s. 3(14a)", "obsolete_capital_spelling", "historical_adaptation_citation", "Historical statutory short title ('Dacca Metropolitan Police Ordinance, 1976') preserved prior to the 1982 'Dhaka' spelling change.", "Dacca Metropolitan Area as defined in the Dacca Metropolitan Police Ordinance, 1976"),
+            ("s. 5A", "pre_independence_order", "historical_adaptation_citation", "Historical legal-continuity citation preserved intentionally by post-1947/1972 adaptation laws rather than a drafting typo.", "Pakistan (Adaptation of Existing Pakistan Laws) Order, 1947 (Governor General's Order 20 of 1947)"),
         ],
         "essential_services_1958": [
-            ("Preamble", "defunct_constitution", "Article 193 of the Constitution of the Islamic Republic of Pakistan"),
-            ("Short Title", "pre_1971_entity", "East Pakistan Ordinance"),
+            ("Preamble", "defunct_constitution", "obsolete_imperial_or_currency", "Enacted preamble still invokes Article 193 of the abrogated 1956 Constitution of Pakistan.", "Article 193 of the Constitution of the Islamic Republic of Pakistan"),
+            ("Short Title", "pre_1971_entity", "historical_adaptation_citation", "Historical short title ('East Pakistan Ordinance') retained by the Bangladesh Laws (Revision and Declaration) Act / adaptation orders.", "East Pakistan Ordinance"),
         ],
         "essential_commodities_1956": [
-            ("s. 10 Fine Penalty", "obsolete_currency", "exceeding one thousand rupees"),
-            ("Title", "pre_1971_entity", "East Pakistan Act"),
+            ("s. 10 Fine Penalty", "obsolete_currency", "obsolete_imperial_or_currency", "Unconverted pre-1971 currency penalty ('one thousand rupees') warranting statutory cleanup to Taka.", "exceeding one thousand rupees"),
+            ("Title", "pre_1971_entity", "historical_adaptation_citation", "Historical short title ('East Pakistan Act') retained under statutory adaptation continuity rather than an accidental typo.", "East Pakistan Act"),
         ],
         "state_acquisition_bonds_1957": [
-            ("s. 10 Probate Limit", "obsolete_currency", "exceed five thousand rupees"),
-            ("Title", "pre_1971_entity", "East Pakistan Act"),
+            ("s. 10 Probate Limit", "obsolete_currency", "obsolete_imperial_or_currency", "Unconverted pre-1971 statutory probate ceiling ('five thousand rupees') warranting modernization.", "exceed five thousand rupees"),
+            ("Title", "pre_1971_entity", "historical_adaptation_citation", "Historical short title ('East Pakistan Act') retained under statutory adaptation continuity rather than an accidental typo.", "East Pakistan Act"),
         ],
     }
 
@@ -238,7 +259,7 @@ def extract_central_statutes():
             "dependencies": deps,
         })
 
-        for sec, kind, needle in ghost_queries.get(sid, []):
+        for sec, kind, legal_cat, legal_note, needle in ghost_queries.get(sid, []):
             hit = extract_snippet(enacted, needle, pad_left=70, pad_right=90)
             if hit:
                 ghosts_out.append({
@@ -249,6 +270,8 @@ def extract_central_statutes():
                     "raw_sha256": sha[:16],
                     "section": sec,
                     "kind": kind,
+                    "legal_category": legal_cat,
+                    "legal_note": legal_note,
                     "needle": hit["needle"],
                     "byte_pos": hit["byte_pos"],
                     "snippet": hit["snippet"],

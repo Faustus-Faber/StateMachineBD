@@ -10,6 +10,9 @@
 'StateMachineBD.V2.constitution_dual_track_ok' depends on axioms: [propext]
 'StateMachineBD.V2.constitution_accounted' depends on axioms: [propext]
 'StateMachineBD.V2.drifting_2026_exact' depends on axioms: [propext]
+'StateMachineBD.V2.judicial_drift_2026_exact' depends on axioms: [propext]
+'StateMachineBD.V2.typo_drift_2026_exact' depends on axioms: [propext]
+'StateMachineBD.V2.drift_partition_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateMachineBD.V2.Tests.mutation_count' depends on axioms: [propext]
 'StateMachineBD.V2.Tests.zero_mutants_survive' depends on axioms: [propext]
 'StateMachineBD.V2.Tests.all_provisions_zero_survivors' depends on axioms: [propext]
@@ -22,6 +25,7 @@
 'StateMachineBD.V2.Rules.all_rules_complete' depends on axioms: [propext]
 'StateMachineBD.V2.Central.Ghosts.all_colonial_ghosts_verified' does not depend on any axioms
 'StateMachineBD.V2.Central.Ghosts.penal_code_queens_coin' depends on axioms: [propext]
+'StateMachineBD.V2.Central.Ghosts.ghost_category_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StateMachineBD.V2.Central.Cascade.all_statute_links_verified' does not depend on any axioms
 'StateMachineBD.V2.Cases.BasicStructure.doctrine_survives_iff' does not depend on any axioms
 'StateMachineBD.V2.Cases.BasicStructure.mutual_override_deadlock_gazette' depends on axioms: [propext]
@@ -48,9 +52,17 @@
  Classical.choice,
  Quot.sound]
 'StateMachineBD.V2.Cases.TaxCliff.repaired_tax_monotonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StateMachineBD.V2.Cases.OfficialPrintDrift.nine_judicial_overrides_2026' depends on axioms: [propext]
+'StateMachineBD.V2.Cases.OfficialPrintDrift.thirteen_typo_drifts_2026' depends on axioms: [propext]
 'StateMachineBD.V2.Cases.OfficialPrintDrift.twentytwo_provisions_drift_2026' depends on axioms: [propext]
 'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p1_beneficient' depends on axioms: [propext]
 'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p4_7A_alleged' depends on axioms: [propext]
+'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p34_78_member' depends on axioms: [propext]
+'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p46_102_whereon' depends on axioms: [propext]
+'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p71_fn9_formar' does not depend on any axioms
+'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p72_fn36_zero_of' does not depend on any axioms
+'StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p73_fn67_commissoners' does not depend on any axioms
+'StateMachineBD.V2.Cases.OfficialPrintDrift.art7A_3_bengali_says_guilty_not_alleged' depends on axioms: [propext]
 'StateMachineBD.V2.Automata.DFA.product_accepts' does not depend on any axioms
 'StateMachineBD.V2.Automata.DFA.language_empty_of_invariant' does not depend on any axioms
 'StateMachineBD.V2.Automata.DFA.isEmpty_sound' depends on axioms: [propext, Quot.sound]

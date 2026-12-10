@@ -352,19 +352,28 @@ def build_all_provisions():
             ], gaz_expected=today, crt_expected=today)
             return
 
-        # 13. Article 73A (Inserted 4th Amend 1975 s.9; "Deputy Prime Minister" omitted 12th Amend 1991 s.7 leaving double comma ",,"!)
+        # 13. Article 73A (Inserted 4th Amend 1975 s.9; "Deputy Prime Minister" omitted 12th Amend 1991 s.7.
+        # Note: Raw PDF p. 31 prints "Prime Minister, [* * *], Minister of State" — NOT a double-comma typo once omission brackets are cleanly removed!)
         if aid == "73A":
-            assert "Prime Minister,, Minister of State" in today
-            t1975 = today.replace(" or to speak on any matter not related to his Ministry", "").replace("Prime Minister,, Minister of State", "Prime Minister, Deputy Prime Minister, Minister of State")
+            assert "Prime Minister, Minister of State" in today
+            t1975 = today.replace(" or to speak on any matter not related to his Ministry", "").replace("Prime Minister, Minister of State", "Prime Minister, Deputy Prime Minister, Minister of State")
             op91a, t91a = make_splice(t1975, "entitled to vote unless", "entitled to vote or to speak on any matter not related to his Ministry unless")
             op91b, t91b = make_splice(t91a, "Prime Minister, Deputy Prime Minister, Minister of State", "Prime Minister, Minister of State")
-            op_drift, t_gaz = make_splice(t91b, "Prime Minister, Minister of State", "Prime Minister,, Minister of State")
             add_prov(lid, aid, title, part, None, [
                 {"auth": {"kind": "amendment", "num": 4, "sec": "s.9"}, "scope": "both", "day": 19750125, "op": {"op": "create", "body": t1975}},
                 {"auth": {"kind": "amendment", "num": 12, "sec": "s.7(a)"}, "scope": "both", "day": 19910918, "op": op91a},
                 {"auth": {"kind": "amendment", "num": 12, "sec": "s.7(b)"}, "scope": "both", "day": 19910918, "op": op91b},
-                {"auth": {"kind": "portalDrift", "note": "bdlaws Act 367 double comma ',,' left after omitting Deputy Prime Minister"}, "scope": "gazetteOnly", "day": 19910919, "op": op_drift},
             ], gaz_expected=today, crt_expected=t91b)
+            return
+
+        # 14b. Article 78 (Page 34 verbatim PDF typo: 'of its committees and member may be determined' -> singular 'member' for 'members')
+        if aid == "78":
+            assert "of its committees and member may be determined" in today
+            clean_enacted = today.replace("of its committees and member may be determined", "of its committees and members may be determined")
+            op_drift, _ = make_splice(clean_enacted, "of its committees and members may be determined", "of its committees and member may be determined")
+            add_prov(lid, aid, title, part, clean_enacted, [
+                {"auth": {"kind": "portalDrift", "note": "bdlaws Act 367 Page 34 typo: singular 'member' for 'members' in Art. 78(5)"}, "scope": "gazetteOnly", "day": 20110704, "op": op_drift}
+            ], gaz_expected=today, crt_expected=clean_enacted)
             return
 
         # 14. Article 74 ("exercising the functions of the" -> "acting as", 4th Amend 1975 s.10 + portal typos "it he")
@@ -438,19 +447,27 @@ def build_all_provisions():
             ], gaz_expected=today, crt_expected=clean_enacted)
             return
 
-        # 19. Article 102 (4 real official bdlaws portal typos: 'connec-tion', 'forgoing', 'heen', 'sub-caluse')
+        # 19. Article 102 (5 real official bdlaws portal typos on pp. 45-46: 'connec-tion', 'forgoing', 'Whereon', 'heen', 'sub-caluse')
         if aid == "102":
-            assert "connec-tion" in today and "forgoing" in today and "has heen given" in today and "sub-caluse" in today
-            clean_enacted = today.replace("connec-tion", "connection").replace("forgoing", "foregoing").replace("has heen given", "has been given").replace("sub-caluse", "sub-clause")
+            assert "connec-tion" in today and "forgoing" in today and "(4) Whereon an application" in today and "has heen given" in today and "sub-caluse" in today
+            clean_enacted = (
+                today.replace("connec-tion", "connection")
+                     .replace("forgoing", "foregoing")
+                     .replace("(4) Whereon an application", "(4) Where on an application")
+                     .replace("has heen given", "has been given")
+                     .replace("sub-caluse", "sub-clause")
+            )
             op1, s1 = make_splice(clean_enacted, "in connection with the affairs of the Republic or of a local authority, to refrain", "in connec-tion with the affairs of the Republic or of a local authority, to refrain")
             op2, s2 = make_splice(s1, "the foregoing clauses", "the forgoing clauses")
-            op3, s3 = make_splice(s2, "has been given reasonable notice", "has heen given reasonable notice")
-            op4, s4 = make_splice(s3, "sub-clause (b)", "sub-caluse (b)")
+            op3, s3 = make_splice(s2, "(4) Where on an application", "(4) Whereon an application")
+            op4, s4 = make_splice(s3, "has been given reasonable notice", "has heen given reasonable notice")
+            op5, s5 = make_splice(s4, "sub-clause (b)", "sub-caluse (b)")
             add_prov(lid, aid, title, part, clean_enacted, [
-                {"auth": {"kind": "portalDrift", "note": "bdlaws Act 367 typo 'connec-tion'"}, "scope": "gazetteOnly", "day": 20110704, "op": op1},
-                {"auth": {"kind": "portalDrift", "note": "bdlaws Act 367 typo 'forgoing'"}, "scope": "gazetteOnly", "day": 20110704, "op": op2},
-                {"auth": {"kind": "portalDrift", "note": "bdlaws Act 367 typo 'heen'"}, "scope": "gazetteOnly", "day": 20110704, "op": op3},
-                {"auth": {"kind": "portalDrift", "note": "bdlaws Act 367 typo 'sub-caluse'"}, "scope": "gazetteOnly", "day": 20110704, "op": op4},
+                {"auth": {"kind": "portalDrift", "note": "bdlaws Act 367 p.45 typo 'connec-tion'"}, "scope": "gazetteOnly", "day": 20110704, "op": op1},
+                {"auth": {"kind": "portalDrift", "note": "bdlaws Act 367 p.46 typo 'forgoing'"}, "scope": "gazetteOnly", "day": 20110704, "op": op2},
+                {"auth": {"kind": "portalDrift", "note": "bdlaws Act 367 p.46 typo 'Whereon' for 'Where on'"}, "scope": "gazetteOnly", "day": 20110704, "op": op3},
+                {"auth": {"kind": "portalDrift", "note": "bdlaws Act 367 p.46 typo 'heen'"}, "scope": "gazetteOnly", "day": 20110704, "op": op4},
+                {"auth": {"kind": "portalDrift", "note": "bdlaws Act 367 p.46 typo 'sub-caluse'"}, "scope": "gazetteOnly", "day": 20110704, "op": op5},
             ], gaz_expected=today, crt_expected=clean_enacted)
             return
 
@@ -492,7 +509,7 @@ def build_all_provisions():
                 {"auth": {"kind": "amendment", "num": 4,  "sec": "s.28"}, "scope": "both", "day": 19750125, "op": op75},
                 {"auth": {"kind": "amendment", "num": 12, "sec": "s.17"}, "scope": "both", "day": 19910918, "op": op91},
                 {"auth": {"kind": "amendment", "num": 15, "sec": "s.41(a)"}, "scope": "both", "day": 20110703, "op": op11},
-                {"auth": {"kind": "portalDrift", "note": "bdlaws Act 367 double period 'occurs first..'"}, "scope": "gazetteOnly", "day": 20110704, "op": op_drift},
+                {"auth": {"kind": "portalDrift", "note": "bdlaws Act 367 p.61 stray duplicate period across closing bracket ('occurs first.].' -> 'occurs first..')"}, "scope": "gazetteOnly", "day": 20110704, "op": op_drift},
             ], gaz_expected=today, crt_expected=t2011)
             return
 
@@ -622,24 +639,60 @@ def main():
     emit_lean_part("Judiciary.lean", "Parts VI–VIII (Arts. 94–132)", "partJudiciary", g3)
     emit_lean_part("State.lean",     "Parts IX–XI (Arts. 133–153)",  "partState",     g4)
 
-    # Emit Const.lean unifying all 4 modules
+    # Emit Const.lean unifying all 4 modules with strict kernel partition:
+    # 9 substantive Supreme Court judicial overrides vs. 13 purely textual/print typos!
     drifting = [p["id"] for p in provs if p["gazetteToday"] != p["courtToday"]]
+    judicial_drifting = [
+        p["id"] for p in provs
+        if p["gazetteToday"] != p["courtToday"]
+        and any(r["auth"]["kind"] == "supremeCourt" for r in p["revisions"])
+    ]
+    typo_drifting = [pid for pid in drifting if pid not in judicial_drifting]
+    assert len(judicial_drifting) == 9, f"Expected 9 judicial overrides, got {judicial_drifting}"
+    assert len(typo_drifting) == 13, f"Expected 13 typo drifts, got {typo_drifting}"
     total_revs = sum(len(p["revisions"]) for p in provs)
+
+    # Exact reconciled accounting across every corpus lens (zero cross-tab discrepancies!)
+    gaz_active_count = sum(1 for p in provs if p["gazetteToday"] is not None)
+    crt_active_count = sum(1 for p in provs if p["courtToday"] is not None)
+    either_active_count = sum(1 for p in provs if p["gazetteToday"] is not None or p["courtToday"] is not None)
+    both_omitted_ids = [p["id"] for p in provs if p["gazetteToday"] is None and p["courtToday"] is None]
+    provision_accounting = {
+        "baseArticles": 153,
+        "letteredAct367Articles": 14,
+        "act367ArticleEntries": 167,
+        "act367ActiveArticles": 166,
+        "act367OmittedArticles": 1,
+        "preambleEntries": 1,
+        "revivedChapterIIAArticles": 5,
+        "totalDualTrackProvisions": len(provs),
+        "activeOnGazette2026": gaz_active_count,
+        "activeOnCourtInForce2026": crt_active_count,
+        "activeOnAtLeastOneTrack2026": either_active_count,
+        "omittedOnBothTracks2026": both_omitted_ids,
+        "officialPdfFootnotes": 106,
+        "judicialOverrideDrifts2026": len(judicial_drifting),
+        "printTypoOnlyDrifts2026": len(typo_drifting),
+        "totalDriftingProvisions2026": len(drifting),
+    }
+
     const_lean = f"""import StateMachineBD.Const.Preamble
 import StateMachineBD.Const.Executive
 import StateMachineBD.Const.Judiciary
 import StateMachineBD.Const.State
 /-!
-# StateMachineBD v2.0 — Complete 173-Provision Dual-Track Constitution of Bangladesh
+# StateMachineBD v2.2 — Complete 173-Provision Dual-Track Constitution of Bangladesh
 
-Unifies Preamble + all 167 Act 367 Articles + 5 revived Chapter IIA Caretaker
-Articles (`58A–58E`), replayed on BOTH `Track.gazette` (`bdlaws.minlaw.gov.bd`)
-and `Track.courtInForce` (living Supreme Court jurisprudence) from 16 Dec 1972
-to 16 Dec 2026.
+Unifies Preamble + all 167 Act 367 Articles (153 base + 14 lettered) + 5 revived
+Chapter IIA Caretaker Articles (`58A–58E`), replayed on BOTH `Track.gazette`
+(`bdlaws.minlaw.gov.bd`) and `Track.courtInForce` (living Supreme Court jurisprudence)
+from 16 Dec 1972 to 16 Dec 2026.
 
-* Total provisions: {len(provs)}
+* Total dual-track provisions: {len(provs)} ({gaz_active_count} active on `gazette`, {crt_active_count} active on `courtInForce`, {either_active_count} active on at least one track; only `Art. 92A` omitted on both)
 * Total dated dual-track revisions: {total_revs}
-* Provisions currently drifting between official portal and living court law: {len(drifting)} ({", ".join(drifting)})
+* Substantive judicial-override drifts (Portal ≠ Supreme Court): **{len(judicial_drifting)}** ({", ".join(judicial_drifting)})
+* Purely textual / typographical print drifts on `bdlaws`: **{len(typo_drifting)}** ({", ".join(typo_drifting)})
+* Disjoint union (`9 + 13 = {len(drifting)}`): proved strictly inside Lean 4's kernel (`drift_partition_exact`).
 -/
 
 namespace StateMachineBD.V2
@@ -660,10 +713,17 @@ theorem constitution_accounted : constitution.all Provision.accounted = true := 
 /-- Exact total count of provisions in the Dual-Track Constitution corpus. -/
 theorem constitution_count : constitution.length = {len(provs)} := by decide +kernel
 
-/-- Exact list of provisions where `bdlaws.minlaw.gov.bd` (`Track.gazette`) diverges from
-    living Supreme Court / enacted law (`Track.courtInForce`) on 16 Dec 2026. -/
+/-- Exact list of all provisions where `Track.gazette` differs from `Track.courtInForce` on 16 Dec 2026. -/
 def driftingIds2026 : List String :=
   (constitution.filter fun p => p.driftsOn auditDay).map (·.id)
+
+/-- Strictly the **9 substantive judicial-override drifts** (Supreme Court altered operative law while `bdlaws` prints superseded text). -/
+def judicialDriftIds2026 : List String :=
+  (constitution.filter fun p => p.hasJudicialDrift auditDay).map (·.id)
+
+/-- Strictly the **13 purely textual / typographical print drifts** on `bdlaws` (zero judicial override). -/
+def typoDriftIds2026 : List String :=
+  (constitution.filter fun p => p.hasTypoOnlyDrift auditDay).map (·.id)
 
 theorem drifting_2026_exact :
     driftingIds2026 = [{", ".join(json.dumps(x) for x in drifting)}] := by
@@ -671,6 +731,26 @@ theorem drifting_2026_exact :
 
 theorem drifting_2026_count : driftingIds2026.length = {len(drifting)} := by
   rw [drifting_2026_exact]; rfl
+
+theorem judicial_drift_2026_exact :
+    judicialDriftIds2026 = [{", ".join(json.dumps(x) for x in judicial_drifting)}] := by
+  decide +kernel
+
+theorem judicial_drift_2026_count : judicialDriftIds2026.length = {len(judicial_drifting)} := by
+  rw [judicial_drift_2026_exact]; rfl
+
+theorem typo_drift_2026_exact :
+    typoDriftIds2026 = [{", ".join(json.dumps(x) for x in typo_drifting)}] := by
+  decide +kernel
+
+theorem typo_drift_2026_count : typoDriftIds2026.length = {len(typo_drifting)} := by
+  rw [typo_drift_2026_exact]; rfl
+
+/-- Disjointness & exhaustiveness proof: `9 judicial overrides + 13 print typos = 22 total drifts` (zero overlap!). -/
+theorem drift_partition_exact :
+    judicialDriftIds2026.length + typoDriftIds2026.length = driftingIds2026.length ∧
+    (judicialDriftIds2026.all fun x => !typoDriftIds2026.contains x) = true := by
+  decide +kernel
 
 end StateMachineBD.V2
 """
@@ -681,11 +761,14 @@ end StateMachineBD.V2
         "provision_count": len(provs),
         "revision_count": total_revs,
         "drifting_2026": drifting,
+        "judicial_drifts_2026": judicial_drifting,
+        "typo_drifts_2026": typo_drifting,
+        "provision_accounting": provision_accounting,
         "provisions": provs,
     }, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print(f"[OK] Emitted 4 Const/*.lean modules + Const.lean + data/bd_dual_track_history.json")
-    print(f"     Total provisions: {len(provs)} | Revisions: {total_revs} | Drifting 2026 ({len(drifting)}): {drifting}")
+    print(f"     Total provisions: {len(provs)} | Revisions: {total_revs} | Judicial overrides ({len(judicial_drifting)}): {judicial_drifting} | Print typos ({len(typo_drifting)}): {typo_drifting}")
 
 
 if __name__ == "__main__":

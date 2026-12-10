@@ -25,6 +25,9 @@ ZERO `Lean.trustCompiler`, ZERO custom axioms!
 #print axioms StateMachineBD.V2.constitution_dual_track_ok
 #print axioms StateMachineBD.V2.constitution_accounted
 #print axioms StateMachineBD.V2.drifting_2026_exact
+#print axioms StateMachineBD.V2.judicial_drift_2026_exact
+#print axioms StateMachineBD.V2.typo_drift_2026_exact
+#print axioms StateMachineBD.V2.drift_partition_exact
 #print axioms StateMachineBD.V2.Tests.mutation_count
 #print axioms StateMachineBD.V2.Tests.zero_mutants_survive
 #print axioms StateMachineBD.V2.Tests.all_provisions_zero_survivors
@@ -43,6 +46,7 @@ ZERO `Lean.trustCompiler`, ZERO custom axioms!
 -- v2.0 Central Statutes Colonial Ghosts & Cascade
 #print axioms StateMachineBD.V2.Central.Ghosts.all_colonial_ghosts_verified
 #print axioms StateMachineBD.V2.Central.Ghosts.penal_code_queens_coin
+#print axioms StateMachineBD.V2.Central.Ghosts.ghost_category_partition
 #print axioms StateMachineBD.V2.Central.Cascade.all_statute_links_verified
 
 -- v2.0 All 7 Signature Mathematical Legal Cases
@@ -60,9 +64,17 @@ ZERO `Lean.trustCompiler`, ZERO custom axioms!
 #print axioms StateMachineBD.V2.Cases.TaxCliff.all_4999_incomes_strictly_poorer
 #print axioms StateMachineBD.V2.Cases.TaxCliff.all_four_wealth_cliffs_jump
 #print axioms StateMachineBD.V2.Cases.TaxCliff.repaired_tax_monotonic
+#print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.nine_judicial_overrides_2026
+#print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.thirteen_typo_drifts_2026
 #print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.twentytwo_provisions_drift_2026
 #print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p1_beneficient
 #print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p4_7A_alleged
+#print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p34_78_member
+#print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p46_102_whereon
+#print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p71_fn9_formar
+#print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p72_fn36_zero_of
+#print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.pdf_p73_fn67_commissoners
+#print axioms StateMachineBD.V2.Cases.OfficialPrintDrift.art7A_3_bengali_says_guilty_not_alleged
 
 -- v2.1 Formal Automata Theory & Synchronous Product-DFA Conflict Proofs
 #print axioms StateMachineBD.V2.Automata.DFA.product_accepts

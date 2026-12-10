@@ -75,9 +75,9 @@ export default function NormsRefsPage({
     <div className="space-y-9">
       <FolioHeader
         folioNumber="08"
-        sectionLabel="Refs.lean & Rules/*.lean · 172 Active Provisions"
+        sectionLabel="Refs.lean & Rules/*.lean · 172 Active Provisions (173 Dual-Track − Art. 92A)"
         title={`${data.meta.deonticNorms} Clause-Complete Deontic Norms & Reference Graph`}
-        summary="Every enacted clause across all 172 active constitutional provisions is typed by constitutional actor and deontic modality — proved 100% verbatim-quoted (all_rules_quote) and 100% clause-complete with zero skipped clauses (all_rules_complete)."
+        summary="Every enacted clause across all 172 active constitutional provisions (the 173 dual-track corpus minus doubly-omitted Art. 92A; 167 active on gazette, 170 active on courtInForce) is typed by constitutional actor and deontic modality — proved 100% verbatim-quoted (all_rules_quote) and 100% clause-complete with zero skipped clauses (all_rules_complete)."
         meta={
           <>
             <ArchivalTag tone="green">{data.refsSummary.landing_count} landing refs</ArchivalTag>

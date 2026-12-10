@@ -119,6 +119,8 @@
       "raw_sha256": "c863519d6af20e0c",
       "section": "s. 230 Illustration (d)",
       "kind": "colonial_monarchy",
+      "legal_category": "encoding_or_adaptation_bug",
+      "legal_note": "Mechanical search-replace of 'rupee' -> 'taka' turned East India Company currency into 'Company's taka is the Queen's coin'.",
       "needle": "Company's taka is the Queen's coin",
       "byte_pos": 70,
       "snippet": "are not intended to be used as money. (d) The coin denominated as the Company's taka is the Queen's coin. (e) The \"Farukhabad\" taka, which was formerly used as money under the authority of the G"
@@ -131,6 +133,8 @@
       "raw_sha256": "c863519d6af20e0c",
       "section": "s. 230 Illustration (e)",
       "kind": "colonial_currency",
+      "legal_category": "obsolete_imperial_or_currency",
+      "legal_note": "19th-century British Indian mint illustration still printed in living criminal code.",
       "needle": "Farukhabad\" taka",
       "byte_pos": 69,
       "snippet": "coin denominated as the Company's taka is the Queen's coin. (e) The \"Farukhabad\" taka, which was formerly used as money under the authority of the Government of India, is Bang"
@@ -143,6 +147,8 @@
       "raw_sha256": "c863519d6af20e0c",
       "section": "s. 240 Illustration",
       "kind": "colonial_botched_replace",
+      "legal_category": "encoding_or_adaptation_bug",
+      "legal_note": "Botched mechanical adaptation substituted 'taka' into East India Company coinage clause.",
       "needle": "counterfeit Company's taka",
       "byte_pos": 69,
       "snippet": "coin counterfeited, or with both. Illustration A, a coiner, delivers counterfeit Company's taka to his accomplice B, for the purpose of uttering them. B sells the taka to C, another, ut"
@@ -155,6 +161,8 @@
       "raw_sha256": "c863519d6af20e0c",
       "section": "s. 131 / Dominions",
       "kind": "colonial_empire",
+      "legal_category": "obsolete_imperial_or_currency",
+      "legal_note": "Unadapted British Crown sovereignty language remaining in enacted criminal text.",
       "needle": "Her Majesty's dominions",
       "byte_pos": 70,
       "snippet": "ecutive government in any part of Bangladesh, and also in any part of Her Majesty's dominions or in any foreign country.] \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ \\ Cha"
@@ -167,6 +175,8 @@
       "raw_sha256": "c863519d6af20e0c",
       "section": "s. 61-62 Repeal Note",
       "kind": "obsolete_indian_act",
+      "legal_category": "obsolete_imperial_or_currency",
+      "legal_note": "Pre-1947 repealed Indian statutory reference lingering in enacted body.",
       "needle": "Indian Penal Code (Amendment) Act, 1921",
       "byte_pos": 70,
       "snippet": "ous and the rest simple. [Repealed] 61. [Repealed by section 4 of the Indian Penal Code (Amendment) Act, 1921 (Act No. XVI of 1921).] [Repealed] 62. [Repealed by section 4 of the Indian Penal Code (A"
@@ -179,6 +189,8 @@
       "raw_sha256": "c863519d6af20e0c",
       "section": "s. 53A Encoding Corruption",
       "kind": "portal_utf8_corruption",
+      "legal_category": "encoding_or_adaptation_bug",
+      "legal_note": "Live UTF-8 mojibake corruption ('shallð-') in official bdlaws portal text.",
       "needle": "in force shallð-",
       "byte_pos": 70,
       "snippet": ") Any reference to transportation in any other law for the time being in force shallð- (a) if the expression means transportation for life, be construed as a reference to impri"
@@ -191,6 +203,8 @@
       "raw_sha256": "b27d0a29fe704fdd",
       "section": "s. 3(14a)",
       "kind": "obsolete_capital_spelling",
+      "legal_category": "historical_adaptation_citation",
+      "legal_note": "Historical statutory short title ('Dacca Metropolitan Police Ordinance, 1976') preserved prior to the 1982 'Dhaka' spelling change.",
       "needle": "Dacca Metropolitan Area as defined in the Dacca Metropolitan Police Ordinance, 1976",
       "byte_pos": 70,
       "snippet": "-consul or consular agent: [(14a) \"Dhaka Metropolitan Area\" means the Dacca Metropolitan Area as defined in the Dacca Metropolitan Police Ordinance, 1976 (Ord. III of 1976):] (15) \"District Judge\" shall mean the Judge of a principal Civil Cour"
@@ -203,6 +217,8 @@
       "raw_sha256": "b27d0a29fe704fdd",
       "section": "s. 5A",
       "kind": "pre_independence_order",
+      "legal_category": "historical_adaptation_citation",
+      "legal_note": "Historical legal-continuity citation preserved intentionally by post-1947/1972 adaptation laws rather than a drafting typo.",
       "needle": "Pakistan (Adaptation of Existing Pakistan Laws) Order, 1947 (Governor General's Order 20 of 1947)",
       "byte_pos": 70,
       "snippet": "eding its commencement. [Omitted] 5A. [Omitted by the Schedule of the Pakistan (Adaptation of Existing Pakistan Laws) Order, 1947 (Governor General's Order 20 of 1947).] Effect of repeal 6. Where this Act, or any [Act of Parliament] or Regulation made after"
@@ -215,6 +231,8 @@
       "raw_sha256": "b2a3f7897e4a0dc0",
       "section": "s. 10 Fine Penalty",
       "kind": "obsolete_currency",
+      "legal_category": "obsolete_imperial_or_currency",
+      "legal_note": "Unconverted pre-1971 currency penalty ('one thousand rupees') warranting statutory cleanup to Taka.",
       "needle": "exceeding one thousand rupees",
       "byte_pos": 70,
       "snippet": "empowered by the Government in this behalf to pass a sentence of fine exceeding one thousand rupees on any person convicted of contravening an order made under section 3. Presumption as to"
@@ -227,6 +245,8 @@
       "raw_sha256": "b2a3f7897e4a0dc0",
       "section": "Title",
       "kind": "pre_1971_entity",
+      "legal_category": "historical_adaptation_citation",
+      "legal_note": "Historical short title ('East Pakistan Act') retained under statutory adaptation continuity rather than an accidental typo.",
       "needle": "East Pakistan Act",
       "byte_pos": 48,
       "snippet": "The Control of Essential Commodities Act, 1956 (East Pakistan Act) Toggle navigation Home Laws of Bangladesh Chronological Index Alphabetical Index Law Sea"
@@ -239,6 +259,8 @@
       "raw_sha256": "0861cea744ccb5e5",
       "section": "s. 10 Probate Limit",
       "kind": "obsolete_currency",
+      "legal_category": "obsolete_imperial_or_currency",
+      "legal_note": "Unconverted pre-1971 statutory probate ceiling ('five thousand rupees') warranting modernization.",
       "needle": "exceed five thousand rupees",
       "byte_pos": 69,
       "snippet": "of a Bond or Bonds the face-value of which does not in the aggregate exceed five thousand rupees, probate of his Will or letters of administration of his estate or a succession certifica"
@@ -251,6 +273,8 @@
       "raw_sha256": "0861cea744ccb5e5",
       "section": "Title",
       "kind": "pre_1971_entity",
+      "legal_category": "historical_adaptation_citation",
+      "legal_note": "Historical short title ('East Pakistan Act') retained under statutory adaptation continuity rather than an accidental typo.",
       "needle": "East Pakistan Act",
       "byte_pos": 41,
       "snippet": "The State Acquisition (Bonds) Act, 1957 (East Pakistan Act) Toggle navigation Home Laws of Bangladesh Chronological Index Alphabetical Index Law Sea"
@@ -263,6 +287,8 @@
       "raw_sha256": "4956474b1154a486",
       "section": "Preamble",
       "kind": "defunct_constitution",
+      "legal_category": "obsolete_imperial_or_currency",
+      "legal_note": "Enacted preamble still invokes Article 193 of the abrogated 1956 Constitution of Pakistan.",
       "needle": "Article 193 of the Constitution of the Islamic Republic of Pakistan",
       "byte_pos": 70,
       "snippet": "AND WHEREAS by a Proclamation dated the 25th day of June, 1958, under Article 193 of the Constitution of the Islamic Republic of Pakistan, the President has assumed to himself all the powers vested in, or exercisable by the Gov"
@@ -275,6 +301,8 @@
       "raw_sha256": "4956474b1154a486",
       "section": "Short Title",
       "kind": "pre_1971_entity",
+      "legal_category": "historical_adaptation_citation",
+      "legal_note": "Historical short title ('East Pakistan Ordinance') retained by the Bangladesh Laws (Revision and Declaration) Act / adaptation orders.",
       "needle": "East Pakistan Ordinance",
       "byte_pos": 49,
       "snippet": "The Essential Services (Second) Ordinance, 1958 (East Pakistan Ordinance) Toggle navigation Home Laws of Bangladesh Chronological Index Alphabetical Index Law Sea"

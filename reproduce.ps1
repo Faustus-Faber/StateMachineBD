@@ -1,16 +1,19 @@
-﻿# StateMachineBD v2.1 — Complete 5-Engine Zero-Trust Reproducible Verification Pipeline
-# Verifies: 173 Dual-Track Provisions (1972->2026) -> 46 Lean 4.36 Files (299 Kernel Theorems, 379/379 Mutants Killed, 6 Product DFAs)
-#           -> Zero-Trust Axiom Audit (49 Master Theorems) -> Node JS-vs-Lean Parity -> Z3 4.15 SMT -> TLA+ TLC -> RTX 4060 Ti Ada sm_89 CUDA -> Web Bundle
+﻿# StateMachineBD v2.2 — Complete 5-Engine Zero-Trust Reproducible Verification Pipeline (Audit-Hardened Edition)
+# Verifies: 173 Dual-Track Provisions (9 Judicial Overrides + 13 Print Typos, 25 PDF Bugs, Art. 153(3) Bengali Cross-Check, 106 Footnotes)
+#           -> Lean 4.36 Kernel Proofs (0 sorry, 0 native_decide, 100% Mutant Kill Rate, 6 Product DFAs: 3 Tier-I Direct + 3 Tier-II Structural)
+#           -> Zero-Trust Axiom Audit -> Node JS-vs-Lean Parity -> Z3 4.15 SMT -> TLA+ TLC -> RTX 4060 Ti Ada sm_89 CUDA -> Web Bundle
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $env:PATH = "$env:USERPROFILE\.elan\bin;$env:PATH"
 
-Write-Host "`n[1/8] Regenerating Dual-Track Corpus (173 Provisions, 22 Drifts, 21 PDF Bugs), Cross-Refs, 519 Norms, & Central Statutes Lean Modules..." -ForegroundColor Cyan
+Write-Host "`n[1/8] Regenerating Full Audit (106 Footnotes), Dual-Track Corpus (9 Judicial + 13 Typo Drifts, 25 PDF Bugs), Cross-Refs, Norms, & Central Statutes Lean Modules..." -ForegroundColor Cyan
+python "$Root\tools\extract_and_audit_full.py"
+python "$Root\tools\build_v2_corpora.py"
 python "$Root\tools\generate_v2_const.py"
 python "$Root\tools\generate_v2_refs_and_rules.py"
 python "$Root\tools\generate_v2_central_lean.py"
 
-Write-Host "`n[2/8] Building Full Lean 4.36.0 Proof Suite (46 Files, 7,742 LOC, 299 Kernel Theorems, 6 Product DFAs, 0 sorry, 0 native_decide)..." -ForegroundColor Cyan
+Write-Host "`n[2/8] Building Full Lean 4.36.0 Proof Suite (0 sorry, 0 native_decide, Two-Tier Product DFAs + Bilingual Art. 153(3) Check)..." -ForegroundColor Cyan
 Push-Location "$Root\lean"
 lake build StateMachineBD.Audit 2>&1 | Out-File "$Root\evidence\lean4_build_audit.log" -Encoding utf8
 if ($LASTEXITCODE -ne 0) { Pop-Location; throw "Lean 4 build failed! Check evidence/lean4_build_audit.log" }

@@ -139,6 +139,20 @@ def ok (p : Provision) : Bool :=
 def driftsOn (p : Provision) (d : Day) : Bool :=
   decide (p.on .gazette d != p.on .courtInForce d)
 
+/-- Is this divergence a **substantive judicial-override drift** (i.e., a Supreme Court
+    verdict altered living law on `courtInForce` by day `d`, while `bdlaws` prints superseded text)? -/
+def hasJudicialDrift (p : Provision) (d : Day) : Bool :=
+  p.driftsOn d &&
+  p.revisions.any fun r =>
+    match r.auth with
+    | .supremeCourt _ => decide (r.day ≤ d)
+    | _ => false
+
+/-- Is this divergence a **purely textual / typographical print drift** (no judicial override;
+    divergence stems strictly from official `bdlaws` portal/PDF printing errors)? -/
+def hasTypoOnlyDrift (p : Provision) (d : Day) : Bool :=
+  p.driftsOn d && !p.hasJudicialDrift d
+
 /-! ### Byte-Level Provenance (`blame` & `accounted`) -/
 
 /-- Run-length provenance span: `count` contiguous bytes authored by `auth`. -/

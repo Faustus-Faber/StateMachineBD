@@ -190,6 +190,25 @@ inductive ConflictKind where
   | nonObstanteErasure
   deriving DecidableEq, Repr, Inhabited
 
+/-- Legal-validity tier distinguishing plain-text normative collisions from
+    structural constitutional design tensions and intentional carve-outs. -/
+inductive LegalCategory where
+  | directTextualCollision    -- Tier I: Plain-text deontic or non-obstante collision (DFA-01, 02, 03)
+  | nonJusticiableTension     -- Tier II: Ideological tension muted by Art. 8(2) non-justiciability (DFA-04)
+  | institutionalIncentiveLock -- Tier II: Institutional accountability incentive lock, not strict logical impossibility (DFA-05)
+  | deliberateLexSpecialis    -- Tier II: Intentional 1st Amendment (1973) carve-out for war-crimes/genocide tribunals (DFA-06)
+  deriving DecidableEq, Repr, Inhabited
+
+def LegalCategory.isDirectCollision : LegalCategory → Bool
+  | .directTextualCollision => true
+  | _ => false
+
+def LegalCategory.label : LegalCategory → String
+  | .directTextualCollision     => "Tier I: Direct Collision"
+  | .nonJusticiableTension      => "Tier II: Non-Justiciable Tension (Art. 8(2))"
+  | .institutionalIncentiveLock => "Tier II: Institutional Incentive Lock"
+  | .deliberateLexSpecialis     => "Tier II: Deliberate Lex Specialis (1973)"
+
 /-- Core Normative Conflict Detector between two simultaneously active constitutional norms! -/
 def signalsConflict (a b : NormSignal) : Bool :=
   let opposed :=

@@ -45,6 +45,8 @@ export interface CveCheckResult {
 export interface ConflictDFAsResult {
   flags: Record<string, boolean>;
   activeCount: number;
+  activeDirectCount: number;
+  activeStructuralCount: number;
   emptyCount: number;
   dfas: SolvedProductDFA[];
 }

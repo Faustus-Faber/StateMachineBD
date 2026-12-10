@@ -33,6 +33,8 @@ export interface ColonialGhost {
   section: string;
   url: string;
   kind: string;
+  legal_category?: string;
+  legal_note?: string;
   needle: string;
   snippet: string;
   raw_sha256: string;
@@ -107,6 +109,35 @@ export interface PatchMatrixData {
   matrix: Record<string, PatchMatrixEntry>;
 }
 
+export interface ProvisionAccounting {
+  baseArticles: number;
+  letteredAct367Articles: number;
+  act367ArticleEntries: number;
+  act367ActiveArticles: number;
+  act367OmittedArticles: number;
+  preambleEntries: number;
+  revivedChapterIIAArticles: number;
+  totalDualTrackProvisions: number;
+  activeOnGazette2026: number;
+  activeOnCourtInForce2026: number;
+  activeOnAtLeastOneTrack2026: number;
+  omittedOnBothTracks2026: string[];
+  officialPdfFootnotes: number;
+  judicialOverrideDrifts2026: number;
+  printTypoOnlyDrifts2026: number;
+  totalDriftingProvisions2026: number;
+}
+
+export interface BilingualArt7A {
+  rule: string;
+  banglaSourceUrl: string;
+  banglaSourceSha256: string;
+  banglaVerbatim: string;
+  banglaKeyPhrase: string;
+  englishVerbatim: string;
+  legalEffect: string;
+}
+
 export interface SMBDData {
   meta: {
     version: string;
@@ -118,20 +149,32 @@ export interface SMBDData {
     mutantsKilled: number;
     charterTests: number;
     productDFAs: number;
+    productDFAsDirect?: number;
+    productDFAsStructural?: number;
     pdfBugs: number;
+    pdfBugsBody?: number;
+    pdfBugsFootnotes?: number;
+    officialFootnotes?: number;
     provisions: number;
     revisions: number;
     drifting2026: string[];
+    judicialDrifts2026?: string[];
+    typoDrifts2026?: string[];
+    provisionAccounting?: ProvisionAccounting;
     colonialGhosts: number;
     statutesScanned: number;
     deonticNorms: number;
     landingRefs: number;
     danglingRefs: number;
+    bilingualArt7A?: BilingualArt7A;
   };
   history: {
     provision_count: number;
     revision_count: number;
     drifting_2026: string[];
+    judicial_drifts_2026?: string[];
+    typo_drifts_2026?: string[];
+    provision_accounting?: ProvisionAccounting;
     provisions: Provision[];
   };
   billsSrc: Record<string, string>;
@@ -215,6 +258,9 @@ export interface SolvedProductDFA {
   name: string;
   articles: string;
   kind: string;
+  legalTier?: 'TIER_1_DIRECT' | 'TIER_2_STRUCTURAL';
+  legalCategory?: string;
+  legalCategoryLabel?: string;
   severity: string;
   summary: string;
   remedy: string;

@@ -12,9 +12,9 @@ function extractBillBlock(fullLean: string) {
 }
 
 const PRESETS = [
-  { id: 'JulyCharter2026', label: 'JulyCharter2026', meta: '0/10 CVEs · 4/6 DFAs empty' },
-  { id: 'DissentVariant2026', label: 'DissentVariant2026', meta: '8/10 CVEs · Vulnerable' },
-  { id: 'AdversarialCapture', label: 'AdversarialCapture', meta: '9/10 CVEs · Backdoor' },
+  { id: 'JulyCharter2026', label: 'JulyCharter2026', meta: '0/10 vectors · 0/3 direct DFAs' },
+  { id: 'DissentVariant2026', label: 'DissentVariant2026', meta: '8/10 vectors · Partial reform' },
+  { id: 'AdversarialCapture', label: 'AdversarialCapture', meta: '9/10 vectors · Capture stress test' },
 ];
 
 export default function BillIdePage({
@@ -89,7 +89,7 @@ export default function BillIdePage({
         folioNumber="04"
         sectionLabel="Lang/Bill.lean · #lint · #test · #cvecheck · #conflicts"
         title="Live Constitutional Bill DSL Compiler"
-        summary="Draft or edit a real Bangladesh Constitutional Amendment Bill. Every keystroke compiles verbatim against all 173 dual-track provisions (verified to 100% Lean parity with 181/181 spoiled bills refused) and simultaneously evaluates all 42 Charter invariants, 10 Constitutional CVEs, and 6 Product DFAs."
+        summary="Draft or edit a real Bangladesh Constitutional Amendment Bill. Every keystroke compiles verbatim against all 173 dual-track provisions (verified to 100% Lean parity with 181/181 spoiled bills refused) and evaluates all 42 Charter invariants, 10 threat-model concentration stress vectors (#cvecheck), and 6 two-tier Product DFAs (#conflicts)."
         meta={
           <>
             <button
@@ -111,17 +111,21 @@ export default function BillIdePage({
       />
 
       <ReaderGuide
-        title="How this constitutional firewall works"
+        title="How this legislative compiler & threat-model audit work (with explicit normative assumptions)"
         leanFile="StateMachineBD/Bills/JulyCharter2026.lean"
         onOpenLean={onOpenLean}
       >
-        Think of this as a <strong>pre-vote compiler for Parliament</strong>. Load{' '}
-        <strong>JulyCharter2026</strong> to see a comprehensive reform bill close all 10
-        Constitutional CVEs and prove 4 of 6 Product DFAs empty. Then load{' '}
-        <strong>DissentVariant2026</strong> (a partial reform keeping Art. 70 no-confidence locks and
-        solo-PM emergency powers) to see why it looks like reform on paper yet still leaves an 8/10
-        CVE legal-coup path open. Try breaking a word inside any quote — the compiler rejects it
-        immediately, proving zero silent misquotes.
+        Think of this as a <strong>pre-vote verbatim compiler for Parliament</strong>: editing a
+        single word inside any quoted phrase causes compilation to fail (181/181 spoiled bills
+        refused).{' '}
+        <strong>Normative disclosure on <code>#cvecheck</code>:</strong> The 10 advisory IDs (
+        <code>BD-CVE-01..10</code>) test a specific institutional-concentration threat model
+        (single-coalition dominance, binding solo-PM advice, renewable emergency, partisan judicial
+        or caretaker capture). Institutional rules such as party whips (Art. 70) or bicameralism
+        (Art. 142) involve genuine constitutional design trade-offs (e.g., cabinet stability vs.
+        executive restraint); scoring <code>0/10</code> on <strong>JulyCharter2026</strong> proves
+        it closes all 10 vectors in <em>this</em> threat model, not that formal logic declares one
+        reform package uniquely optimal.
       </ReaderGuide>
 
       {/* Code Editor Plate */}
@@ -246,7 +250,7 @@ export default function BillIdePage({
 
             {/* Right column: #cvecheck */}
             <FolioRule
-              title="3. #cvecheck — 10 Constitutional CVEs"
+              title="3. #cvecheck — 10 Institutional Stress Vectors (Threat Model)"
               right={
                 <ArchivalTag tone={evalResult.cve.coupOpen ? 'red' : 'green'}>
                   {evalResult.cve.verdict} · {evalResult.cve.openCount}/10 open
@@ -257,8 +261,8 @@ export default function BillIdePage({
                 <table className="w-full text-left text-xs">
                   <thead>
                     <tr className="border-b border-[#141413] bg-[#EFEAE0]/70 font-mono text-[11px] text-[#4E4B44]">
-                      <th className="py-2 px-3">CVE</th>
-                      <th className="py-2 px-3">Vulnerability class</th>
+                      <th className="py-2 px-3">Advisory ID</th>
+                      <th className="py-2 px-3">Modeled concentration vector</th>
                       <th className="py-2 px-3 text-right">Status</th>
                     </tr>
                   </thead>
@@ -284,14 +288,17 @@ export default function BillIdePage({
 
           {/* #conflicts 6 Product DFAs */}
           <FolioRule
-            title="4. #conflicts — Synchronous Product-DFA reachability audit"
+            title="4. #conflicts — Two-Tier Synchronous Product-DFA audit"
             right={
               <>
+                <ArchivalTag tone={(evalResult.dfas.activeDirectCount ?? 0) === 0 ? 'green' : 'red'}>
+                  {evalResult.dfas.activeDirectCount ?? 0}/3 Tier I direct collisions
+                </ArchivalTag>
+                <ArchivalTag tone="ochre">
+                  {evalResult.dfas.activeStructuralCount ?? 0}/3 Tier II design tensions
+                </ArchivalTag>
                 <ArchivalTag tone="green">
                   {evalResult.dfas.emptyCount}/6 proved empty (∀ w)
-                </ArchivalTag>
-                <ArchivalTag tone={evalResult.dfas.activeCount <= 2 ? 'muted' : 'red'}>
-                  {evalResult.dfas.activeCount}/6 active
                 </ArchivalTag>
               </>
             }
@@ -301,31 +308,42 @@ export default function BillIdePage({
                 <thead>
                   <tr className="border-b border-[#141413] bg-[#EFEAE0]/70 font-mono text-[11px] text-[#4E4B44]">
                     <th className="py-2.5 px-4">DFA</th>
-                    <th className="py-2.5 px-4">Constitutional pair</th>
+                    <th className="py-2.5 px-4">Constitutional pair &amp; legal tier</th>
                     <th className="py-2.5 px-4">Language verdict</th>
                     <th className="py-2.5 px-4">Shortest BFS witness / proof</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#D8D1C4]">
-                  {evalResult.dfas.dfas.map((d) => (
-                    <tr key={d.id} className="hover:bg-[#F7F4EC]">
-                      <td className="py-2.5 px-4 font-mono font-bold text-[#141413]">{d.id}</td>
-                      <td className="py-2.5 px-4">
-                        <div className="font-semibold text-[#141413]">{d.name}</div>
-                        <div className="font-mono text-[10.5px] text-[#726D62]">{d.kind}</div>
-                      </td>
-                      <td className="py-2.5 px-4">
-                        <ArchivalTag tone={d.isEmpty ? 'green' : 'red'}>
-                          {d.isEmpty ? 'Safe (L = ∅)' : 'Conflict (L ≠ ∅)'}
-                        </ArchivalTag>
-                      </td>
-                      <td className="py-2.5 px-4 font-mono text-[11px] text-[#4E4B44]">
-                        {d.isEmpty
-                          ? '∀ w ∈ Σ*, M(w) = false (unreachable)'
-                          : `[${(d.witness || []).join(' → ')}]`}
-                      </td>
-                    </tr>
-                  ))}
+                  {evalResult.dfas.dfas.map((d) => {
+                    const isStructural = d.legalTier === 'TIER_2_STRUCTURAL';
+                    return (
+                      <tr key={d.id} className="hover:bg-[#F7F4EC]">
+                        <td className="py-2.5 px-4 font-mono font-bold text-[#141413]">{d.id}</td>
+                        <td className="py-2.5 px-4">
+                          <div className="font-semibold text-[#141413]">{d.name}</div>
+                          <div className="font-mono text-[10.5px] text-[#726D62]">
+                            {d.legalCategoryLabel || d.kind}
+                          </div>
+                        </td>
+                        <td className="py-2.5 px-4">
+                          <ArchivalTag
+                            tone={d.isEmpty ? 'green' : isStructural ? 'ochre' : 'red'}
+                          >
+                            {d.isEmpty
+                              ? 'Empty (L = ∅)'
+                              : isStructural
+                                ? 'Structural (L ≠ ∅)'
+                                : 'Collision (L ≠ ∅)'}
+                          </ArchivalTag>
+                        </td>
+                        <td className="py-2.5 px-4 font-mono text-[11px] text-[#4E4B44]">
+                          {d.isEmpty
+                            ? '∀ w ∈ Σ*, M(w) = false (unreachable)'
+                            : `[${(d.witness || []).join(' → ')}]`}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

@@ -3,16 +3,18 @@ import StateMachineBD.Const.Executive
 import StateMachineBD.Const.Judiciary
 import StateMachineBD.Const.State
 /-!
-# StateMachineBD v2.0 — Complete 173-Provision Dual-Track Constitution of Bangladesh
+# StateMachineBD v2.2 — Complete 173-Provision Dual-Track Constitution of Bangladesh
 
-Unifies Preamble + all 167 Act 367 Articles + 5 revived Chapter IIA Caretaker
-Articles (`58A–58E`), replayed on BOTH `Track.gazette` (`bdlaws.minlaw.gov.bd`)
-and `Track.courtInForce` (living Supreme Court jurisprudence) from 16 Dec 1972
-to 16 Dec 2026.
+Unifies Preamble + all 167 Act 367 Articles (153 base + 14 lettered) + 5 revived
+Chapter IIA Caretaker Articles (`58A–58E`), replayed on BOTH `Track.gazette`
+(`bdlaws.minlaw.gov.bd`) and `Track.courtInForce` (living Supreme Court jurisprudence)
+from 16 Dec 1972 to 16 Dec 2026.
 
-* Total provisions: 173
-* Total dated dual-track revisions: 89
-* Provisions currently drifting between official portal and living court law: 22 (Preamble, 6, 7A, 7B, 19, 50, 58A, 58B, 58C, 58D, 58E, 59, 66, 67, 73A, 74, 96, 99, 102, 141A, 142, 153)
+* Total dual-track provisions: 173 (167 active on `gazette`, 170 active on `courtInForce`, 172 active on at least one track; only `Art. 92A` omitted on both)
+* Total dated dual-track revisions: 90
+* Substantive judicial-override drifts (Portal ≠ Supreme Court): **9** (7A, 7B, 58A, 58B, 58C, 58D, 58E, 96, 142)
+* Purely textual / typographical print drifts on `bdlaws`: **13** (Preamble, 6, 19, 50, 59, 66, 67, 74, 78, 99, 102, 141A, 153)
+* Disjoint union (`9 + 13 = 22`): proved strictly inside Lean 4's kernel (`drift_partition_exact`).
 -/
 
 namespace StateMachineBD.V2
@@ -33,16 +35,43 @@ theorem constitution_accounted : constitution.all Provision.accounted = true := 
 /-- Exact total count of provisions in the Dual-Track Constitution corpus. -/
 theorem constitution_count : constitution.length = 173 := by decide +kernel
 
-/-- Exact list of provisions where `bdlaws.minlaw.gov.bd` (`Track.gazette`) diverges from
-    living Supreme Court / enacted law (`Track.courtInForce`) on 16 Dec 2026. -/
+/-- Exact list of all provisions where `Track.gazette` differs from `Track.courtInForce` on 16 Dec 2026. -/
 def driftingIds2026 : List String :=
   (constitution.filter fun p => p.driftsOn auditDay).map (·.id)
 
+/-- Strictly the **9 substantive judicial-override drifts** (Supreme Court altered operative law while `bdlaws` prints superseded text). -/
+def judicialDriftIds2026 : List String :=
+  (constitution.filter fun p => p.hasJudicialDrift auditDay).map (·.id)
+
+/-- Strictly the **13 purely textual / typographical print drifts** on `bdlaws` (zero judicial override). -/
+def typoDriftIds2026 : List String :=
+  (constitution.filter fun p => p.hasTypoOnlyDrift auditDay).map (·.id)
+
 theorem drifting_2026_exact :
-    driftingIds2026 = ["Preamble", "6", "7A", "7B", "19", "50", "58A", "58B", "58C", "58D", "58E", "59", "66", "67", "73A", "74", "96", "99", "102", "141A", "142", "153"] := by
+    driftingIds2026 = ["Preamble", "6", "7A", "7B", "19", "50", "58A", "58B", "58C", "58D", "58E", "59", "66", "67", "74", "78", "96", "99", "102", "141A", "142", "153"] := by
   decide +kernel
 
 theorem drifting_2026_count : driftingIds2026.length = 22 := by
   rw [drifting_2026_exact]; rfl
+
+theorem judicial_drift_2026_exact :
+    judicialDriftIds2026 = ["7A", "7B", "58A", "58B", "58C", "58D", "58E", "96", "142"] := by
+  decide +kernel
+
+theorem judicial_drift_2026_count : judicialDriftIds2026.length = 9 := by
+  rw [judicial_drift_2026_exact]; rfl
+
+theorem typo_drift_2026_exact :
+    typoDriftIds2026 = ["Preamble", "6", "19", "50", "59", "66", "67", "74", "78", "99", "102", "141A", "153"] := by
+  decide +kernel
+
+theorem typo_drift_2026_count : typoDriftIds2026.length = 13 := by
+  rw [typo_drift_2026_exact]; rfl
+
+/-- Disjointness & exhaustiveness proof: `9 judicial overrides + 13 print typos = 22 total drifts` (zero overlap!). -/
+theorem drift_partition_exact :
+    judicialDriftIds2026.length + typoDriftIds2026.length = driftingIds2026.length ∧
+    (judicialDriftIds2026.all fun x => !typoDriftIds2026.contains x) = true := by
+  decide +kernel
 
 end StateMachineBD.V2

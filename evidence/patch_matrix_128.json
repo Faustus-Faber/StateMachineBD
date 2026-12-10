@@ -38,7 +38,7 @@
   ],
   "combinations": 128,
   "total_z3_proofs": 1408,
-  "solve_time_ms": 4838.34,
+  "solve_time_ms": 4913.71,
   "matrix": {
     "0": {
       "open_cves": 9,
