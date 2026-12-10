@@ -1,0 +1,15 @@
+lean/
+cuda/
+data/
+docs/
+evidence/
+prover/
+specs/
+tools/
+web/
+assets/
+reproduce.ps1
+app/node_modules/
+app/dist/
+app/package-lock.json
+.git/
